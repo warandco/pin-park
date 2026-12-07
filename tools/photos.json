@@ -1202,5 +1202,369 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dunes_and_fog_from_Platte_Point_(95c5ad13-5f8a-4a59-838f-50b9a644648c).jpg",
   "artist": "NPS Photo",
   "license": "Public domain"
+ },
+ "apostle-islands": {
+  "name": "Apostle Islands",
+  "file": "File:Big_waves_on_Devils_Island_shoreline_(e99f5cd1-548c-439d-962d-0c03204c2bf8).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_waves_on_Devils_Island_shoreline_(e99f5cd1-548c-439d-962d-0c03204c2bf8).jpg",
+  "artist": "NPS Photo",
+  "license": "Public domain"
+ },
+ "natural-bridge": {
+  "name": "Natural Bridge",
+  "file": "File:Natural_Bridge_(Virginia).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Natural_Bridge_(Virginia).jpg",
+  "artist": "Quintin Soloviev",
+  "license": "CC BY 4.0"
+ },
+ "linn-cove-viaduct": {
+  "name": "Linn Cove Viaduct",
+  "file": "File:Linn_Cove_Viaduct_in_the_Autumn.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Linn_Cove_Viaduct_in_the_Autumn.jpg",
+  "artist": "Goins",
+  "license": "CC BY 2.0"
+ },
+ "cape-hatteras-lighthouse": {
+  "name": "Cape Hatteras Lighthouse",
+  "file": "File:Cape_hatteras_lighthouse_img_0529.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_hatteras_lighthouse_img_0529.jpg",
+  "artist": "Henryhartley",
+  "license": "CC BY-SA 3.0"
+ },
+ "wright-brothers-national-memorial": {
+  "name": "Wright Brothers National Memorial",
+  "file": "File:On_this_hill.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:On_this_hill.jpg",
+  "artist": "Kevin A Pierce",
+  "license": "CC BY-SA 4.0"
+ },
+ "okefenokee-swamp": {
+  "name": "Okefenokee Swamp",
+  "file": "File:Aerial_view_of_wetlands_in_Okefenokee.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_wetlands_in_Okefenokee.jpg",
+  "artist": "Ryan Hagerty",
+  "license": "Public domain"
+ },
+ "southernmost-point-buoy": {
+  "name": "Southernmost Point Buoy",
+  "file": "File:Southernmost_point_buoy,_NE_view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southernmost_point_buoy,_NE_view.jpg",
+  "artist": "Radomianin",
+  "license": "CC BY-SA 4.0"
+ },
+ "ruby-falls": {
+  "name": "Ruby Falls",
+  "file": "File:RubyExt2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:RubyExt2.JPG",
+  "artist": "Oydman (talk)",
+  "license": "CC BY-SA 3.0"
+ },
+ "buffalo-national-river": {
+  "name": "Buffalo National River",
+  "file": "File:Morning_on_the_Buffalo_River.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morning_on_the_Buffalo_River.jpg",
+  "artist": "OakleyOriginals",
+  "license": "CC BY 2.0"
+ },
+ "chimney-rock-nebraska": {
+  "name": "Chimney Rock (Nebraska)",
+  "file": "File:Chimney_Rock_NE.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_NE.jpg",
+  "artist": "Mike Tigas from Columbia, MO, United States",
+  "license": "CC BY 2.0"
+ },
+ "old-faithful": {
+  "name": "Old Faithful",
+  "file": "File:Yellowstone_National_Park_(WY,_USA),_Old_Faithful_Geyser_--_2022_--_2599.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_National_Park_(WY,_USA),_Old_Faithful_Geyser_--_2022_--_2599.jpg",
+  "artist": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0"
+ },
+ "welcome-to-fabulous-las-vegas-sign": {
+  "name": "Welcome to Fabulous Las Vegas Sign",
+  "file": "File:Welcome_to_Fabulous_Las_Vegas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Welcome_to_Fabulous_Las_Vegas.jpg",
+  "artist": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0"
+ },
+ "mount-hood": {
+  "name": "Mount Hood",
+  "file": "File:Oregon_Mount_Hood_from_Trillium_Lake_2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oregon_Mount_Hood_from_Trillium_Lake_2024.jpg",
+  "artist": "Kevin Crosby",
+  "license": "CC BY-SA 2.0"
+ },
+ "space-needle": {
+  "name": "Space Needle",
+  "file": "File:Space_Needle_2011-07-04.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg",
+  "artist": "Jordon Kalilich",
+  "license": "Public domain"
+ },
+ "hollywood-sign": {
+  "name": "Hollywood Sign",
+  "file": "File:Hollywood_sign_(8485145044).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg",
+  "artist": "Gnaphron",
+  "license": "CC BY-SA 2.0"
+ },
+ "central-park": {
+  "name": "Central Park",
+  "file": "File:Global_Citizen_Festival_Central_Park_New_York_City_from_NYonAir_(15351915006).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Global_Citizen_Festival_Central_Park_New_York_City_from_NYonAir_(15351915006).jpg",
+  "artist": "Anthony Quintano from Hillsborough, NJ, United States",
+  "license": "CC BY 2.0"
+ },
+ "pearl-harbor": {
+  "name": "Pearl Harbor",
+  "file": "File:Ford_Island_aerial_photo_RIMPAC_1986.JPEG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ford_Island_aerial_photo_RIMPAC_1986.JPEG",
+  "artist": "PH2 Thompson, USN",
+  "license": "Public domain"
+ },
+ "alcatraz-island": {
+  "name": "Alcatraz Island",
+  "file": "File:Alcatraz_2021.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alcatraz_2021.jpg",
+  "artist": "Chris6d",
+  "license": "CC BY-SA 4.0"
+ },
+ "the-alamo": {
+  "name": "The Alamo",
+  "file": "File:1854_Alamo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1854_Alamo.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain"
+ },
+ "liberty-bell": {
+  "name": "Liberty Bell",
+  "file": "File:Liberty_Bell_2017a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Liberty_Bell_2017a.jpg",
+  "artist": "William Zhang",
+  "license": "CC BY 2.0"
+ },
+ "great-salt-lake": {
+  "name": "Great Salt Lake",
+  "file": "File:Great_Salt_Lake_by_Sentinel-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Salt_Lake_by_Sentinel-2.jpg",
+  "artist": "Copernicus Sentinel-2, ESA",
+  "license": "CC BY-SA 3.0 igo"
+ },
+ "graceland": {
+  "name": "Graceland",
+  "file": "File:USA_Tour_2019_P095_Graceland.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:USA_Tour_2019_P095_Graceland.jpg",
+  "artist": "Fallaner",
+  "license": "CC BY-SA 4.0"
+ },
+ "lake-powell": {
+  "name": "Lake Powell",
+  "file": "File:Lake_Powell_by_Sentinel-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Powell_by_Sentinel-2.jpg",
+  "artist": "Copernicus Sentinel-2, ESA",
+  "license": "CC BY-SA 3.0 igo"
+ },
+ "biltmore-estate": {
+  "name": "Biltmore Estate",
+  "file": "File:Biltmore_Estate,_2012.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Biltmore_Estate,_2012.jpg",
+  "artist": "Blake Lewis",
+  "license": "CC BY-SA 2.0"
+ },
+ "lake-placid": {
+  "name": "Lake Placid",
+  "file": "File:Lake_Placid_from_McKenzie_Mountain.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Placid_from_McKenzie_Mountain.jpg",
+  "artist": "Mwanner",
+  "license": "CC BY-SA 3.0"
+ },
+ "muir-woods-national-monument": {
+  "name": "Muir Woods National Monument",
+  "file": "File:Muir_Woods_National_Monument_(47879029461).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Muir_Woods_National_Monument_(47879029461).jpg",
+  "artist": "Matthew Dillon from Hollywood, CA, USA",
+  "license": "CC BY 2.0"
+ },
+ "gettysburg-national-military-park": {
+  "name": "Gettysburg National Military Park",
+  "file": "File:15-23-0291,_artillery_on_seminary_ridge_-_panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:15-23-0291,_artillery_on_seminary_ridge_-_panoramio.jpg",
+  "artist": "David Dugan",
+  "license": "CC BY-SA 3.0"
+ },
+ "little-bighorn-battlefield": {
+  "name": "Little Bighorn Battlefield",
+  "file": "File:Little_Bighorn_memorial_obelisk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Little_Bighorn_memorial_obelisk.jpg",
+  "artist": "Durwood Brandon",
+  "license": "Public domain"
+ },
+ "dinosaur-national-monument": {
+  "name": "Dinosaur National Monument",
+  "file": "File:Dinosaur_National_Monument_Camarasaurus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dinosaur_National_Monument_Camarasaurus.jpg",
+  "artist": "Rob Glover from Bradford, UK",
+  "license": "CC BY-SA 2.0"
+ },
+ "grand-staircase-escalante": {
+  "name": "Grand Staircase-Escalante",
+  "file": "File:Grand_Staircase_Escalante_National_Monument_in_Utah_-_2015-02-07.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grand_Staircase_Escalante_National_Monument_in_Utah_-_2015-02-07.jpg",
+  "artist": "Bureau of Land Management (mypubliclands on Flickr) https://www.flickr.com/peopl",
+  "license": "Public domain"
+ },
+ "montezuma-castle": {
+  "name": "Montezuma Castle",
+  "file": "File:2021_Montezuma_Castle_3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Montezuma_Castle_3.jpg",
+  "artist": "Beyond My Ken",
+  "license": "CC BY-SA 4.0"
+ },
+ "lake-mead-national-recreation-area": {
+  "name": "Lake Mead National Recreation Area",
+  "file": "File:Lake_Mead_in_July_2022_by_Landsat.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Mead_in_July_2022_by_Landsat.jpg",
+  "artist": "NASA, USGS",
+  "license": "Public domain"
+ },
+ "padre-island-national-seashore": {
+  "name": "Padre Island National Seashore",
+  "file": "File:Padre_Island_National_Seashore,_beach,_Kleberg_Co,_TX;_1_Nov_2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Padre_Island_National_Seashore,_beach,_Kleberg_Co,_TX;_1_Nov_2022.jpg",
+  "artist": "William L. Farr",
+  "license": "CC BY-SA 4.0"
+ },
+ "assateague-island-national-seashore": {
+  "name": "Assateague Island National Seashore",
+  "file": "File:Assateague_Island,_MD-04_(7001453353).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Assateague_Island,_MD-04_(7001453353).jpg",
+  "artist": "Erik Anestad from USA",
+  "license": "CC BY 2.0"
+ },
+ "point-reyes-national-seashore": {
+  "name": "Point Reyes National Seashore",
+  "file": "File:Chimney_Rock_Trail_Point_Reyes_December_2016_panorama_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_Trail_Point_Reyes_December_2016_panorama_1.jpg",
+  "artist": "King of Hearts",
+  "license": "CC BY-SA 4.0"
+ },
+ "pictured-rocks-national-lakeshore": {
+  "name": "Pictured Rocks National Lakeshore",
+  "file": "File:Pictured_Rocks_Bridalveil_Falls.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pictured_Rocks_Bridalveil_Falls.jpg",
+  "artist": "National Park Service",
+  "license": "Public domain"
+ },
+ "fort-sumter": {
+  "name": "Fort Sumter",
+  "file": "File:FortSumter2009.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:FortSumter2009.jpg",
+  "artist": "Bubba73 (talk), (Jud McCranie)",
+  "license": "CC BY-SA 3.0"
+ },
+ "castillo-de-san-marcos": {
+  "name": "Castillo de San Marcos",
+  "file": "File:Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg",
+  "artist": "Schwerdf",
+  "license": "CC BY 4.0"
+ },
+ "cedar-breaks": {
+  "name": "Cedar Breaks",
+  "file": "File:Utah,_Cedar_Breaks_National_Monument,_amphitheater.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Utah,_Cedar_Breaks_National_Monument,_amphitheater.jpg",
+  "artist": "Lucas·G",
+  "license": "CC BY-SA 4.0"
+ },
+ "canyon-de-chelly": {
+  "name": "Canyon de Chelly",
+  "file": "File:Canyon_de_Chelly,_Navajo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Canyon_de_Chelly,_Navajo.jpg",
+  "artist": "Edward S. Curtis",
+  "license": "Public domain"
+ },
+ "chiricahua": {
+  "name": "Chiricahua",
+  "file": "File:Apachean_ca.18-century.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Apachean_ca.18-century.png",
+  "artist": "User:ish ishwar",
+  "license": "CC BY-SA 3.0"
+ },
+ "organ-pipe-cactus": {
+  "name": "Organ Pipe Cactus",
+  "file": "File:Organ_pipe_cactus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Organ_pipe_cactus.jpg",
+  "artist": "The original uploader was Pretzelpaws at English Wikipedia.",
+  "license": "CC BY-SA 3.0"
+ },
+ "sunset-crater-volcano": {
+  "name": "Sunset Crater Volcano",
+  "file": "File:Sunsetcrater13.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunsetcrater13.JPG",
+  "artist": "Mikesanchez1109",
+  "license": "CC BY-SA 3.0"
+ },
+ "bandelier": {
+  "name": "Bandelier",
+  "file": "File:Bandelier_Kiva.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandelier_Kiva.jpg",
+  "artist": "Unknown",
+  "license": "Public domain"
+ },
+ "lava-beds": {
+  "name": "Lava Beds",
+  "file": "File:Lava_Beds_Cave_collapse_trench.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lava_Beds_Cave_collapse_trench.jpg",
+  "artist": "U.S. National Park Service",
+  "license": "Public domain"
+ },
+ "mojave-national-preserve": {
+  "name": "Mojave National Preserve",
+  "file": "File:Cima_Road-Mojave_National_Preserve.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cima_Road-Mojave_National_Preserve.JPG",
+  "artist": "InyoCima",
+  "license": "CC BY-SA 3.0"
+ },
+ "rainbow-bridge": {
+  "name": "Rainbow Bridge",
+  "file": "File:Double-alaskan-rainbow.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg",
+  "artist": "Eric Rolph at English Wikipedia",
+  "license": "CC BY-SA 2.5"
+ },
+ "scotts-bluff": {
+  "name": "Scotts Bluff",
+  "file": "File:Covered_Wagon_In_Scotts_Bluff_National_Monument,_Nebraska.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Covered_Wagon_In_Scotts_Bluff_National_Monument,_Nebraska.jpg",
+  "artist": "Podruznik at English Wikipedia",
+  "license": "Public domain"
+ },
+ "effigy-mounds": {
+  "name": "Effigy Mounds",
+  "file": "File:Big_bear_mound_at_Effigy_Mounds_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_bear_mound_at_Effigy_Mounds_State_Park.jpg",
+  "artist": "Archbob",
+  "license": "CC0"
+ },
+ "colorado-national-monument": {
+  "name": "Colorado National Monument",
+  "file": "File:Colorado_National_Monument_entrance.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_entrance.jpg",
+  "artist": "Daniel Schwen",
+  "license": "CC BY-SA 4.0"
+ },
+ "devils-postpile": {
+  "name": "Devils Postpile",
+  "file": "File:Devils_Postpile_National_Monument_near_Mammoth_Lakes.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Devils_Postpile_National_Monument_near_Mammoth_Lakes.jpg",
+  "artist": "Frank Kovalchek from Anchorage, Alaska, USA",
+  "license": "CC BY 2.0"
+ },
+ "misty-fjords": {
+  "name": "Misty Fjords",
+  "file": "File:Mifj_inlet.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mifj_inlet.jpg",
+  "artist": "Zarxos at English Wikipedia",
+  "license": "CC BY-SA 2.5"
  }
 }
