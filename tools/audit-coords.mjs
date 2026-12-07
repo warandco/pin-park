@@ -1,7 +1,7 @@
 // Compare each place's pin with Wikipedia's coordinates for the same article.
 // Writes coord-audit.json: places more than LIMIT miles off, or with no Wikipedia coordinates.
 import fs from 'fs';
-const UA = 'ParkPinBot/1.0 (https://playparkpin.com)';
+const UA = 'PinParkBot/1.0 (https://playpinpark.com)';
 const LIMIT = 15;
 const places = JSON.parse(fs.readFileSync('places.json'));
 const overrides = fs.existsSync('photo-overrides.json') ? JSON.parse(fs.readFileSync('photo-overrides.json')) : {};

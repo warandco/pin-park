@@ -1,4 +1,4 @@
-/* Park Pin: a daily map game. Self-contained: needs data.js, map.js, d3-array, d3-geo. */
+/* Pin Park: a daily map game. Self-contained: needs data.js, map.js, d3-array, d3-geo. */
 (function () {
   'use strict';
   var DATA = window.PARKPIN_DATA, MAP = window.PARKPIN_MAP, d3 = window.d3;
@@ -258,9 +258,9 @@
 
   function shareText() {
     var t = total();
-    return 'Park Pin #' + puzzleNo + (mode === 'archive' ? ' (replay)' : '') + ' 🌲 ' + t + '/500\n' +
+    return 'Pin Park #' + puzzleNo + (mode === 'archive' ? ' (replay)' : '') + ' 🌲 ' + t + '/500\n' +
       game.rounds.map(function (r) { return square(r.pts, r.hint); }).join('') + '\n' +
-      rank(t) + '\nhttps://playparkpin.com';
+      rank(t) + '\nhttps://playpinpark.com';
   }
 
   function showResults(animated) {
@@ -277,7 +277,7 @@
       row.appendChild(a); row.appendChild(b); list.appendChild(row);
     });
     var daily = mode === 'daily';
-    $('ppScoreLabel').textContent = daily ? "Today's score" : mode === 'archive' ? 'Park Pin #' + puzzleNo + ' score' : (clue ? 'Clue mode score' : 'Practice score');
+    $('ppScoreLabel').textContent = daily ? "Today's score" : mode === 'archive' ? 'Pin Park #' + puzzleNo + ' score' : (clue ? 'Clue mode score' : 'Practice score');
     $('ppStats').style.display = daily ? '' : 'none';
     $('ppNextLine').style.display = daily ? '' : 'none';
     $('ppShare').style.display = mode === 'practice' ? 'none' : '';

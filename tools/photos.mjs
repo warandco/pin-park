@@ -5,7 +5,7 @@
 // Overrides: photo-overrides.json maps place name -> Wikipedia title, or -> "File:Name.jpg" to pin a specific image, or -> null to skip.
 import fs from 'fs';
 import sharp from 'sharp';
-const UA = 'ParkPinBot/1.0 (https://playparkpin.com)';
+const UA = 'PinParkBot/1.0 (https://playpinpark.com)';
 const places = JSON.parse(fs.readFileSync('places.json'));
 const overrides = fs.existsSync('photo-overrides.json') ? JSON.parse(fs.readFileSync('photo-overrides.json')) : {};
 const credits = fs.existsSync('photos.json') ? JSON.parse(fs.readFileSync('photos.json')) : {};
@@ -61,5 +61,5 @@ for (const p of places) {
 }
 fs.writeFileSync('photos.json', JSON.stringify(credits, null, 1));
 const cards = places.map(p => { const id = slug(p[0]), c = credits[id]; return '<figure>' + (c ? '<img src="' + id + '.webp" loading="lazy">' : '<div class="none">no photo</div>') + '<figcaption><b>' + p[0] + '</b><br>' + (c ? c.license + ' · ' + c.artist : '') + '</figcaption></figure>'; }).join('');
-fs.writeFileSync('../photos/review.html', '<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Park Pin photo review</title><style>body{font:13px system-ui;margin:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}img,.none{width:100%;aspect-ratio:800/520;object-fit:cover;border-radius:8px;background:#eee;display:grid;place-items:center}figure{margin:0}</style>' + cards);
+fs.writeFileSync('../photos/review.html', '<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Pin Park photo review</title><style>body{font:13px system-ui;margin:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}img,.none{width:100%;aspect-ratio:800/520;object-fit:cover;border-radius:8px;background:#eee;display:grid;place-items:center}figure{margin:0}</style>' + cards);
 console.log('\n' + ok + ' of ' + places.length + ' have photos'); if (skipped.length) console.log('skipped:\n  ' + skipped.join('\n  '));

@@ -1,4 +1,4 @@
-/* Park Pin: self-contained styles (no dependency on the host site's CSS) */
+/* Pin Park: self-contained styles (no dependency on the host site's CSS) */
 .pp, .pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
 .pp {
   --pp-bg: #0e2a22;
