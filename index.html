@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/parkpin.css?v=5">
+  <link rel="stylesheet" href="/parkpin.css?v=6">
 </head>
 <body>
 
@@ -41,6 +41,8 @@
         <button class="pp-iconbtn" id="ppHelp" type="button" aria-label="How to play">?</button>
       </div>
     </header>
+
+    <div class="pp-modebar" id="ppModeBar" style="display:none"><span id="ppModeText"></span><a href="/">Today’s puzzle →</a></div>
 
     <section id="ppPlay">
       <div class="pp-round">
@@ -78,27 +80,35 @@
 
     <section class="pp-results" id="ppResults">
       <div class="pp-score-card">
-        <div class="pp-score-label">Today's score</div>
+        <div class="pp-score-label" id="ppScoreLabel">Today's score</div>
         <div class="pp-score" id="ppScore"></div>
         <div class="pp-rank" id="ppRank"></div>
         <div class="pp-emoji" id="ppEmoji"></div>
         <div class="pp-roundlist" id="ppRoundList"></div>
         <div class="pp-share-row">
           <button class="pp-btn pp-btn-primary" id="ppShare" type="button">Share my score</button>
+          <button class="pp-btn pp-btn-primary" id="ppAgain" type="button" style="display:none">Play another round</button>
         </div>
         <div class="pp-copied" id="ppCopied"></div>
       </div>
-      <div class="pp-stats">
+      <div class="pp-stats" id="ppStats">
         <div class="pp-stat"><b id="ppStPlayed">0</b><span>Played</span></div>
         <div class="pp-stat"><b id="ppStStreak">0</b><span>Streak</span></div>
         <div class="pp-stat"><b id="ppStBest">0</b><span>Best</span></div>
         <div class="pp-stat"><b id="ppStAvg">0</b><span>Average</span></div>
       </div>
-      <div class="pp-next">Next Park Pin in <b id="ppCountdown">--:--:--</b></div>
+      <div class="pp-next" id="ppNextLine">Next Park Pin in <b id="ppCountdown">--:--:--</b></div>
+      <div class="pp-more">
+        <div class="pp-more-label">Keep playing</div>
+        <a class="pp-more-btn" href="/?practice"><b>🎯 Practice</b><span>Five random places</span></a>
+        <a class="pp-more-btn" href="/?practice&amp;clue"><b>🧩 Clue mode</b><span>Get the fact, find the place</span></a>
+        <a class="pp-more-btn" href="/archive/"><b>📅 Past puzzles</b><span>Play days you missed</span></a>
+      </div>
     </section>
 
     <div class="pp-foot">
       New places every day at midnight, your time. Free, no sign-up.<br>
+      <a href="/?practice">Practice</a> · <a href="/?practice&amp;clue">Clue mode</a> · <a href="/archive/">Past puzzles</a><br>
       Made by Scott in Las Vegas · <a href="/about/">About &amp; privacy</a> · Also by me: <a href="https://www.rivianresource.com/?utm_source=playparkpin&amp;utm_medium=referral&amp;utm_content=footer">Rivian Resource</a>
     </div>
   </div>
@@ -121,7 +131,7 @@
 <script src="/vendor/d3-array.min.js"></script>
 <script src="/vendor/d3-geo.min.js"></script>
 <script src="/map.js?v=1"></script>
-<script src="/data.js?v=4"></script>
-<script src="/parkpin.js?v=5"></script>
+<script src="/data.js?v=5"></script>
+<script src="/parkpin.js?v=6"></script>
 </body>
 </html>

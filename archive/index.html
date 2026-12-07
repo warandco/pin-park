@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0e2a22"/>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9P7VTPB10Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9P7VTPB10Z');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/parkpin.css?v=5">
+  <style>
+    .pp-page{background:var(--pp-card);color:var(--pp-card-ink);border-radius:var(--pp-radius);padding:28px 26px;line-height:1.6;margin-top:18px}
+    .pp-page h1{font-family:"DM Sans",sans-serif;font-size:28px;margin:0 0 8px;color:var(--pp-card-ink)}
+    .pp-page h2{font-family:"DM Sans",sans-serif;font-size:18px;margin:24px 0 6px;color:var(--pp-card-ink)}
+    .pp-page p,.pp-page li{color:#2c3830;font-size:16px}
+    .pp-page a{color:var(--pp-gold-dark);font-weight:600}
+    .pp-page .pp-btn{display:inline-block;text-decoration:none;color:inherit;margin-top:8px}
+  </style>
+  <title>Past Puzzles | Park Pin</title>
+  <meta name="description" content="Missed a day of Park Pin? Play any past puzzle. Replays don't affect your streak."/>
+  <link rel="canonical" href="https://playparkpin.com/archive/"/>
+  <style>
+    .pp-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+    .pp-arch a{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #eee7d8;border-radius:12px;padding:12px;text-decoration:none;color:var(--pp-card-ink)}
+    .pp-arch a:hover{border-color:var(--pp-gold)}
+    .pp-arch b{font-family:"DM Sans",sans-serif;font-size:17px}
+    .pp-arch span{font-size:13px;color:var(--pp-card-dim)}
+    .pp-arch em{font-style:normal;font-size:13px;font-weight:700;color:#2f9e73}
+    .pp-arch em.todo{color:var(--pp-gold-dark)}
+  </style>
+</head>
+<body>
+<main class="pp">
+  <div class="pp-wrap">
+    <header class="pp-head">
+      <a class="pp-logo" href="/" aria-label="Park Pin home">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#13362c" stroke="#7fe0b5" stroke-opacity=".35"/><path d="M6 25 L13 14 L17 19 L21 12 L28 25 Z" fill="#2f9e73"/><path d="M21 12 L24 17 L22 16.5 L20.5 18 Z" fill="#fffaf0"/><path d="M17 4.5 C12.8 4.5 10.5 7.6 10.5 10.6 C10.5 14.4 17 20 17 20 C17 20 23.5 14.4 23.5 10.6 C23.5 7.6 21.2 4.5 17 4.5Z" fill="#e7a83c" stroke="#0e2a22" stroke-width="1.4"/><circle cx="17" cy="10.8" r="2.4" fill="#0e2a22"/></svg>
+        <div>
+          <div class="pp-logo-word">Park <span>Pin</span></div>
+          <div class="pp-sub">Daily map game</div>
+        </div>
+      </a>
+    </header>
+    <article class="pp-page">
+      <h1>Past puzzles</h1>
+      <p>Missed a day? Play it here. Replays don't count toward your streak or stats.</p>
+      <div class="pp-arch" id="ppArch"></div>
+      <p id="ppArchEmpty" style="display:none">Past puzzles show up here starting the day after Park Pin #1 (December 7, 2026). Come back tomorrow.</p>
+      <a class="pp-btn pp-btn-primary" href="/">Play today's Park Pin →</a>
+    </article>
+    <div class="pp-foot">Made by Scott in Las Vegas · <a href="/">Play</a> · <a href="/about/">About</a></div>
+  </div>
+</main>
+<script>
+(function(){
+  var LAUNCH=new Date(2026,11,7), now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var todayNo=Math.round((t-LAUNCH)/86400000)+1, store={};
+  try{store=JSON.parse(localStorage.getItem('parkpin-v1'))||{};}catch(e){}
+  var g=store.games||{}, a=store.archive||{}, box=document.getElementById('ppArch'), html='';
+  function score(x){return x&&x.done?x.rounds.reduce(function(s,r){return s+r.pts;},0):null;}
+  for(var n=todayNo-1;n>=1;n--){
+    var d=new Date(LAUNCH); d.setDate(d.getDate()+n-1);
+    var sc=score(g[n]), sr=score(a[n]);
+    var tag=sc!==null?'<em>'+sc+'/500</em>':sr!==null?'<em>'+sr+'/500 (replay)</em>':'<em class="todo">Not played</em>';
+    html+='<a href="/?p='+n+'"><b>#'+n+'</b><span>'+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'</span>'+tag+'</a>';
+  }
+  if(html) box.innerHTML=html; else document.getElementById('ppArchEmpty').style.display='';
+})();
+</script>
+</body>
+</html>

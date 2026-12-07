@@ -17,20 +17,51 @@
     return Math.round((a - LAUNCH) / 86400000);
   }
   var today = new Date();
-  var idx = Math.max(0, dayIndex(today));
-  var puzzleNo = idx + 1;
-  var picks = DATA.days[idx % DATA.days.length].map(function (i) {
+  var todayNo = Math.max(0, dayIndex(today)) + 1;
+  // Modes: daily (default), archive (?p=N, a past puzzle), practice (?practice, add &clue for clue mode).
+  var params = new URLSearchParams(location.search);
+  var mode = 'daily', puzzleNo = todayNo;
+  var askedNo = parseInt(params.get('p'), 10);
+  if (askedNo >= 1 && askedNo < todayNo) { mode = 'archive'; puzzleNo = askedNo; }
+  else if (params.has('practice')) mode = 'practice';
+  var clue = mode === 'practice' && params.has('clue');
+  function place(i, no) {
     var p = DATA.places[i];
-    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5], photo: p[7] || null, tier: puzzleNo === 1 ? 1 : (p[6] || 2) };
-  });
+    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5], photo: p[7] || null, tier: no === 1 ? 1 : (p[6] || 2) };
+  }
+  function practicePicks() {
+    var byTier = { 1: [], 2: [], 3: [] };
+    DATA.places.forEach(function (p, i) { (byTier[p[6] || 2] || byTier[2]).push(i); });
+    for (var tries = 0; tries < 200; tries++) {
+      var out = [], ok = true;
+      [[1, 2], [2, 2], [3, 1]].forEach(function (tn) {
+        for (var k = 0; k < tn[1]; k++) {
+          var pool = byTier[tn[0]], c = pool[Math.floor(Math.random() * pool.length)];
+          if (out.indexOf(c) >= 0) { ok = false; return; }
+          out.push(c);
+        }
+      });
+      for (var a = 0; ok && a < out.length; a++) for (var b = a + 1; b < out.length; b++) {
+        var A = DATA.places[out[a]], B = DATA.places[out[b]];
+        if (d3.geoDistance([A[4], A[3]], [B[4], B[3]]) * 3958.8 < 150) ok = false;
+      }
+      if (ok) return out;
+    }
+    return out;
+  }
+  var dayIdx = puzzleNo - 1;
+  var picks = (mode === 'practice' ? practicePicks() : DATA.days[dayIdx % DATA.days.length]).map(function (i) { return place(i, mode === 'practice' ? 0 : puzzleNo); });
 
   // ── Storage ──────────────────────────────────────────────────
   function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) {} }
   var store = load();
   store.games = store.games || {};
-  var game = store.games[puzzleNo] || { rounds: [], done: false };
-  store.games[puzzleNo] = game;
+  store.archive = store.archive || {};
+  var game;
+  if (mode === 'daily') { game = store.games[puzzleNo] || { rounds: [], done: false }; store.games[puzzleNo] = game; }
+  else if (mode === 'archive') { game = store.archive[puzzleNo] || { rounds: [], done: false }; store.archive[puzzleNo] = game; }
+  else game = { rounds: [], done: false }; // practice is never saved
 
   // ── Scoring ──────────────────────────────────────────────────
   function miles(a, b) { return d3.geoDistance(a, b) * 3958.8; }
@@ -118,7 +149,8 @@
     $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
     $('ppType').textContent = p.type; $('ppType').setAttribute('data-t', p.type);
     var tl = (TIERS[p.tier] || TIERS[1]).label; $('ppDiff').textContent = tl; $('ppDiff').style.display = tl ? '' : 'none'; $('ppDiff').setAttribute('data-tier', p.tier);
-    $('ppName').textContent = p.name;
+    $('ppName').textContent = clue ? p.fact : p.name;
+    $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
     $('ppLock').disabled = true; $('ppLock').textContent = 'Lock it in';
@@ -127,7 +159,7 @@
     $('ppTip').classList.remove('hide');
     $('ppTip').textContent = 'Tap the map where you think it is';
     setDots();
-    if (r === 0 && !game.started) { game.started = true; save(); track('parkpin_start', { puzzle: puzzleNo }); }
+    if (r === 0 && !game.started) { game.started = true; save(); track('parkpin_start', { puzzle: puzzleNo, mode: clue ? 'clue' : mode }); }
   }
 
   function onTap(evt) {
@@ -149,7 +181,7 @@
     $('ppHint').disabled = true;
     p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
     $('ppHintLine').innerHTML = 'Hint: it’s in <b>' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + '</b>. This place now scores half.';
-    track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1 });
+    track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
   }
 
   function animateDrive(from, to, done) {
@@ -208,6 +240,7 @@
 
   function recordFinish() {
     var t = total();
+    if (mode !== 'daily') { track('parkpin_complete', { puzzle: puzzleNo, score: t, hints: game.rounds.filter(function (r) { return r.hint; }).length, mode: clue ? 'clue' : mode }); return; }
     store.stats = store.stats || { played: 0, best: 0, sum: 0, streak: 0, maxStreak: 0, last: null };
     var s = store.stats;
     if (s.last === puzzleNo) return;
@@ -215,12 +248,12 @@
     s.streak = (s.last === puzzleNo - 1) ? s.streak + 1 : 1;
     s.maxStreak = Math.max(s.maxStreak, s.streak);
     s.last = puzzleNo;
-    track('parkpin_complete', { puzzle: puzzleNo, score: t, hints: game.rounds.filter(function (r) { return r.hint; }).length });
+    track('parkpin_complete', { puzzle: puzzleNo, score: t, hints: game.rounds.filter(function (r) { return r.hint; }).length, mode: 'daily' });
   }
 
   function shareText() {
     var t = total();
-    return 'Park Pin #' + puzzleNo + ' 🌲 ' + t + '/500\n' +
+    return 'Park Pin #' + puzzleNo + (mode === 'archive' ? ' (replay)' : '') + ' 🌲 ' + t + '/500\n' +
       game.rounds.map(function (r) { return square(r.pts); }).join('') + '\n' +
       rank(t) + '\nhttps://playparkpin.com';
   }
@@ -238,6 +271,12 @@
       var b = document.createElement('span'); b.textContent = r.mi.toLocaleString() + ' mi · ' + r.pts + (r.hint ? ' (hint)' : '');
       row.appendChild(a); row.appendChild(b); list.appendChild(row);
     });
+    var daily = mode === 'daily';
+    $('ppScoreLabel').textContent = daily ? "Today's score" : mode === 'archive' ? 'Park Pin #' + puzzleNo + ' score' : (clue ? 'Clue mode score' : 'Practice score');
+    $('ppStats').style.display = daily ? '' : 'none';
+    $('ppNextLine').style.display = daily ? '' : 'none';
+    $('ppShare').style.display = mode === 'practice' ? 'none' : '';
+    $('ppAgain').style.display = mode === 'practice' ? '' : 'none';
     var s = store.stats || { played: 1, best: t, sum: t, streak: 1 };
     $('ppStPlayed').textContent = s.played;
     $('ppStStreak').textContent = s.streak;
@@ -245,7 +284,7 @@
     $('ppStAvg').textContent = Math.round(s.sum / Math.max(1, s.played));
     $('ppStreakChip').textContent = '🔥 ' + s.streak;
     $('ppResults').classList.add('show');
-    countdown();
+    if (daily) countdown();
     if (animated !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -275,7 +314,14 @@
   function boot() {
     drawMap();
     var d = today.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-    $('ppSub').textContent = 'Daily #' + puzzleNo + ' · ' + d;
+    if (mode === 'daily') $('ppSub').textContent = 'Daily #' + puzzleNo + ' · ' + d;
+    else {
+      var pd = new Date(LAUNCH); pd.setDate(pd.getDate() + puzzleNo - 1);
+      $('ppSub').textContent = mode === 'archive' ? 'Past puzzle #' + puzzleNo + ' · ' + pd.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : (clue ? 'Clue mode · practice' : 'Practice round');
+      $('ppModeBar').style.display = '';
+      $('ppModeText').textContent = mode === 'archive' ? 'Replaying a past puzzle. It doesn’t affect your streak.' : (clue ? 'Clue mode: you get the fact, not the name. Just for fun, not counted.' : 'Practice: five random places, just for fun. Not counted.');
+    }
+    $('ppAgain').addEventListener('click', function () { location.reload(); });
     var st = store.stats;
     $('ppStreakChip').textContent = '🔥 ' + (st && st.last >= puzzleNo - 1 ? st.streak : 0);
     svg.addEventListener('click', onTap);
