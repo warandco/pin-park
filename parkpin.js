@@ -144,6 +144,19 @@
   }
   function clearHighlight() { Object.keys(stateEls).forEach(function (k) { stateEls[k].setAttribute('class', 'land'); }); }
 
+  // Clue mode: blank out words from the place's own name and its state names so the fact doesn't give it away.
+  var GENERIC = /^(national|park|parks|state|trail|monument|lake|mount|falls|canyon|river|island|islands|rock|point|the|area|recreation|seashore|lakeshore|memorial|preserve|natural|valley|bridge|creek|glen|hills|dunes|wilderness|springs|military)$/;
+  function maskClue(p) {
+    var words = p.name.replace(/[^A-Za-zÀ-ÿʻ'\s-]/g, ' ').split(/[\s-]+/).filter(function (w) { return w.length >= 4 && !GENERIC.test(w.toLowerCase()); });
+    p.states.forEach(function (s) { if (STATE_NAMES[s]) words.push(STATE_NAMES[s]); });
+    var out = p.fact;
+    words.forEach(function (w) {
+      var stem = w.replace(/ʻ/g, '.?').replace(/(es|s)$/i, '');
+      out = out.replace(new RegExp('\\b' + stem + '[a-zʻ]*(\'s)?\\b', 'gi'), '_____');
+    });
+    return out;
+  }
+
   function startRound() {
     var r = game.rounds.length;
     if (r >= ROUNDS) return showResults(false);
@@ -154,7 +167,7 @@
     $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
     $('ppType').textContent = p.type; $('ppType').setAttribute('data-t', p.type);
     var tl = (TIERS[p.tier] || TIERS[1]).label; $('ppDiff').textContent = tl; $('ppDiff').style.display = tl ? '' : 'none'; $('ppDiff').setAttribute('data-tier', p.tier);
-    $('ppName').textContent = clue ? p.fact : p.name;
+    $('ppName').textContent = clue ? maskClue(p) : p.name;
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
