@@ -64,7 +64,18 @@ for (let d = days.length; d < DAYS; d++) {
 }
 const slug = x => x.normalize('NFKD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[\s_]+/g, '-');
 const photos = fs.existsSync('photos.json') ? JSON.parse(fs.readFileSync('photos.json')) : {};
-const photo = n => { const c = photos[slug(n)]; return c && fs.existsSync('../photos/' + slug(n) + '.webp') ? [slug(n), c.artist, c.license, c.page] : 0; };
+// Tidy Commons author strings for the credit line.
+function cleanArtist(a) {
+  let s = String(a || '');
+  let m = s.match(/No machine-readable author provided\.\s*(.+?) assumed/i); if (m) s = m[1];
+  m = s.match(/The original uploader was (.+?) at /i); if (m) s = m[1];
+  s = s.replace(/\s*derivative work:.*$/i, '').replace(/\s*\((talk|@)[^)]*\)/gi, '').replace(/Flickr user:\s*/i, '').replace(/\b(en:)?User:/gi, '')
+      .replace(/https?:\/\/\S+/g, '').replace(/\s+-\s+.*$/, '').replace(/,\s*\(([^)]*)\)/, ' ($1)').replace(/,\s*$/, '').replace(/\s+/g, ' ').trim();
+  if (/^unknown/i.test(s) || !s) return 'Wikimedia Commons';
+  if (s.length > 40) s = s.slice(0, 40).replace(/[\s,]+\S*$/, '') + '…';
+  return s;
+}
+const photo = n => { const c = photos[slug(n)]; return c && fs.existsSync('../photos/' + slug(n) + '.webp') ? [slug(n), cleanArtist(c.artist), c.license, c.page] : 0; };
 const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2, photo(n)]), days };
 fs.mkdirSync('out', { recursive: true });
 fs.writeFileSync('out/data.js', 'window.PARKPIN_DATA=' + JSON.stringify(data) + ';');
