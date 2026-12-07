@@ -1,0 +1,1206 @@
+{
+ "acadia-national-park": {
+  "name": "Acadia National Park",
+  "file": "File:Acadia_National_Park_02.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Acadia_National_Park_02.JPG",
+  "artist": "Plh1234us",
+  "license": "CC BY-SA 3.0"
+ },
+ "arches-national-park": {
+  "name": "Arches National Park",
+  "file": "File:Delicate_arch_sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg",
+  "artist": "Palacemusic",
+  "license": "CC BY-SA 3.0"
+ },
+ "badlands-national-park": {
+  "name": "Badlands National Park",
+  "file": "File:MK00609_Badlands.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MK00609_Badlands.jpg",
+  "artist": "Martin Kraft",
+  "license": "CC BY-SA 3.0"
+ },
+ "big-bend-national-park": {
+  "name": "Big Bend National Park",
+  "file": "File:Canyon,_Rio_Grande,_Texas.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Canyon,_Rio_Grande,_Texas.jpeg",
+  "artist": "Michael from Minnesota (@Michael)",
+  "license": "CC BY-SA 2.0"
+ },
+ "biscayne-national-park": {
+  "name": "Biscayne National Park",
+  "file": "File:Biscayne.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Biscayne.JPG",
+  "artist": "Catholic 85 at English Wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ "black-canyon-of-the-gunnison": {
+  "name": "Black Canyon of the Gunnison",
+  "file": "File:Black_Canyon_and_Gunnison_River_2008.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_Canyon_and_Gunnison_River_2008.jpg",
+  "artist": "Terry Foote",
+  "license": "CC BY-SA 4.0"
+ },
+ "bryce-canyon-national-park": {
+  "name": "Bryce Canyon National Park",
+  "file": "File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg",
+  "artist": "King of Hearts",
+  "license": "CC BY-SA 4.0"
+ },
+ "canyonlands-national-park": {
+  "name": "Canyonlands National Park",
+  "file": "File:Green_River_Overlook_Ekker_Butte.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_River_Overlook_Ekker_Butte.jpg",
+  "artist": "au_ears",
+  "license": "CC BY-SA 2.0"
+ },
+ "capitol-reef-national-park": {
+  "name": "Capitol Reef National Park",
+  "file": "File:Capitol_Reef_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Capitol_Reef_National_Park.jpg",
+  "artist": "Wolfgang Staudt",
+  "license": "CC BY 2.0"
+ },
+ "carlsbad-caverns-national-park": {
+  "name": "Carlsbad Caverns National Park",
+  "file": "File:Carlsbad_Interior_Formations.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carlsbad_Interior_Formations.jpg",
+  "artist": "Eric Guinther, User:Marshman",
+  "license": "CC BY-SA 3.0"
+ },
+ "channel-islands-national-park": {
+  "name": "Channel Islands National Park",
+  "file": "File:Channel_Islands_National_Park_by_Sentinel-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Channel_Islands_National_Park_by_Sentinel-2.jpg",
+  "artist": "Copernicus Sentinel-2, ESA",
+  "license": "CC BY-SA 3.0 igo"
+ },
+ "crater-lake-national-park": {
+  "name": "Crater Lake National Park",
+  "file": "File:Above_Crater_Lake_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Above_Crater_Lake_(cropped).jpg",
+  "artist": "Athleticamps derivative work: User:Maps and stuff (cropped to 2.5:1 ratio, elimi",
+  "license": "CC BY-SA 4.0"
+ },
+ "cuyahoga-valley-national-park": {
+  "name": "Cuyahoga Valley National Park",
+  "file": "File:Cuyahoga_Valley_National_Park_20.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cuyahoga_Valley_National_Park_20.jpg",
+  "artist": "Niagara66",
+  "license": "CC BY-SA 4.0"
+ },
+ "death-valley-national-park": {
+  "name": "Death Valley National Park",
+  "file": "File:Mesquite_Sand_Dunes_in_Death_Valley.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mesquite_Sand_Dunes_in_Death_Valley.jpg",
+  "artist": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0"
+ },
+ "denali-national-park": {
+  "name": "Denali National Park",
+  "file": "File:Every_Road-_Denali_(7945497984).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Every_Road-_Denali_(7945497984).jpg",
+  "artist": "Denali National Park and Preserve",
+  "license": "Public domain"
+ },
+ "dry-tortugas-national-park": {
+  "name": "Dry Tortugas National Park",
+  "file": "File:Fort-Jefferson_Dry-Tortugas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort-Jefferson_Dry-Tortugas.jpg",
+  "artist": "U.S. National Park Service",
+  "license": "Public domain"
+ },
+ "everglades-national-park": {
+  "name": "Everglades National Park",
+  "file": "File:Sunset_over_the_River_of_Grass,_NPSphoto,_G.Gardner_(9255157507).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_River_of_Grass,_NPSphoto,_G.Gardner_(9255157507).jpg",
+  "artist": "Everglades NPS from Homestead, Florida, United States",
+  "license": "Public domain"
+ },
+ "gates-of-the-arctic-national-park": {
+  "name": "Gates of the Arctic National Park",
+  "file": "File:Remote_river_in_Gates_of_the_Arctic_(16524035298).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Remote_river_in_Gates_of_the_Arctic_(16524035298).jpg",
+  "artist": "Sean Tevebaugh, National Park Service",
+  "license": "Public domain"
+ },
+ "gateway-arch-national-park": {
+  "name": "Gateway Arch National Park",
+  "file": "File:Gateway_Arch,_St._Louis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gateway_Arch,_St._Louis.jpg",
+  "artist": "Lewis Hulbert",
+  "license": "CC BY-SA 4.0"
+ },
+ "glacier-national-park": {
+  "name": "Glacier National Park",
+  "file": "File:Mountain_Goat_at_Hidden_Lake.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mountain_Goat_at_Hidden_Lake.jpg",
+  "artist": "Robert M. Russell",
+  "license": "CC BY-SA 4.0"
+ },
+ "grand-canyon-national-park": {
+  "name": "Grand Canyon National Park",
+  "file": "File:Dawn_on_the_S_rim_of_the_Grand_Canyon_(8645178272).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dawn_on_the_S_rim_of_the_Grand_Canyon_(8645178272).jpg",
+  "artist": "Murray Foubister",
+  "license": "CC BY-SA 2.0"
+ },
+ "grand-teton-national-park": {
+  "name": "Grand Teton National Park",
+  "file": "File:Barns_grand_tetons.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Barns_grand_tetons.jpg",
+  "artist": "Jon Sullivan, PD Photo.",
+  "license": "Public domain"
+ },
+ "great-basin-national-park": {
+  "name": "Great Basin National Park",
+  "file": "File:Prometheus_Wheeler.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prometheus_Wheeler.jpg",
+  "artist": "James R Bouldin (talk · contribs)",
+  "license": "Public domain"
+ },
+ "great-sand-dunes-national-park": {
+  "name": "Great Sand Dunes National Park",
+  "file": "File:Great_Sand_Dunes_National_Park_and_Preserve,_United_States_(Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Sand_Dunes_National_Park_and_Preserve,_United_States_(Unsplash).jpg",
+  "artist": "Lionello DelPiccolo liodp",
+  "license": "CC0"
+ },
+ "great-smoky-mountains-national-park": {
+  "name": "Great Smoky Mountains National Park",
+  "file": "File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg",
+  "artist": "AppalachianCentrist",
+  "license": "CC BY-SA 4.0"
+ },
+ "guadalupe-mountains-national-park": {
+  "name": "Guadalupe Mountains National Park",
+  "file": "File:Guadalupe_Peak_from_Hunter_Peak.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guadalupe_Peak_from_Hunter_Peak.jpg",
+  "artist": "CarlCarlsonIV",
+  "license": "CC BY-SA 4.0"
+ },
+ "haleakala-national-park": {
+  "name": "Haleakalā National Park",
+  "file": "File:Haleakala_National_Park_02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haleakala_National_Park_02.jpg",
+  "artist": "Niagara66",
+  "license": "CC BY-SA 4.0"
+ },
+ "hawaii-volcanoes-national-park": {
+  "name": "Hawaiʻi Volcanoes National Park",
+  "file": "File:Pāhoehoe_and_Aa_flows_at_Hawaii.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:P%C4%81hoehoe_and_Aa_flows_at_Hawaii.jpg",
+  "artist": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0"
+ },
+ "hot-springs-national-park": {
+  "name": "Hot Springs National Park",
+  "file": "File:Hot_Springs_National_Park_007.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hot_Springs_National_Park_007.jpg",
+  "artist": "Brandonrush",
+  "license": "CC BY-SA 3.0"
+ },
+ "indiana-dunes-national-park": {
+  "name": "Indiana Dunes National Park",
+  "file": "File:Indiana_Dunes_National_Lakeshore,_Michigan_City,_Indiana,_Estados_Unidos,_2012-10-20,_DD_03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Indiana_Dunes_National_Lakeshore,_Michigan_City,_Indiana,_Estados_Unidos,_2012-10-20,_DD_03.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 3.0"
+ },
+ "isle-royale-national-park": {
+  "name": "Isle Royale National Park",
+  "file": "File:Edisen_Fishery_at_IRNP.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Edisen_Fishery_at_IRNP.jpg",
+  "artist": "William Wadas",
+  "license": "CC BY-SA 4.0"
+ },
+ "joshua-tree-national-park": {
+  "name": "Joshua Tree National Park",
+  "file": "File:Joshua_Tree_-_Cyclops_+_Potato_Head_-_Sunrise.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Joshua_Tree_-_Cyclops_%2B_Potato_Head_-_Sunrise.jpg",
+  "artist": "Jarek Tuszyński",
+  "license": "CC BY-SA 3.0"
+ },
+ "katmai-national-park": {
+  "name": "Katmai National Park",
+  "file": "File:Katmai_Crater_1980.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Katmai_Crater_1980.jpg",
+  "artist": "Captain Budd Christman, NOAA Corps",
+  "license": "Public domain"
+ },
+ "kenai-fjords-national-park": {
+  "name": "Kenai Fjords National Park",
+  "file": "File:Kenai_Fjords_coast.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kenai_Fjords_coast.jpg",
+  "artist": "NPS",
+  "license": "Public domain"
+ },
+ "kings-canyon-national-park": {
+  "name": "Kings Canyon National Park",
+  "file": "File:KingsCanyonNP.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:KingsCanyonNP.JPG",
+  "artist": "Crd637",
+  "license": "CC BY-SA 3.0"
+ },
+ "kobuk-valley-national-park": {
+  "name": "Kobuk Valley National Park",
+  "file": "File:Kobuk_Bendlova_235.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kobuk_Bendlova_235.jpg",
+  "artist": "16Terezka",
+  "license": "CC BY-SA 3.0"
+ },
+ "lake-clark-national-park": {
+  "name": "Lake Clark National Park",
+  "file": "File:Lake_Clark_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Clark_National_Park.jpg",
+  "artist": "Unknown",
+  "license": "Public domain"
+ },
+ "lassen-volcanic-national-park": {
+  "name": "Lassen Volcanic National Park",
+  "file": "File:Lassen_Peak_and_Lake_Helen.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lassen_Peak_and_Lake_Helen.jpg",
+  "artist": "NPS Photo",
+  "license": "Public domain"
+ },
+ "mammoth-cave-national-park": {
+  "name": "Mammoth Cave National Park",
+  "file": "File:Mammoth_Cave_Rotunda_(USGS_Lwt02830).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mammoth_Cave_Rotunda_(USGS_Lwt02830).jpg",
+  "artist": "Willis Thomas Lee",
+  "license": "Public domain"
+ },
+ "mesa-verde-national-park": {
+  "name": "Mesa Verde National Park",
+  "file": "File:Cliff_Palace-Colorado-Mesa_Verde_NP.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cliff_Palace-Colorado-Mesa_Verde_NP.jpg",
+  "artist": "Tobi 87",
+  "license": "CC BY-SA 4.0"
+ },
+ "mount-rainier-national-park": {
+  "name": "Mount Rainier National Park",
+  "file": "File:Mount_Rainier_from_above_Myrtle_Falls_in_August.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Rainier_from_above_Myrtle_Falls_in_August.JPG",
+  "artist": "Samuel Kerr",
+  "license": "CC BY-SA 3.0"
+ },
+ "new-river-gorge-national-park": {
+  "name": "New River Gorge National Park",
+  "file": "File:Grandview_Overlook,_New_River.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grandview_Overlook,_New_River.jpg",
+  "artist": "Aparkswv",
+  "license": "CC BY-SA 4.0"
+ },
+ "north-cascades-national-park": {
+  "name": "North Cascades National Park",
+  "file": "File:Cascade_Pass_and_Pelton_Basin.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cascade_Pass_and_Pelton_Basin.jpg",
+  "artist": "National Park Service/Deby Dixon",
+  "license": "Public domain"
+ },
+ "olympic-national-park": {
+  "name": "Olympic National Park",
+  "file": "File:Cedar_Creek_Abbey_Island_Ruby_Beach.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cedar_Creek_Abbey_Island_Ruby_Beach.jpg",
+  "artist": "Adbar",
+  "license": "CC BY-SA 3.0"
+ },
+ "petrified-forest-national-park": {
+  "name": "Petrified Forest National Park",
+  "file": "File:Jasper_Forest_at_Petrified_Forest_NP_in_AZ_12.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jasper_Forest_at_Petrified_Forest_NP_in_AZ_12.jpg",
+  "artist": "Jeffhollett",
+  "license": "CC BY-SA 4.0"
+ },
+ "pinnacles-national-park": {
+  "name": "Pinnacles National Park",
+  "file": "File:Rock_formations_at_Pinnacles_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_formations_at_Pinnacles_National_Park.jpg",
+  "artist": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0"
+ },
+ "redwood-national-park": {
+  "name": "Redwood National Park",
+  "file": "File:Redwood_National_Park,_fog_in_the_forest.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Redwood_National_Park,_fog_in_the_forest.jpg",
+  "artist": "Michael Schweppe",
+  "license": "CC BY-SA 2.0"
+ },
+ "rocky-mountain-national-park": {
+  "name": "Rocky Mountain National Park",
+  "file": "File:Rocky_Mountain_National_Park_in_September_2011_-_Glacier_Gorge_from_Bear_Lake.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rocky_Mountain_National_Park_in_September_2011_-_Glacier_Gorge_from_Bear_Lake.JPG",
+  "artist": "Daniel Mayer (Mav)",
+  "license": "CC BY-SA 3.0"
+ },
+ "saguaro-national-park": {
+  "name": "Saguaro National Park",
+  "file": "File:Saguaro_Sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saguaro_Sunset.jpg",
+  "artist": "Saguaro Pictures",
+  "license": "CC BY 3.0"
+ },
+ "sequoia-national-park": {
+  "name": "Sequoia National Park",
+  "file": "File:General_Sherman_Tree_in_Sequoia_National_Park_-_June_2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:General_Sherman_Tree_in_Sequoia_National_Park_-_June_2022.jpg",
+  "artist": "Marty Aligata",
+  "license": "CC BY-SA 4.0"
+ },
+ "shenandoah-national-park": {
+  "name": "Shenandoah National Park",
+  "file": "File:Skyline_Drive_in_the_Fall_(21852619608).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Skyline_Drive_in_the_Fall_(21852619608).jpg",
+  "artist": "Shenandoah National Park from Virginia",
+  "license": "Public domain"
+ },
+ "theodore-roosevelt-national-park": {
+  "name": "Theodore Roosevelt National Park",
+  "file": "File:View_of_Theodore_Roosevelt_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_Theodore_Roosevelt_National_Park.jpg",
+  "artist": "NPS/Mark Hoffman",
+  "license": "Public domain"
+ },
+ "voyageurs-national-park": {
+  "name": "Voyageurs National Park",
+  "file": "File:Voyageurs_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Voyageurs_National_Park.jpg",
+  "artist": "Unknown",
+  "license": "Public domain"
+ },
+ "white-sands-national-park": {
+  "name": "White Sands National Park",
+  "file": "File:White_Sands_National_Park_visitor_center_and_native_plant_garden,_New_Mexico,_United_States.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Sands_National_Park_visitor_center_and_native_plant_garden,_New_Mexico,_United_States.jpg",
+  "artist": "uncredited National Park Service employee",
+  "license": "Public domain"
+ },
+ "wind-cave-national-park": {
+  "name": "Wind Cave National Park",
+  "file": "File:Skyway_Lake,_stalactites,_Wind_Cave.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Skyway_Lake,_stalactites,_Wind_Cave.jpg",
+  "artist": "National Park Service of the United States of America",
+  "license": "Public domain"
+ },
+ "wrangellst-elias-national-park": {
+  "name": "Wrangell–St. Elias National Park",
+  "file": "File:Mt_Saint_Elias,_South_Central_Alaska.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt_Saint_Elias,_South_Central_Alaska.jpg",
+  "artist": "Mr. David Sinson, NOAA, Office of Coast Survey",
+  "license": "Public domain"
+ },
+ "yellowstone-national-park": {
+  "name": "Yellowstone National Park",
+  "file": "File:Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0"
+ },
+ "yosemite-national-park": {
+  "name": "Yosemite National Park",
+  "file": "File:Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg",
+  "artist": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0"
+ },
+ "zion-national-park": {
+  "name": "Zion National Park",
+  "file": "File:Zion_angels_landing_view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zion_angels_landing_view.jpg",
+  "artist": "Diliff",
+  "license": "CC BY-SA 3.0"
+ },
+ "valley-of-fire-state-park": {
+  "name": "Valley of Fire State Park",
+  "file": "File:Valley_of_fire_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Valley_of_fire_State_Park.jpg",
+  "artist": "Clément Bardot",
+  "license": "CC BY-SA 3.0"
+ },
+ "custer-state-park": {
+  "name": "Custer State Park",
+  "file": "File:Adult_bison_and_calf,_Custer_State_Park,_South_Dakota_(2009-08-25).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Adult_bison_and_calf,_Custer_State_Park,_South_Dakota_(2009-08-25).jpg",
+  "artist": "Guimir",
+  "license": "Public domain"
+ },
+ "palo-duro-canyon-state-park": {
+  "name": "Palo Duro Canyon State Park",
+  "file": "File:Campground2_Palo_Duro_Canyon_State_Park_Texas_2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Campground2_Palo_Duro_Canyon_State_Park_Texas_2024.jpg",
+  "artist": "Larry D. Moore",
+  "license": "CC BY 4.0"
+ },
+ "letchworth-state-park": {
+  "name": "Letchworth State Park",
+  "file": "File:Letchworth_State_Park_Upper_Falls_and_Genesee_Arch_Bridge_July_2022.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Letchworth_State_Park_Upper_Falls_and_Genesee_Arch_Bridge_July_2022.jpeg",
+  "artist": "Dough4872",
+  "license": "CC BY-SA 4.0"
+ },
+ "niagara-falls-state-park": {
+  "name": "Niagara Falls State Park",
+  "file": "File:Niagara_Falls_2009.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Niagara_Falls_2009.jpg",
+  "artist": "Ad Meskens",
+  "license": "CC BY-SA 3.0"
+ },
+ "anza-borrego-desert-state-park": {
+  "name": "Anza-Borrego Desert State Park",
+  "file": "File:Fontspoint02262006.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Fontspoint02262006.JPG",
+  "artist": "No machine-readable author provided. Miskatonic assumed (based on copyright clai",
+  "license": "CC BY 2.5"
+ },
+ "julia-pfeiffer-burns-state-park": {
+  "name": "Julia Pfeiffer Burns State Park",
+  "file": "File:Julia_Pfeiffer_Burns_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Julia_Pfeiffer_Burns_State_Park.jpg",
+  "artist": "Wordydave",
+  "license": "CC BY-SA 3.0"
+ },
+ "baxter-state-park": {
+  "name": "Baxter State Park",
+  "file": "File:TJWikiBaxterKatahdin.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:TJWikiBaxterKatahdin.JPG",
+  "artist": "TJ aka Teej at English Wikipedia",
+  "license": "Public domain"
+ },
+ "dead-horse-point-state-park": {
+  "name": "Dead Horse Point State Park",
+  "file": "File:Dead_Horse_Point2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dead_Horse_Point2.jpg",
+  "artist": "Mike Nielsen",
+  "license": "CC BY-SA 2.0"
+ },
+ "goblin-valley-state-park": {
+  "name": "Goblin Valley State Park",
+  "file": "File:Utah_-_North_America_-_Goblin_Valley_State_Park_-_Hoodoos_(4892269801).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Utah_-_North_America_-_Goblin_Valley_State_Park_-_Hoodoos_(4892269801).jpg",
+  "artist": "CGP Grey",
+  "license": "CC BY 2.0"
+ },
+ "kodachrome-basin-state-park": {
+  "name": "Kodachrome Basin State Park",
+  "file": "File:Clouds_over_Kodachrome_Basin_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Clouds_over_Kodachrome_Basin_State_Park.jpg",
+  "artist": "Photographersnature",
+  "license": "CC BY-SA 3.0"
+ },
+ "snow-canyon-state-park": {
+  "name": "Snow Canyon State Park",
+  "file": "File:Snow_Canyon_Utah_March_2019.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Snow_Canyon_Utah_March_2019.jpg",
+  "artist": "Wilson44691",
+  "license": "CC0"
+ },
+ "slide-rock-state-park": {
+  "name": "Slide Rock State Park",
+  "file": "File:Slide_Rock,_Oak_Creek_Canyon,_AZ_9-15_(21721214731).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Slide_Rock,_Oak_Creek_Canyon,_AZ_9-15_(21721214731).jpg",
+  "artist": "Don Graham from Redlands, CA, USA - God bless it!",
+  "license": "CC BY-SA 2.0"
+ },
+ "smith-rock-state-park": {
+  "name": "Smith Rock State Park",
+  "file": "File:Scenic_view_of_Smith_Rock.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Scenic_view_of_Smith_Rock.jpg",
+  "artist": "Ennetws",
+  "license": "Public domain"
+ },
+ "silver-falls-state-park": {
+  "name": "Silver Falls State Park",
+  "file": "File:South_Falls,_Silver_Falls_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:South_Falls,_Silver_Falls_State_Park.jpg",
+  "artist": "Kelvin Kay -- Kkmd at English Wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ "cape-disappointment-state-park": {
+  "name": "Cape Disappointment State Park",
+  "file": "File:Cape_Disappointment_and_Cape_Disappointment_Light.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Disappointment_and_Cape_Disappointment_Light.jpg",
+  "artist": "Adbar",
+  "license": "CC BY-SA 3.0"
+ },
+ "deception-pass-state-park": {
+  "name": "Deception Pass State Park",
+  "file": "File:Deception_Pass_Bridge_03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Deception_Pass_Bridge_03.jpg",
+  "artist": "J Brew",
+  "license": "CC BY-SA 2.0"
+ },
+ "hocking-hills-state-park": {
+  "name": "Hocking Hills State Park",
+  "file": "File:HockingHillsAshCave.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HockingHillsAshCave.jpg",
+  "artist": "Ramseybuckeye",
+  "license": "Public domain"
+ },
+ "starved-rock-state-park": {
+  "name": "Starved Rock State Park",
+  "file": "File:Starved_Rock_Illinois_on_Illinois_River.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Starved_Rock_Illinois_on_Illinois_River.jpg",
+  "artist": "Chris Light (talk)",
+  "license": "CC BY-SA 3.0"
+ },
+ "tahquamenon-falls-state-park": {
+  "name": "Tahquamenon Falls State Park",
+  "file": "File:Upper_Tahquamenon_Falls_(1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Upper_Tahquamenon_Falls_(1).jpg",
+  "artist": "Dawn Endico from Menlo Park, California",
+  "license": "CC BY-SA 2.0"
+ },
+ "itasca-state-park": {
+  "name": "Itasca State Park",
+  "file": "File:Mississippi_River_at_Itasca.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mississippi_River_at_Itasca.jpg",
+  "artist": "Mark Evans from Orange City, USA",
+  "license": "CC BY 2.0"
+ },
+ "devils-lake-state-park": {
+  "name": "Devil's Lake State Park",
+  "file": "File:East_Bluff.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:East_Bluff.jpg",
+  "artist": "Joshua Mayer from Madison, WI, USA",
+  "license": "CC BY-SA 2.0"
+ },
+ "fall-creek-falls-state-park": {
+  "name": "Fall Creek Falls State Park",
+  "file": "File:Fall_creek_falls_2003.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fall_creek_falls_2003.jpg",
+  "artist": "Ichabod",
+  "license": "CC BY-SA 3.0"
+ },
+ "chimney-rock-state-park": {
+  "name": "Chimney Rock State Park",
+  "file": "File:Chimney_Rock_State_Park-20080811.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_State_Park-20080811.jpeg",
+  "artist": "Jmturner",
+  "license": "Public domain"
+ },
+ "grandfather-mountain-state-park": {
+  "name": "Grandfather Mountain State Park",
+  "file": "File:Grandfather_Mountain-27527-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain-27527-1.jpg",
+  "artist": "Ken Thomas",
+  "license": "Public domain"
+ },
+ "cloudland-canyon-state-park": {
+  "name": "Cloudland Canyon State Park",
+  "file": "File:Cloudland_Waterfall_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cloudland_Waterfall_2.jpg",
+  "artist": "Ronmacal at English Wikipedia",
+  "license": "Public domain"
+ },
+ "providence-canyon-state-park": {
+  "name": "Providence Canyon State Park",
+  "file": "File:Providence_Canyon_from_rim.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Providence_Canyon_from_rim.jpg",
+  "artist": "Robbie Honerkamp",
+  "license": "CC BY-SA 3.0"
+ },
+ "ichetucknee-springs-state-park": {
+  "name": "Ichetucknee Springs State Park",
+  "file": "File:Head_Spring.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Head_Spring.jpg",
+  "artist": "Pengd0t",
+  "license": "CC BY-SA 4.0"
+ },
+ "bahia-honda-state-park": {
+  "name": "Bahia Honda State Park",
+  "file": "File:Bahia_Honda_State_Park_(9189349800).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bahia_Honda_State_Park_(9189349800).jpg",
+  "artist": "KimonBerlin",
+  "license": "CC BY-SA 2.0"
+ },
+ "john-pennekamp-coral-reef-state-park": {
+  "name": "John Pennekamp Coral Reef State Park",
+  "file": "File:Fish_and_corals_in_John_Pennekamp_Marine_Park_(2351507031).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_and_corals_in_John_Pennekamp_Marine_Park_(2351507031).jpg",
+  "artist": "Matt Kieffer from London, United Kingdom",
+  "license": "CC BY-SA 2.0"
+ },
+ "petit-jean-state-park": {
+  "name": "Petit Jean State Park",
+  "file": "File:Cedar_Falls_Trail,_Petit_Jean_State_Park_010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cedar_Falls_Trail,_Petit_Jean_State_Park_010.jpg",
+  "artist": "Brandonrush",
+  "license": "CC BY-SA 3.0"
+ },
+ "watkins-glen-state-park": {
+  "name": "Watkins Glen State Park",
+  "file": "File:Watkins_Glen_by_Peter_Rivera.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Watkins_Glen_by_Peter_Rivera.jpg",
+  "artist": "Flickr user: Peter Rivera Stamford, Connecticut https://www.flickr.com/people/ri",
+  "license": "CC BY 2.0"
+ },
+ "ricketts-glen-state-park": {
+  "name": "Ricketts Glen State Park",
+  "file": "File:Rglenn05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rglenn05.jpg",
+  "artist": "en:User:Msitler",
+  "license": "Public domain"
+ },
+ "ohiopyle-state-park": {
+  "name": "Ohiopyle State Park",
+  "file": "File:Jonathan's_Run_Falls.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jonathan%27s_Run_Falls.jpg",
+  "artist": "Hubert Stoffels from Pittsburgh, USA",
+  "license": "CC BY 2.0"
+ },
+ "franconia-notch-state-park": {
+  "name": "Franconia Notch State Park",
+  "file": "File:Old_Man_of_the_Mountain_overlay_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Man_of_the_Mountain_overlay_2.jpg",
+  "artist": "Rob Gallagher",
+  "license": "Public domain"
+ },
+ "waimea-canyon-state-park": {
+  "name": "Waimea Canyon State Park",
+  "file": "File:Waimea_Canyon_mar_2010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Waimea_Canyon_mar_2010.jpg",
+  "artist": "Aaronbernstein",
+  "license": "CC BY-SA 3.0"
+ },
+ "na-pali-coast-state-wilderness-park": {
+  "name": "Nā Pali Coast State Wilderness Park",
+  "file": "File:Pāhoehoe_and_Aa_flows_at_Hawaii.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:P%C4%81hoehoe_and_Aa_flows_at_Hawaii.jpg",
+  "artist": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0"
+ },
+ "chugach-state-park": {
+  "name": "Chugach State Park",
+  "file": "File:Bashful_Peak.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bashful_Peak.jpg",
+  "artist": "Paxson Woelber",
+  "license": "CC BY-SA 3.0"
+ },
+ "emerald-bay-state-park": {
+  "name": "Emerald Bay State Park",
+  "file": "File:Emerald_Bay,_Lake_Tahoe,_California._2015.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe,_California._2015.jpg",
+  "artist": "Eric Philbin",
+  "license": "CC0"
+ },
+ "big-basin-redwoods-state-park": {
+  "name": "Big Basin Redwoods State Park",
+  "file": "File:2025-08-10_15_39_15_Coast_Redwoods_five_years_after_the_CZU_Lightning_Complex_fires_along_the_Redwood_Loop_Trail_within_Big_Basin_Redwoods_State_Park_in_Santa_Cruz_County,_California.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2025-08-10_15_39_15_Coast_Redwoods_five_years_after_the_CZU_Lightning_Complex_fires_along_the_Redwood_Loop_Trail_within_Big_Basin_Redwoods_State_Park_in_Santa_Cruz_County,_California.jpg",
+  "artist": "Famartin",
+  "license": "CC BY-SA 4.0"
+ },
+ "makoshika-state-park": {
+  "name": "Makoshika State Park",
+  "file": "File:Makoshika_rocks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Makoshika_rocks.jpg",
+  "artist": "Larry D. Moore",
+  "license": "CC BY 4.0"
+ },
+ "enchanted-rock-state-natural-area": {
+  "name": "Enchanted Rock State Natural Area",
+  "file": "File:Aerial_View_of_Enchanted_Rock.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Enchanted_Rock.jpg",
+  "artist": "Jmbuytaert",
+  "license": "CC BY-SA 4.0"
+ },
+ "caprock-canyons-state-park": {
+  "name": "Caprock Canyons State Park",
+  "file": "File:Caprock_Canyons_Haynes_Ridge_2005.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Caprock_Canyons_Haynes_Ridge_2005.JPG",
+  "artist": "Leaflet",
+  "license": "CC BY-SA 3.0"
+ },
+ "kartchner-caverns-state-park": {
+  "name": "Kartchner Caverns State Park",
+  "file": "File:Kartchner_Big_Room.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kartchner_Big_Room.jpg",
+  "artist": "Mike Lewis",
+  "license": "CC BY-SA 4.0"
+ },
+ "lost-dutchman-state-park": {
+  "name": "Lost Dutchman State Park",
+  "file": "File:2021_Superstition_Mountains_from_Lost_Dutchman_State_Park_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Superstition_Mountains_from_Lost_Dutchman_State_Park_2.jpg",
+  "artist": "Beyond My Ken",
+  "license": "CC BY-SA 4.0"
+ },
+ "city-of-rocks-state-park": {
+  "name": "City of Rocks State Park",
+  "file": "File:CityofrocksApp0035.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CityofrocksApp0035.jpg",
+  "artist": "Guywets",
+  "license": "Public domain"
+ },
+ "gulf-state-park": {
+  "name": "Gulf State Park",
+  "file": "File:Morning_at_Gulf_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morning_at_Gulf_State_Park.jpg",
+  "artist": "Jodybwiki",
+  "license": "CC BY-SA 3.0"
+ },
+ "eldorado-canyon-state-park": {
+  "name": "Eldorado Canyon State Park",
+  "file": "File:Eldorado_Canyon.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Eldorado_Canyon.JPG",
+  "artist": "OMCV",
+  "license": "Public domain"
+ },
+ "tallulah-gorge-state-park": {
+  "name": "Tallulah Gorge State Park",
+  "file": "File:Tallulah_Gorge_view_from_an_overlook,_May_2017_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tallulah_Gorge_view_from_an_overlook,_May_2017_1.jpg",
+  "artist": "Thomson200",
+  "license": "CC0"
+ },
+ "delicate-arch-trail": {
+  "name": "Delicate Arch Trail",
+  "file": "File:Delicate_arch_sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg",
+  "artist": "Palacemusic",
+  "license": "CC BY-SA 3.0"
+ },
+ "angels-landing": {
+  "name": "Angels Landing",
+  "file": "File:Angels_Landing_-_Zion_Canyon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Angels_Landing_-_Zion_Canyon.jpg",
+  "artist": "Óðinn",
+  "license": "CC BY-SA 2.5 ca"
+ },
+ "half-dome-cables": {
+  "name": "Half Dome Cables",
+  "file": "File:Half_Dome_with_Eastern_Yosemite_Valley_(Zuschnitt).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(Zuschnitt).jpg",
+  "artist": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0"
+ },
+ "the-wave": {
+  "name": "The Wave",
+  "file": "File:TheWave_1600pixels.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TheWave_1600pixels.jpg",
+  "artist": "Gb11111",
+  "license": "CC0"
+ },
+ "havasu-falls": {
+  "name": "Havasu Falls",
+  "file": "File:New_havasu_falls.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:New_havasu_falls.JPG",
+  "artist": "Gonzo fan2007",
+  "license": "CC BY-SA 3.0"
+ },
+ "mount-washington": {
+  "name": "Mount Washington",
+  "file": "File:White_Mountains_12_30_09_81.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Mountains_12_30_09_81.jpg",
+  "artist": "Harvey Barrison",
+  "license": "CC BY-SA 2.0"
+ },
+ "springer-mountain": {
+  "name": "Springer Mountain",
+  "file": "File:Springer_Mountain_viewed_from_East_Ellijay.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Springer_Mountain_viewed_from_East_Ellijay.jpg",
+  "artist": "Thomson200",
+  "license": "CC0"
+ },
+ "old-rag-mountain": {
+  "name": "Old Rag Mountain",
+  "file": "File:Old_Rag_from_Skyline_Drive_VA1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Rag_from_Skyline_Drive_VA1.jpg",
+  "artist": "Acroterion",
+  "license": "CC BY-SA 4.0"
+ },
+ "mcafee-knob": {
+  "name": "McAfee Knob",
+  "file": "File:VT_Students_on_McAfee's_Knob_during_winter_-_panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:VT_Students_on_McAfee%27s_Knob_during_winter_-_panoramio.jpg",
+  "artist": "Idawriter",
+  "license": "CC BY-SA 3.0"
+ },
+ "breakneck-ridge": {
+  "name": "Breakneck Ridge",
+  "file": "File:Breakneck_Ridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Breakneck_Ridge.jpg",
+  "artist": "Daniel Case",
+  "license": "CC BY-SA 3.0"
+ },
+ "diamond-head": {
+  "name": "Diamond Head",
+  "file": "File:Diamond_Head_Hawaii_From_Round_Top_Rd.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Hawaii_From_Round_Top_Rd.JPG",
+  "artist": "mar1865",
+  "license": "CC BY-SA 3.0"
+ },
+ "hoh-rain-forest": {
+  "name": "Hoh Rain Forest",
+  "file": "File:BIG_LEAF_MAPLES_HOH.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BIG_LEAF_MAPLES_HOH.jpg",
+  "artist": "User:Doug Dolde",
+  "license": "CC BY-SA 3.0"
+ },
+ "timberline-trail": {
+  "name": "Timberline Trail",
+  "file": "File:Timberline_Trail_north_side.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Timberline_Trail_north_side.jpg",
+  "artist": "Lipstick Kleenex",
+  "license": "Public domain"
+ },
+ "the-enchantments": {
+  "name": "The Enchantments",
+  "file": "File:Prusik_Peak.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Prusik_Peak.JPG",
+  "artist": "Niko Kirov",
+  "license": "CC BY-SA 4.0"
+ },
+ "mount-whitney-trail": {
+  "name": "Mount Whitney Trail",
+  "file": "File:Mount_Whitney_2003-03-25.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Whitney_2003-03-25.jpg",
+  "artist": "Geographer (talk · contribs)",
+  "license": "CC BY 1.0"
+ },
+ "hanging-lake": {
+  "name": "Hanging Lake",
+  "file": "File:Glenwood_Canyon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glenwood_Canyon.jpg",
+  "artist": "Joshuahicks (talk · contribs)",
+  "license": "CC BY-SA 3.0"
+ },
+ "maroon-bells": {
+  "name": "Maroon Bells",
+  "file": "File:Maroon_Bells_(11553)a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Maroon_Bells_(11553)a.jpg",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0"
+ },
+ "manitou-incline": {
+  "name": "Manitou Incline",
+  "file": "File:Looking_down_the_Manitou_Springs_Incline_from_Barr_Trail_Bailout.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Looking_down_the_Manitou_Springs_Incline_from_Barr_Trail_Bailout.jpg",
+  "artist": "Ixbrian",
+  "license": "CC BY-SA 4.0"
+ },
+ "mount-elbert": {
+  "name": "Mount Elbert",
+  "file": "File:Mt._Elbert.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt._Elbert.jpg",
+  "artist": "Hogs555 (talk · contribs)",
+  "license": "CC BY-SA 4.0"
+ },
+ "peek-a-boo-and-spooky-gulch": {
+  "name": "Peek-a-boo and Spooky Gulch",
+  "file": "File:CalfCreekCanyon-EsclanteNM.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CalfCreekCanyon-EsclanteNM.jpg",
+  "artist": "Cacophony",
+  "license": "CC BY-SA 3.0"
+ },
+ "lower-calf-creek-falls": {
+  "name": "Lower Calf Creek Falls",
+  "file": "File:CalfCreekCanyon-EsclanteNM.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CalfCreekCanyon-EsclanteNM.jpg",
+  "artist": "Cacophony",
+  "license": "CC BY-SA 3.0"
+ },
+ "fisher-towers": {
+  "name": "Fisher Towers",
+  "file": "File:Fisher_Towers_at_sunset.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Fisher_Towers_at_sunset.JPG",
+  "artist": "Greg Schaefer.",
+  "license": "CC BY 3.0"
+ },
+ "corona-arch": {
+  "name": "Corona Arch",
+  "file": "File:Corona_Arch1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Corona_Arch1.jpg",
+  "artist": "Michael Grindstaff",
+  "license": "CC BY-SA 3.0"
+ },
+ "tent-rocks": {
+  "name": "Tent Rocks",
+  "file": "File:Kasha-Katuwe_Tent_Rocks_National_Monument_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kasha-Katuwe_Tent_Rocks_National_Monument_2.jpg",
+  "artist": "VitaleBaby at English Wikipedia",
+  "license": "Public domain"
+ },
+ "bistide-na-zin-wilderness": {
+  "name": "Bisti/De-Na-Zin Wilderness",
+  "file": "File:-conservationlands15_Social_Media_Takeover,_Sept_15th,_Top_15_Facts-_Bisti_Di-Na-Zin_(21458688041).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:-conservationlands15_Social_Media_Takeover,_Sept_15th,_Top_15_Facts-_Bisti_Di-Na-Zin_(21458688041).jpg",
+  "artist": "mypubliclands",
+  "license": "Public domain"
+ },
+ "sabino-canyon": {
+  "name": "Sabino Canyon",
+  "file": "File:Sabino_Canyon,_2002.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sabino_Canyon,_2002.jpg",
+  "artist": "Lee Adlaf from Birmingham, AL, USA",
+  "license": "CC BY 2.0"
+ },
+ "camelback-mountain": {
+  "name": "Camelback Mountain",
+  "file": "File:Camelback_Mountain_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Camelback_Mountain_2.jpg",
+  "artist": "Dru Bloomfield from Scottsdale, Arizona, USA",
+  "license": "CC BY 2.0"
+ },
+ "mount-charleston": {
+  "name": "Mount Charleston",
+  "file": "File:Mount_Charleston_and_Trout_Canyon_aerial.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Charleston_and_Trout_Canyon_aerial.jpg",
+  "artist": "Dicklyon",
+  "license": "CC BY-SA 4.0"
+ },
+ "hawksbill-crag": {
+  "name": "Hawksbill Crag",
+  "file": "File:Hawksbill_Crag_Trail_011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hawksbill_Crag_Trail_011.jpg",
+  "artist": "Brandonrush",
+  "license": "CC BY-SA 3.0"
+ },
+ "red-river-gorge": {
+  "name": "Red River Gorge",
+  "file": "File:View_of_Chimney_Top_Rock.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_Chimney_Top_Rock.JPG",
+  "artist": "Mrherbalwarrior at English Wikipedia",
+  "license": "CC BY 3.0"
+ },
+ "mount-rushmore": {
+  "name": "Mount Rushmore",
+  "file": "File:Mount_Rushmore_detail_view_(100MP).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg",
+  "artist": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0"
+ },
+ "golden-gate-bridge": {
+  "name": "Golden Gate Bridge",
+  "file": "File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+  "artist": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0"
+ },
+ "bixby-bridge": {
+  "name": "Bixby Bridge",
+  "file": "File:Bixby_Creek_Bridge,_California,_USA_-_May_2013.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge,_California,_USA_-_May_2013.jpg",
+  "artist": "Diliff",
+  "license": "CC BY-SA 3.0"
+ },
+ "mono-lake": {
+  "name": "Mono Lake",
+  "file": "File:Mono_Lake_aerial.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mono_Lake_aerial.jpg",
+  "artist": "Dicklyon",
+  "license": "CC BY 4.0"
+ },
+ "mount-shasta": {
+  "name": "Mount Shasta",
+  "file": "File:MtShasta_aerial.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:MtShasta_aerial.JPG",
+  "artist": "Ewen Denney (talk · contribs)",
+  "license": "CC BY-SA 3.0"
+ },
+ "alabama-hills": {
+  "name": "Alabama Hills",
+  "file": "File:Alabamahills.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alabamahills.jpg",
+  "artist": "steveberardi",
+  "license": "CC BY-SA 2.0"
+ },
+ "mount-st-helens": {
+  "name": "Mount St. Helens",
+  "file": "File:MSH82_st_helens_plume_from_harrys_ridge_05-19-82.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MSH82_st_helens_plume_from_harrys_ridge_05-19-82.jpg",
+  "artist": "Lyn Topinka",
+  "license": "Public domain"
+ },
+ "haystack-rock": {
+  "name": "Haystack Rock",
+  "file": "File:Haystack_Rock_September_2026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haystack_Rock_September_2026.jpg",
+  "artist": "Quy Ky Nhân",
+  "license": "CC BY-SA 4.0"
+ },
+ "multnomah-falls": {
+  "name": "Multnomah Falls",
+  "file": "File:Multnomah_Falls_on_2_August_2012.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Multnomah_Falls_on_2_August_2012.jpg",
+  "artist": "John Fowler from Placitas, NM, USA",
+  "license": "CC BY 2.0"
+ },
+ "palouse-falls": {
+  "name": "Palouse Falls",
+  "file": "File:Palouse_Falls_(4634460573).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Palouse_Falls_(4634460573).jpg",
+  "artist": "Bala Sivakumar from Seattle, USA",
+  "license": "CC BY 2.0"
+ },
+ "statue-of-liberty": {
+  "name": "Statue of Liberty",
+  "file": "File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+  "artist": "AskALotl",
+  "license": "CC0"
+ },
+ "cape-cod-national-seashore": {
+  "name": "Cape Cod National Seashore",
+  "file": "File:Cape_Cod_National_Seashore_logo.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Cod_National_Seashore_logo.png",
+  "artist": "Unknown, Cape Cod National Seashore",
+  "license": "Public domain"
+ },
+ "bonneville-salt-flats": {
+  "name": "Bonneville Salt Flats",
+  "file": "File:Sunset_at_Salt_Flats.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Salt_Flats.jpg",
+  "artist": "Asibasm",
+  "license": "CC BY-SA 4.0"
+ },
+ "four-corners-monument": {
+  "name": "Four Corners Monument",
+  "file": "File:Flagpoles_and_access_walkway_at_the_Four_Corners_Monument,_Navajo_Nation.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flagpoles_and_access_walkway_at_the_Four_Corners_Monument,_Navajo_Nation.jpg",
+  "artist": "Christian David",
+  "license": "CC BY-SA 4.0"
+ },
+ "shiprock": {
+  "name": "Shiprock",
+  "file": "File:Shiprock.snodgrass3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shiprock.snodgrass3.jpg",
+  "artist": "Bowie Snodgrass",
+  "license": "CC BY 2.0"
+ },
+ "chaco-canyon": {
+  "name": "Chaco Canyon",
+  "file": "File:Chaco_Culture_NHP_(8023723138).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chaco_Culture_NHP_(8023723138).jpg",
+  "artist": "Greg Willis from Denver, CO, usa",
+  "license": "CC BY-SA 2.0"
+ },
+ "meteor-crater": {
+  "name": "Meteor Crater",
+  "file": "File:Meteor_Crater_-_Arizona.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meteor_Crater_-_Arizona.jpg",
+  "artist": "National Map Seamless Server",
+  "license": "Public domain"
+ },
+ "horseshoe-bend": {
+  "name": "Horseshoe Bend",
+  "file": "File:Bat(20070605).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bat(20070605).jpg",
+  "artist": "Lylambda (lylambda@gmail.com)",
+  "license": "CC BY-SA 3.0"
+ },
+ "antelope-canyon": {
+  "name": "Antelope Canyon",
+  "file": "File:USA_Antelope-Canyon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:USA_Antelope-Canyon.jpg",
+  "artist": "Lucas Löffler",
+  "license": "Public domain"
+ },
+ "monument-valley": {
+  "name": "Monument Valley",
+  "file": "File:Monument_Valley,_Utah,_USA_(23611451292).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg",
+  "artist": "Domenico Convertini",
+  "license": "CC BY-SA 2.0"
+ },
+ "cathedral-rock": {
+  "name": "Cathedral Rock",
+  "file": "File:Cathedral_Rock,_AZ.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Rock,_AZ.jpg",
+  "artist": "Rob D",
+  "license": "CC BY-SA 2.0"
+ },
+ "hoover-dam": {
+  "name": "Hoover Dam",
+  "file": "File:2017_Aerial_view_Hoover_Dam_4774.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2017_Aerial_view_Hoover_Dam_4774.jpg",
+  "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+  "license": "CC BY-SA 4.0"
+ },
+ "red-rock-canyon": {
+  "name": "Red Rock Canyon",
+  "file": "File:Red_Rock_Canyon_National_Conservation_Area_view_031513.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Rock_Canyon_National_Conservation_Area_view_031513.JPG",
+  "artist": "Wilson44691",
+  "license": "CC0"
+ },
+ "seven-magic-mountains": {
+  "name": "Seven Magic Mountains",
+  "file": "File:2010-0615-JeanNV.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2010-0615-JeanNV.jpg",
+  "artist": "Bobak Ha'Eri",
+  "license": "CC BY 3.0"
+ },
+ "devils-tower": {
+  "name": "Devils Tower",
+  "file": "File:Columnar-jointed_porphyritic_phonolite_(Eocene,_49_Ma;_Devils_Tower,_Wyoming,_USA)_48.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Columnar-jointed_porphyritic_phonolite_(Eocene,_49_Ma;_Devils_Tower,_Wyoming,_USA)_48.jpg",
+  "artist": "James St. John",
+  "license": "CC BY 4.0"
+ },
+ "flathead-lake": {
+  "name": "Flathead Lake",
+  "file": "File:Flathead_Lake.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flathead_Lake.jpeg",
+  "artist": "The original uploader was Cactus.man at English Wikipedia.",
+  "license": "CC BY-SA 3.0"
+ },
+ "craters-of-the-moon": {
+  "name": "Craters of the Moon",
+  "file": "File:CratersDrone1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CratersDrone1.jpg",
+  "artist": "BroMcjoe",
+  "license": "CC BY-SA 4.0"
+ },
+ "shoshone-falls": {
+  "name": "Shoshone Falls",
+  "file": "File:Shoshone_Falls,_Idaho.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shoshone_Falls,_Idaho.jpg",
+  "artist": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0"
+ },
+ "hells-canyon": {
+  "name": "Hells Canyon",
+  "file": "File:OR_hells_canyon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:OR_hells_canyon.jpg",
+  "artist": "Unknown",
+  "license": "Public domain"
+ },
+ "pikes-peak": {
+  "name": "Pikes Peak",
+  "file": "File:Beautiful_Image_of_Pikes_Peak_(IMG_0136).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Image_of_Pikes_Peak_(IMG_0136).jpg",
+  "artist": "Tokeamour",
+  "license": "CC BY-SA 4.0"
+ },
+ "garden-of-the-gods": {
+  "name": "Garden of the Gods",
+  "file": "File:Garden_of_the_Gods_(6174065038).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Gods_(6174065038).jpg",
+  "artist": "John Fowler from Placitas, NM, USA",
+  "license": "CC BY 2.0"
+ },
+ "mendenhall-glacier": {
+  "name": "Mendenhall Glacier",
+  "file": "File:Mendenhall_Glacier_(Winter).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mendenhall_Glacier_(Winter).jpg",
+  "artist": "Unknown",
+  "license": "CC BY-SA 3.0"
+ },
+ "split-rock-lighthouse": {
+  "name": "Split Rock Lighthouse",
+  "file": "File:Spit_Rock_Lighthouse_2012.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spit_Rock_Lighthouse_2012.jpg",
+  "artist": "JMLAX101",
+  "license": "CC0"
+ },
+ "sleeping-bear-dunes": {
+  "name": "Sleeping Bear Dunes",
+  "file": "File:Dunes_and_fog_from_Platte_Point_(95c5ad13-5f8a-4a59-838f-50b9a644648c).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dunes_and_fog_from_Platte_Point_(95c5ad13-5f8a-4a59-838f-50b9a644648c).jpg",
+  "artist": "NPS Photo",
+  "license": "Public domain"
+ }
+}
