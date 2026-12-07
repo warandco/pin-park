@@ -254,7 +254,6 @@
     $('ppTip').classList.remove('hide');
     $('ppTip').textContent = 'Tap the map where you think it is';
     setDots();
-    if (r === 0 && !game.started) { game.started = true; save(); track('parkpin_start', { puzzle: puzzleNo, mode: clue ? 'clue' : mode }); }
   }
 
   function onTap(evt) {
@@ -315,6 +314,10 @@
     resetZoom();
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
+    // Analytics: 'start' = first guess locked in (not page load); 'round' = every lock-in, to see where people quit.
+    var md = clue ? 'clue' : mode;
+    if (game.rounds.length === 1) track('parkpin_start', { puzzle: puzzleNo, mode: md });
+    track('parkpin_round', { puzzle: puzzleNo, round: game.rounds.length, points: pts, mode: md });
     var last = game.rounds.length === ROUNDS;
     if (last) { game.done = true; recordFinish(); }
     save();
