@@ -49,11 +49,6 @@
   "issue": "no coordinates on Wikipedia"
  },
  {
-  "name": "Nā Pali Coast State Wilderness Park",
-  "article": "Nā Pali Coast State Wilderness Park",
-  "issue": "no coordinates on Wikipedia"
- },
- {
   "name": "Sand Harbor State Park",
   "article": "Sand Harbor State Park",
   "issue": "no coordinates on Wikipedia"
@@ -87,11 +82,6 @@
   "issue": "no coordinates on Wikipedia"
  },
  {
-  "name": "Horseshoe Bend",
-  "article": "Horseshoe Bend",
-  "issue": "no coordinates on Wikipedia"
- },
- {
   "name": "Cathedral Rock",
   "article": "Cathedral Rock (Arizona)",
   "issue": "no coordinates on Wikipedia"
@@ -121,16 +111,16 @@
  },
  {
   "name": "Lake Powell",
-  "article": "Lake Powell",
+  "article": "Glen Canyon National Recreation Area",
   "ours": [
    37.15,
    -110.95
   ],
   "wiki": [
-   36.93611111,
-   -111.48416667
+   36.99361111,
+   -111.48694444
   ],
-  "miles": 33
+  "miles": 32
  },
  {
   "name": "Lake Placid",
@@ -156,40 +146,17 @@
   "issue": "no coordinates on Wikipedia"
  },
  {
-  "name": "Lake Mead National Recreation Area",
-  "article": "Lake Mead National Recreation Area",
-  "ours": [
-   36.15,
-   -114.42
-  ],
-  "wiki": [
-   36.00972222,
-   -114.79666667
-  ],
-  "miles": 23
- },
- {
   "name": "Bears Ears",
-  "article": "Bears Ears",
+  "article": "Bears Ears National Monument",
   "ours": [
    37.4,
    -109.9
   ],
   "wiki": [
-   37.628329,
-   -109.866365
+   37.62961,
+   -109.8676
   ],
   "miles": 16
- },
- {
-  "name": "Natural Bridges",
-  "article": "Natural Bridges",
-  "issue": "no coordinates on Wikipedia"
- },
- {
-  "name": "Chiricahua",
-  "article": "Chiricahua",
-  "issue": "no coordinates on Wikipedia"
  },
  {
   "name": "Organ Pipe Cactus",
@@ -208,11 +175,6 @@
    -115.71666667
   ],
   "miles": 21
- },
- {
-  "name": "Rainbow Bridge",
-  "article": "Rainbow Bridge",
-  "issue": "no coordinates on Wikipedia"
  },
  {
   "name": "Misty Fjords",
