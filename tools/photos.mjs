@@ -1,5 +1,5 @@
 // Fetch one freely licensed photo per place from Wikipedia/Wikimedia Commons.
-// Output: ../photos/<slug>.webp (800px wide), photos.json (credits), out/contact-sheet.html (review).
+// Output: ../photos/<slug>.webp (800x520), photos.json (credits), ../photos/review.html (contact sheet for review).
 // Usage: node photos.mjs            (fetch missing only)
 //        node photos.mjs --force    (refetch all)
 // Overrides: photo-overrides.json maps place name -> Wikipedia title, or -> "File:Name.jpg" to pin a specific image, or -> null to skip.
@@ -51,6 +51,6 @@ for (const p of places) {
   await sleep(150);
 }
 fs.writeFileSync('photos.json', JSON.stringify(credits, null, 1));
-const cards = places.map(p => { const id = slug(p[0]), c = credits[id]; return '<figure>' + (c ? '<img src="../../photos/' + id + '.webp" loading="lazy">' : '<div class="none">no photo</div>') + '<figcaption><b>' + p[0] + '</b><br>' + (c ? c.license + ' · ' + c.artist : '') + '</figcaption></figure>'; }).join('');
-fs.writeFileSync('out/contact-sheet.html', '<!doctype html><meta charset=utf-8><style>body{font:13px system-ui;margin:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}img,.none{width:100%;aspect-ratio:800/520;object-fit:cover;border-radius:8px;background:#eee;display:grid;place-items:center}figure{margin:0}</style>' + cards);
+const cards = places.map(p => { const id = slug(p[0]), c = credits[id]; return '<figure>' + (c ? '<img src="' + id + '.webp" loading="lazy">' : '<div class="none">no photo</div>') + '<figcaption><b>' + p[0] + '</b><br>' + (c ? c.license + ' · ' + c.artist : '') + '</figcaption></figure>'; }).join('');
+fs.writeFileSync('../photos/review.html', '<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Park Pin photo review</title><style>body{font:13px system-ui;margin:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}img,.none{width:100%;aspect-ratio:800/520;object-fit:cover;border-radius:8px;background:#eee;display:grid;place-items:center}figure{margin:0}</style>' + cards);
 console.log('\n' + ok + ' of ' + places.length + ' have photos'); if (skipped.length) console.log('skipped:\n  ' + skipped.join('\n  '));
