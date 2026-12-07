@@ -11,7 +11,8 @@ const borders = round(path(topojson.mesh(usA, usA.objects.states, (a, b) => a !=
 const nation = round(path(topojson.feature(usA, usA.objects.nation)));
 const places = JSON.parse(fs.readFileSync('places.json'));
 
-// Deterministic schedule: 5 places/day, distinct groups, >=150 mi apart, no repeat within 30 days.
+// Deterministic schedule: 5 places/day, distinct groups, >=150 mi apart, no repeat within 30 days,
+// and a balanced mix: at most 2 easy (tier 1) and at most 2 hard (tier 3) places per day.
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const rand = rng(20261207);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -20,7 +21,7 @@ const DAYS = 730, lastUsed = {}; let queue = [];
 const days = [];
 // Keep every day already published (through tomorrow) so adding places never changes past or current puzzles.
 const LAUNCH = new Date(2026, 11, 7);
-const keepThrough = Math.max(0, Math.round((new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) - LAUNCH) / 86400000)) + 2;
+const keepThrough = process.env.KEEP_DAYS ? +process.env.KEEP_DAYS : Math.max(0, Math.round((new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) - LAUNCH) / 86400000)) + 2;
 const PUBLISHED = '../data.js';
 if (fs.existsSync(PUBLISHED)) {
   const old = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8').replace(/^window\.PARKPIN_DATA=/, '').replace(/;\s*$/, ''));
@@ -42,13 +43,15 @@ for (let d = days.length; d < DAYS; d++) {
     const c = queue[i];
     if (lastUsed[c] !== undefined && d - lastUsed[c] < 30) continue;
     if (pick.some(p => places[p][6] === places[c][6] || miles(p, c) < 150)) continue;
+    const tier = places[c][7] || 2;
+    if (tier !== 2 && pick.filter(p => (places[p][7] || 2) === tier).length >= 2) continue;
     pick.push(c); queue.splice(i, 1); i--;
   }
   if (pick.length < 5) throw new Error('schedule stuck on day ' + d);
   pick.forEach(p => lastUsed[p] = d);
   days.push(pick);
 }
-const data = { places: places.map(([n, t, s, lat, lon, fact]) => [n, t, s, lat, lon, fact]), days };
+const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2]), days };
 fs.mkdirSync('out', { recursive: true });
 fs.writeFileSync('out/data.js', 'window.PARKPIN_DATA=' + JSON.stringify(data) + ';');
 fs.writeFileSync('out/map.js', 'window.PARKPIN_MAP=' + JSON.stringify({ states, borders, nation }) + ';');

@@ -21,7 +21,7 @@
   var puzzleNo = idx + 1;
   var picks = DATA.days[idx % DATA.days.length].map(function (i) {
     var p = DATA.places[i];
-    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5] };
+    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5], tier: puzzleNo === 1 ? 1 : (p[6] || 2) };
   });
 
   // ── Storage ──────────────────────────────────────────────────
@@ -34,8 +34,12 @@
 
   // ── Scoring ──────────────────────────────────────────────────
   function miles(a, b) { return d3.geoDistance(a, b) * 3958.8; }
-  function points(mi, hinted) {
-    var p = mi <= 20 ? 100 : Math.round(100 * Math.exp(-(mi - 20) / 350));
+  // Harder places are more forgiving: wider full-points radius, slower falloff. Max stays 100.
+  // Puzzle #1 was played before tiers existed, so it scores every place as easy.
+  var TIERS = { 1: { full: 20, decay: 350, label: '' }, 2: { full: 40, decay: 500, label: '🥾 Tricky' }, 3: { full: 75, decay: 700, label: '⛰️ Hard' } };
+  function points(mi, hinted, tier) {
+    var T = TIERS[tier] || TIERS[1];
+    var p = mi <= T.full ? 100 : Math.round(100 * Math.exp(-(mi - T.full) / T.decay));
     return hinted ? Math.floor(p / 2) : p;
   }
   function square(p) { return p >= 85 ? '🟩' : p >= 55 ? '🟨' : p >= 25 ? '🟧' : '⬜'; }
@@ -113,6 +117,7 @@
     clearHighlight();
     $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
     $('ppType').textContent = p.type; $('ppType').setAttribute('data-t', p.type);
+    var tl = (TIERS[p.tier] || TIERS[1]).label; $('ppDiff').textContent = tl; $('ppDiff').style.display = tl ? '' : 'none'; $('ppDiff').setAttribute('data-tier', p.tier);
     $('ppName').textContent = p.name;
     $('ppHintLine').textContent = '';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
@@ -174,7 +179,7 @@
     var p = picks[game.rounds.length];
     var answer = [p.lon, p.lat];
     var mi = miles(current, answer);
-    var pts = points(mi, hinted);
+    var pts = points(mi, hinted, p.tier);
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
     var last = game.rounds.length === ROUNDS;
