@@ -248,6 +248,7 @@
         var cr = $('ppCredit'); cr.textContent = 'Photo: ' + p.photo[1] + ' / ' + p.photo[2]; cr.href = p.photo[3];
         ph.style.display = '';
       } else { ph.style.display = 'none'; }
+      $('ppReport').href = 'mailto:rivianresource@gmail.com?subject=' + encodeURIComponent('Pin Park mistake: ' + p.name) + '&body=' + encodeURIComponent('Puzzle #' + puzzleNo + ', ' + p.name + '\n\nWhat looks wrong:\n');
       $('ppReveal').classList.add('show');
       var nb = $('ppNextBtn');
       nb.textContent = last ? 'See my score' : 'Next place →';
