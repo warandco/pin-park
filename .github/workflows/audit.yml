@@ -1,0 +1,25 @@
+name: Audit place coordinates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/audit-coords.mjs', '.github/workflows/audit.yml']
+permissions:
+  contents: write
+concurrency: audit
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: tools
+        run: node audit-coords.mjs
+      - run: |
+          git config user.name "park-pin-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase origin main || true
+          git add tools/coord-audit.json
+          git diff --cached --quiet || (git commit -m "Coordinate audit results" && git push)
