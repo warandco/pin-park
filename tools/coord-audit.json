@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Glacier National Park",
+  "article": "Glacier National Park",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Joshua Tree National Park",
+  "article": "Joshua Tree National Park",
+  "ours": [
+   33.87,
+   -115.9
+  ],
+  "wiki": [
+   34.1,
+   -116.27
+  ],
+  "miles": 26
+ },
+ {
+  "name": "Wrangell–St. Elias National Park",
+  "article": "Wrangell–St. Elias National Park and Preserve",
+  "ours": [
+   61.71,
+   -142.99
+  ],
+  "wiki": [
+   61.435,
+   -142.95361111
+  ],
+  "miles": 19
+ },
+ {
+  "name": "Custer State Park",
+  "article": "Custer State Park",
+  "ours": [
+   43.75,
+   -103.42
+  ],
+  "wiki": [
+   43.61433,
+   -103.689
+  ],
+  "miles": 16
+ },
+ {
+  "name": "Devil's Lake State Park",
+  "article": "Devil's Lake State Park",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Nā Pali Coast State Wilderness Park",
+  "article": "Nā Pali Coast State Wilderness Park",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Sand Harbor State Park",
+  "article": "Sand Harbor State Park",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Pacific Crest Trail Southern Terminus",
+  "article": "Pacific Crest Trail",
+  "ours": [
+   32.59,
+   -116.467
+  ],
+  "wiki": [
+   40.2132,
+   -121.3546
+  ],
+  "miles": 592
+ },
+ {
+  "name": "Diamond Head",
+  "article": "Diamond Head",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Peek-a-boo and Spooky Gulch",
+  "article": "Spooky Gulch",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Lower Calf Creek Falls",
+  "article": "Lower Calf Creek Falls",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Horseshoe Bend",
+  "article": "Horseshoe Bend",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Cathedral Rock",
+  "article": "Cathedral Rock (Arizona)",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Beartooth Highway",
+  "article": "Beartooth Highway",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Craters of the Moon",
+  "article": "Craters of the Moon",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Buffalo National River",
+  "article": "Buffalo National River",
+  "ours": [
+   36.07,
+   -93.13
+  ],
+  "wiki": [
+   36.17805556,
+   -92.42611111
+  ],
+  "miles": 40
+ },
+ {
+  "name": "Lake Powell",
+  "article": "Lake Powell",
+  "ours": [
+   37.15,
+   -110.95
+  ],
+  "wiki": [
+   36.93611111,
+   -111.48416667
+  ],
+  "miles": 33
+ },
+ {
+  "name": "Lake Placid",
+  "article": "Lake Placid",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Dinosaur National Monument",
+  "article": "Dinosaur National Monument",
+  "ours": [
+   40.44,
+   -109.3
+  ],
+  "wiki": [
+   40.5,
+   -108.95
+  ],
+  "miles": 19
+ },
+ {
+  "name": "Montezuma Castle",
+  "article": "Montezuma Castle",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Lake Mead National Recreation Area",
+  "article": "Lake Mead National Recreation Area",
+  "ours": [
+   36.15,
+   -114.42
+  ],
+  "wiki": [
+   36.00972222,
+   -114.79666667
+  ],
+  "miles": 23
+ },
+ {
+  "name": "Bears Ears",
+  "article": "Bears Ears",
+  "ours": [
+   37.4,
+   -109.9
+  ],
+  "wiki": [
+   37.628329,
+   -109.866365
+  ],
+  "miles": 16
+ },
+ {
+  "name": "Natural Bridges",
+  "article": "Natural Bridges",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Chiricahua",
+  "article": "Chiricahua",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Organ Pipe Cactus",
+  "article": "Stenocereus thurberi",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Mojave National Preserve",
+  "article": "Mojave National Preserve",
+  "ours": [
+   35.14,
+   -115.51
+  ],
+  "wiki": [
+   34.88333333,
+   -115.71666667
+  ],
+  "miles": 21
+ },
+ {
+  "name": "Rainbow Bridge",
+  "article": "Rainbow Bridge",
+  "issue": "no coordinates on Wikipedia"
+ },
+ {
+  "name": "Misty Fjords",
+  "article": "Misty Fjords",
+  "issue": "no coordinates on Wikipedia"
+ }
+]
