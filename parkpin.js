@@ -105,14 +105,90 @@
     pt.x = t.clientX; pt.y = t.clientY;
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
+  // ── Zoom (pinch/spread, double-tap, wheel, buttons) ─────────
+  var VBW = 975, VBH = 610, MINW = VBW / 6;
+  var vb = { x: 0, y: 0, w: VBW, h: VBH }, markers = [];
+  function zs() { return vb.w / VBW; }
+  function mark(g, x, y) { markers.push({ g: g, x: x, y: y }); g.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + zs() + ')'); return g; }
+  function applyVB() {
+    svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
+    markers.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x + ',' + m.y + ') scale(' + zs() + ')'); });
+    var z = vb.w < VBW - 0.5;
+    svg.classList.toggle('zoomed', z);
+    if ($('ppZoomOut')) { $('ppZoomOut').disabled = !z; $('ppZoomReset').style.display = z ? '' : 'none'; $('ppZoomIn').disabled = vb.w <= MINW + 0.5; }
+  }
+  function clampVB() {
+    vb.w = Math.max(MINW, Math.min(VBW, vb.w)); vb.h = vb.w * VBH / VBW;
+    vb.x = Math.max(0, Math.min(VBW - vb.w, vb.x)); vb.y = Math.max(0, Math.min(VBH - vb.h, vb.y));
+  }
+  function zoomAt(px, py, f) {
+    var nw = Math.max(MINW, Math.min(VBW, vb.w / f)), k = nw / vb.w;
+    vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = nw; vb.h = nw * VBH / VBW;
+    clampVB(); applyVB();
+  }
+  function resetZoom() { vb = { x: 0, y: 0, w: VBW, h: VBH }; applyVB(); }
+  function clientToSvg(cx, cy) {
+    var pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  var ptrs = {}, nPtr = 0, drag = null, pinch = null, moved = false, lastTap = null;
+  function setupZoom() {
+    svg.addEventListener('pointerdown', function (e) {
+      if (!ptrs[e.pointerId]) nPtr++;
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (nPtr === 1) { drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; moved = false; }
+      if (nPtr === 2) {
+        var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; });
+        var c = clientToSvg((a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2);
+        pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, w: vb.w, cx: c.x, cy: c.y, fx: (c.x - vb.x) / vb.w, fy: (c.y - vb.y) / vb.h };
+        moved = true;
+      }
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!ptrs[e.pointerId]) return;
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var rect = svg.getBoundingClientRect();
+      if (pinch && nPtr >= 2) {
+        var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; });
+        var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+        var nw = Math.max(MINW, Math.min(VBW, pinch.w * pinch.d / d));
+        vb.w = nw; vb.h = nw * VBH / VBW;
+        vb.x = pinch.cx - pinch.fx * vb.w; vb.y = pinch.cy - pinch.fy * vb.h;
+        clampVB(); applyVB(); e.preventDefault();
+      } else if (drag && nPtr === 1 && vb.w < VBW - 0.5) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (moved) { vb.x = drag.vx - dx * vb.w / rect.width; vb.y = drag.vy - dy * vb.h / rect.height; clampVB(); applyVB(); e.preventDefault(); }
+      }
+    });
+    function up(e) {
+      if (ptrs[e.pointerId]) { delete ptrs[e.pointerId]; nPtr--; }
+      if (nPtr < 2) pinch = null;
+      if (nPtr === 0) drag = null;
+    }
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('pointerleave', up);
+    svg.addEventListener('wheel', function (e) {
+      // Trackpad pinch arrives as ctrl+wheel; plain wheel scrolls the page as usual.
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      var c = clientToSvg(e.clientX, e.clientY);
+      zoomAt(c.x, c.y, Math.exp(-e.deltaY * 0.0025));
+    }, { passive: false });
+    function btnZoom(f) { zoomAt(vb.x + vb.w / 2, vb.y + vb.h / 2, f); }
+    $('ppZoomIn').addEventListener('click', function () { btnZoom(2); });
+    $('ppZoomOut').addEventListener('click', function () { btnZoom(0.5); });
+    $('ppZoomReset').addEventListener('click', resetZoom);
+    applyVB();
+  }
+
   function pinIcon(x, y, color, cls) {
-    var g = el('g', { transform: 'translate(' + x + ',' + y + ')', 'class': cls || '' }, layer);
+    var g = mark(el('g', { 'class': cls || '' }, layer), x, y);
     el('path', { d: 'M0 0 C-9 -12 -12 -17 -12 -23 A12 12 0 1 1 12 -23 C12 -17 9 -12 0 0Z', fill: color, stroke: '#fff', 'stroke-width': 2.5 }, g);
     el('circle', { cx: 0, cy: -23, r: 4.5, fill: '#fff' }, g);
     return g;
   }
   function flagIcon(x, y) {
-    var g = el('g', { transform: 'translate(' + x + ',' + y + ')' }, layer);
+    var g = mark(el('g', {}, layer), x, y);
     el('circle', { cx: 0, cy: 0, r: 5, fill: '#2f9e73', stroke: '#fff', 'stroke-width': 2.5 }, g);
     el('path', { d: 'M0 -2 L0 -30', stroke: '#1b2620', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
     el('path', { d: 'M1 -30 L22 -24 L1 -17 Z', fill: '#2f9e73', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
@@ -162,7 +238,8 @@
     if (r >= ROUNDS) return showResults(false);
     var p = picks[r];
     current = null; hinted = false; locked = false;
-    layer.innerHTML = '';
+    layer.innerHTML = ''; markers = [];
+    resetZoom();
     clearHighlight();
     $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
     $('ppType').textContent = p.type; $('ppType').setAttribute('data-t', p.type);
@@ -181,8 +258,13 @@
   }
 
   function onTap(evt) {
+    if (moved) { moved = false; return; }
     if (locked || game.done) return;
     var p = svgPoint(evt);
+    var now = Date.now();
+    if (lastTap && now - lastTap.t < 320 && Math.hypot(evt.clientX - lastTap.x, evt.clientY - lastTap.y) < 30) {
+      zoomAt(p.x, p.y, 2.5); lastTap = null;
+    } else lastTap = { t: now, x: evt.clientX, y: evt.clientY };
     var ll = proj.invert([p.x, p.y]);
     if (!ll) return;
     current = ll;
@@ -217,7 +299,7 @@
       var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       var x = from[0] + dx * e, y = from[1] + dy * e;
       line.setAttribute('x2', x); line.setAttribute('y2', y);
-      suv.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + flip + ',1) rotate(' + (angle * flip) + ')');
+      suv.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + (flip * zs()) + ',' + zs() + ') rotate(' + (angle * flip) + ')');
       if (k < 1) requestAnimationFrame(frame); else { suv.remove(); done && done(); }
     }
     requestAnimationFrame(frame);
@@ -230,6 +312,7 @@
     var answer = [p.lon, p.lat];
     var mi = miles(current, answer);
     var pts = points(mi, hinted, p.tier);
+    resetZoom();
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
     var last = game.rounds.length === ROUNDS;
@@ -332,6 +415,7 @@
   // ── Boot ─────────────────────────────────────────────────────
   function boot() {
     drawMap();
+    setupZoom();
     var d = today.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     if (mode === 'daily') $('ppSub').textContent = 'Daily #' + puzzleNo + ' · ' + d;
     else {
