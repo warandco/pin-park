@@ -14,7 +14,16 @@ fs.mkdirSync('../photos', { recursive: true }); fs.mkdirSync('out', { recursive:
 const slug = s => s.normalize('NFKD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[\s_]+/g, '-');
 const FREE = /^(cc0|public domain|pd|cc by(-sa)? ?[1-4]\.0|cc by(-sa)?)/i;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function j(url) { const r = await fetch(url, { headers: { 'User-Agent': UA } }); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); }
+async function get(url) {
+  for (let a = 0; a < 6; a++) {
+    const r = await fetch(url, { headers: { 'User-Agent': UA } });
+    if (r.ok) return r;
+    if (r.status === 429 || r.status >= 500) { await sleep(2000 * 2 ** a); continue; }
+    throw new Error(r.status + ' ' + url);
+  }
+  throw new Error('gave up after retries: ' + url);
+}
+async function j(url) { return (await get(url)).json(); }
 const strip = h => (h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 async function leadFile(title) {
@@ -43,12 +52,12 @@ for (const p of places) {
     if (!file) { skipped.push(name + ' (no lead image)'); continue; }
     const info = await fileInfo(file);
     if (!info || info.nonfree || !FREE.test(info.license) || !/jpe?g|png|webp/.test(info.mime || '')) { skipped.push(name + ' (' + (info ? info.license || info.mime : 'no info') + ')'); continue; }
-    const buf = Buffer.from(await (await fetch(info.thumb, { headers: { 'User-Agent': UA } })).arrayBuffer());
+    const buf = Buffer.from(await (await get(info.thumb)).arrayBuffer());
     await sharp(buf).resize({ width: 800, height: 520, fit: 'cover', position: 'attention' }).webp({ quality: 72 }).toFile('../photos/' + id + '.webp');
     credits[id] = { name, file, page: info.page, artist: info.artist, license: info.license };
     ok++; console.log('ok', name, '|', info.license, '|', info.artist);
   } catch (e) { skipped.push(name + ' (' + e.message + ')'); }
-  await sleep(150);
+  await sleep(600);
 }
 fs.writeFileSync('photos.json', JSON.stringify(credits, null, 1));
 const cards = places.map(p => { const id = slug(p[0]), c = credits[id]; return '<figure>' + (c ? '<img src="' + id + '.webp" loading="lazy">' : '<div class="none">no photo</div>') + '<figcaption><b>' + p[0] + '</b><br>' + (c ? c.license + ' · ' + c.artist : '') + '</figcaption></figure>'; }).join('');
