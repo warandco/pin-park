@@ -68,12 +68,17 @@
   // Harder places are more forgiving: wider full-points radius, slower falloff. Max stays 100.
   // Puzzle #1 was played before tiers existed, so it scores every place as easy.
   var TIERS = { 1: { full: 20, decay: 350, label: '' }, 2: { full: 40, decay: 500, label: '🥾 Tricky' }, 3: { full: 75, decay: 700, label: '⛰️ Hard' } };
+  // Hint: from #2 on, a hinted place scores on the strict Easy curve (no tier forgiveness, since you
+  // now know the state) and keeps 30%, so it maxes at 30. Puzzle #1 keeps its original half-points rule.
+  var HINT_KEEP = 0.3, HINT_MAX = 30;
+  var oldHint = mode !== 'practice' && puzzleNo === 1;
   function points(mi, hinted, tier) {
-    var T = TIERS[tier] || TIERS[1];
+    var T = TIERS[hinted && !oldHint ? 1 : tier] || TIERS[1];
     var p = mi <= T.full ? 100 : Math.round(100 * Math.exp(-(mi - T.full) / T.decay));
-    return hinted ? Math.floor(p / 2) : p;
+    if (!hinted) return p;
+    return oldHint ? Math.floor(p / 2) : Math.round(p * HINT_KEEP);
   }
-  function square(p) { return p >= 85 ? '🟩' : p >= 55 ? '🟨' : p >= 25 ? '🟧' : '⬜'; }
+  function square(p, hint) { return hint ? '💡' : p >= 85 ? '🟩' : p >= 55 ? '🟨' : p >= 25 ? '🟧' : '⬜'; }
   function rank(t) {
     return t >= 450 ? 'Trail Legend' : t >= 375 ? 'Summit Seeker' : t >= 275 ? 'Park Ranger' : t >= 175 ? 'Weekend Explorer' : 'Lost at the Trailhead';
   }
@@ -180,7 +185,7 @@
     hinted = true;
     $('ppHint').disabled = true;
     p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
-    $('ppHintLine').innerHTML = 'Hint: it’s in <b>' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + '</b>. This place now scores half.';
+    $('ppHintLine').innerHTML = 'Hint: it’s in <b>' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + '</b>. ' + (oldHint ? 'This place now scores half.' : 'This place now scores 30 points at most.');
     track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
   }
 
@@ -254,7 +259,7 @@
   function shareText() {
     var t = total();
     return 'Park Pin #' + puzzleNo + (mode === 'archive' ? ' (replay)' : '') + ' 🌲 ' + t + '/500\n' +
-      game.rounds.map(function (r) { return square(r.pts); }).join('') + '\n' +
+      game.rounds.map(function (r) { return square(r.pts, r.hint); }).join('') + '\n' +
       rank(t) + '\nhttps://playparkpin.com';
   }
 
@@ -263,11 +268,11 @@
     var t = total();
     $('ppScore').innerHTML = t + '<small>/500</small>';
     $('ppRank').textContent = rank(t);
-    $('ppEmoji').textContent = game.rounds.map(function (r) { return square(r.pts); }).join('');
+    $('ppEmoji').textContent = game.rounds.map(function (r) { return square(r.pts, r.hint); }).join('');
     var list = $('ppRoundList'); list.innerHTML = '';
     game.rounds.forEach(function (r, i) {
       var row = document.createElement('div');
-      var a = document.createElement('span'); a.textContent = square(r.pts) + ' ' + picks[i].name;
+      var a = document.createElement('span'); a.textContent = square(r.pts, r.hint) + ' ' + picks[i].name;
       var b = document.createElement('span'); b.textContent = r.mi.toLocaleString() + ' mi · ' + r.pts + (r.hint ? ' (hint)' : '');
       row.appendChild(a); row.appendChild(b); list.appendChild(row);
     });
