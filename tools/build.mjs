@@ -1,0 +1,59 @@
+import fs from 'fs';
+import * as topojson from 'topojson-client';
+import { presimplify, simplify } from 'topojson-simplify';
+import { geoPath, geoAlbersUsa, geoDistance } from 'd3-geo';
+const usA = simplify(presimplify(JSON.parse(fs.readFileSync('node_modules/us-atlas/states-albers-10m.json'))), 0.6);
+const path = geoPath();
+const round = s => s.replace(/(\d+)\.\d+/g, (m) => String(Math.round(parseFloat(m))));
+const NAMES = {Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+const states = topojson.feature(usA, usA.objects.states).features.map(f => [NAMES[f.properties.name] || f.properties.name, round(path(f))]);
+const borders = round(path(topojson.mesh(usA, usA.objects.states, (a, b) => a !== b)));
+const nation = round(path(topojson.feature(usA, usA.objects.nation)));
+const places = JSON.parse(fs.readFileSync('places.json'));
+
+// Deterministic schedule: 5 places/day, distinct groups, >=150 mi apart, no repeat within 30 days.
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rand = rng(20261207);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const miles = (a, b) => geoDistance([places[a][4], places[a][3]], [places[b][4], places[b][3]]) * 3958.8;
+const DAYS = 730, lastUsed = {}; let queue = [];
+const days = [];
+// Keep every day already published (through tomorrow) so adding places never changes past or current puzzles.
+const LAUNCH = new Date(2026, 11, 7);
+const keepThrough = Math.max(0, Math.round((new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) - LAUNCH) / 86400000)) + 2;
+const PUBLISHED = '../data.js';
+if (fs.existsSync(PUBLISHED)) {
+  const old = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8').replace(/^window\.PARKPIN_DATA=/, '').replace(/;\s*$/, ''));
+  const oldIndex = new Map(old.places.map((p, i) => [p[0], i]));
+  const newIndex = new Map(places.map((p, i) => [p[0], i]));
+  for (let d = 0; d < Math.min(keepThrough, old.days.length); d++) {
+    const mapped = old.days[d].map(i => newIndex.get(old.places[i][0]));
+    if (mapped.some(i => i === undefined)) throw new Error('A place used on published day ' + (d + 1) + ' was removed or renamed. Keep it in places.json.');
+    days.push(mapped); mapped.forEach(i => lastUsed[i] = d);
+  }
+  console.log('kept', days.length, 'published days');
+}
+const used = new Set(days.flat());
+queue = shuffle([...places.keys()].filter(i => !used.has(i))).concat(shuffle([...places.keys()].filter(i => used.has(i))));
+for (let d = days.length; d < DAYS; d++) {
+  if (queue.length < 40) queue = queue.concat(shuffle([...places.keys()]));
+  const pick = [];
+  for (let i = 0; i < queue.length && pick.length < 5; i++) {
+    const c = queue[i];
+    if (lastUsed[c] !== undefined && d - lastUsed[c] < 30) continue;
+    if (pick.some(p => places[p][6] === places[c][6] || miles(p, c) < 150)) continue;
+    pick.push(c); queue.splice(i, 1); i--;
+  }
+  if (pick.length < 5) throw new Error('schedule stuck on day ' + d);
+  pick.forEach(p => lastUsed[p] = d);
+  days.push(pick);
+}
+const data = { places: places.map(([n, t, s, lat, lon, fact]) => [n, t, s, lat, lon, fact]), days };
+fs.mkdirSync('out', { recursive: true });
+fs.writeFileSync('out/data.js', 'window.PARKPIN_DATA=' + JSON.stringify(data) + ';');
+fs.writeFileSync('out/map.js', 'window.PARKPIN_MAP=' + JSON.stringify({ states, borders, nation }) + ';');
+const stat = f => (fs.statSync(f).size / 1024).toFixed(0) + 'KB';
+console.log('data', stat('out/data.js'), 'map', stat('out/map.js'), 'days', days.length);
+const uses = {}; days.slice(0, 38).flat().forEach(p => uses[p] = (uses[p] || 0) + 1);
+console.log('first 38 days distinct places:', Object.keys(uses).length, 'of', places.length);
+console.log('day 1:', days[0].map(i => places[i][0]).join(' | '));

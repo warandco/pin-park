@@ -1,0 +1,285 @@
+/* Park Pin: a daily map game. Self-contained: needs data.js, map.js, d3-array, d3-geo. */
+(function () {
+  'use strict';
+  var DATA = window.PARKPIN_DATA, MAP = window.PARKPIN_MAP, d3 = window.d3;
+  var STORE = 'parkpin-v1';
+  var LAUNCH = new Date(2026, 11, 7); // Dec 7, 2026 = puzzle #1 (local time)
+  var ROUNDS = 5;
+  var STATE_NAMES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaiʻi',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+  var proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+
+  // ── Day + puzzle ─────────────────────────────────────────────
+  function dayIndex(d) {
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.round((a - LAUNCH) / 86400000);
+  }
+  var today = new Date();
+  var idx = Math.max(0, dayIndex(today));
+  var puzzleNo = idx + 1;
+  var picks = DATA.days[idx % DATA.days.length].map(function (i) {
+    var p = DATA.places[i];
+    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5] };
+  });
+
+  // ── Storage ──────────────────────────────────────────────────
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) {} }
+  var store = load();
+  store.games = store.games || {};
+  var game = store.games[puzzleNo] || { rounds: [], done: false };
+  store.games[puzzleNo] = game;
+
+  // ── Scoring ──────────────────────────────────────────────────
+  function miles(a, b) { return d3.geoDistance(a, b) * 3958.8; }
+  function points(mi, hinted) {
+    var p = mi <= 20 ? 100 : Math.round(100 * Math.exp(-(mi - 20) / 350));
+    return hinted ? Math.floor(p / 2) : p;
+  }
+  function square(p) { return p >= 85 ? '🟩' : p >= 55 ? '🟨' : p >= 25 ? '🟧' : '⬜'; }
+  function rank(t) {
+    return t >= 450 ? 'Trail Legend' : t >= 375 ? 'Summit Seeker' : t >= 275 ? 'Park Ranger' : t >= 175 ? 'Weekend Explorer' : 'Lost at the Trailhead';
+  }
+  function total() { return game.rounds.reduce(function (s, r) { return s + r.pts; }, 0); }
+
+  // ── Map ──────────────────────────────────────────────────────
+  var svg = $('ppMap'), layer, stateEls = {};
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function drawMap() {
+    var g = el('g', {}, svg);
+    MAP.states.forEach(function (s) { stateEls[s[0]] = el('path', { d: s[1], 'class': 'land' }, g); });
+    el('path', { d: MAP.borders, 'class': 'borders' }, g);
+    el('path', { d: MAP.nation, 'class': 'nation' }, g);
+    layer = el('g', {}, svg);
+  }
+  function svgPoint(evt) {
+    var pt = svg.createSVGPoint();
+    var t = evt.changedTouches ? evt.changedTouches[0] : evt;
+    pt.x = t.clientX; pt.y = t.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function pinIcon(x, y, color, cls) {
+    var g = el('g', { transform: 'translate(' + x + ',' + y + ')', 'class': cls || '' }, layer);
+    el('path', { d: 'M0 0 C-9 -12 -12 -17 -12 -23 A12 12 0 1 1 12 -23 C12 -17 9 -12 0 0Z', fill: color, stroke: '#fff', 'stroke-width': 2.5 }, g);
+    el('circle', { cx: 0, cy: -23, r: 4.5, fill: '#fff' }, g);
+    return g;
+  }
+  function flagIcon(x, y) {
+    var g = el('g', { transform: 'translate(' + x + ',' + y + ')' }, layer);
+    el('circle', { cx: 0, cy: 0, r: 5, fill: '#2f9e73', stroke: '#fff', 'stroke-width': 2.5 }, g);
+    el('path', { d: 'M0 -2 L0 -30', stroke: '#1b2620', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
+    el('path', { d: 'M1 -30 L22 -24 L1 -17 Z', fill: '#2f9e73', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
+    return g;
+  }
+  // A small original boxy adventure-SUV icon (no logos), pointing right.
+  function suvIcon() {
+    var g = el('g', {}, layer);
+    var body = el('g', { transform: 'translate(-17,-13)' }, g);
+    el('rect', { x: 2, y: 5, width: 32, height: 10, rx: 3, fill: '#e7a83c', stroke: '#1b2620', 'stroke-width': 1.5 }, body);
+    el('path', { d: 'M6 5 L9 0 H27 L31 5 Z', fill: '#e7a83c', stroke: '#1b2620', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, body);
+    el('path', { d: 'M11 1.8 H18 V5 H10 Z M20 1.8 H26.5 L28.5 5 H20 Z', fill: '#cfe0dc' }, body);
+    el('ellipse', { cx: 32.4, cy: 9, rx: 1.3, ry: 2.4, fill: '#fffaf0', stroke: '#1b2620', 'stroke-width': .8 }, body);
+    el('circle', { cx: 9, cy: 15.5, r: 3.6, fill: '#1b2620' }, body);
+    el('circle', { cx: 27, cy: 15.5, r: 3.6, fill: '#1b2620' }, body);
+    return g;
+  }
+
+  // ── UI state ─────────────────────────────────────────────────
+  var current = null, guessPin = null, hinted = false, locked = false;
+
+  function setDots() {
+    var dots = $('ppDots'); dots.innerHTML = '';
+    for (var i = 0; i < ROUNDS; i++) {
+      var d = document.createElement('i');
+      d.className = i < game.rounds.length ? 'done' : (i === game.rounds.length ? 'on' : '');
+      dots.appendChild(d);
+    }
+  }
+  function clearHighlight() { Object.keys(stateEls).forEach(function (k) { stateEls[k].setAttribute('class', 'land'); }); }
+
+  function startRound() {
+    var r = game.rounds.length;
+    if (r >= ROUNDS) return showResults(false);
+    var p = picks[r];
+    current = null; hinted = false; locked = false;
+    layer.innerHTML = '';
+    clearHighlight();
+    $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
+    $('ppType').textContent = p.type; $('ppType').setAttribute('data-t', p.type);
+    $('ppName').textContent = p.name;
+    $('ppHintLine').textContent = '';
+    $('ppHint').disabled = false; $('ppHint').style.display = '';
+    $('ppLock').disabled = true; $('ppLock').textContent = 'Lock it in';
+    $('ppLock').style.display = ''; $('ppNextBtn').style.display = 'none';
+    $('ppReveal').classList.remove('show');
+    $('ppTip').classList.remove('hide');
+    $('ppTip').textContent = 'Tap the map where you think it is';
+    setDots();
+    if (r === 0 && !game.started) { game.started = true; save(); track('parkpin_start', { puzzle: puzzleNo }); }
+  }
+
+  function onTap(evt) {
+    if (locked || game.done) return;
+    var p = svgPoint(evt);
+    var ll = proj.invert([p.x, p.y]);
+    if (!ll) return;
+    current = ll;
+    if (guessPin) guessPin.remove();
+    guessPin = pinIcon(p.x, p.y, '#e7a83c');
+    $('ppLock').disabled = false;
+    $('ppTip').classList.add('hide');
+  }
+
+  function useHint() {
+    if (locked) return;
+    var p = picks[game.rounds.length];
+    hinted = true;
+    $('ppHint').disabled = true;
+    p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
+    $('ppHintLine').innerHTML = 'Hint: it’s in <b>' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + '</b>. This place now scores half.';
+    track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1 });
+  }
+
+  function animateDrive(from, to, done) {
+    var line = el('line', { x1: from[0], y1: from[1], x2: from[0], y2: from[1], stroke: '#1b2620', 'stroke-width': 2.5, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round', opacity: .75 }, layer);
+    layer.insertBefore(line, layer.firstChild);
+    var suv = suvIcon();
+    var dx = to[0] - from[0], dy = to[1] - from[1];
+    var flip = dx < 0 ? -1 : 1;
+    var angle = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI * flip;
+    var dur = Math.min(1400, 500 + Math.hypot(dx, dy) * 2.2), t0 = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var k = reduce ? 1 : Math.min(1, (ts - t0) / dur);
+      var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var x = from[0] + dx * e, y = from[1] + dy * e;
+      line.setAttribute('x2', x); line.setAttribute('y2', y);
+      suv.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + flip + ',1) rotate(' + (angle * flip) + ')');
+      if (k < 1) requestAnimationFrame(frame); else { suv.remove(); done && done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function lockIn() {
+    if (!current || locked) return;
+    locked = true;
+    var p = picks[game.rounds.length];
+    var answer = [p.lon, p.lat];
+    var mi = miles(current, answer);
+    var pts = points(mi, hinted);
+    var g = proj(current), a = proj(answer);
+    game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
+    var last = game.rounds.length === ROUNDS;
+    if (last) { game.done = true; recordFinish(); }
+    save();
+    $('ppLock').style.display = 'none'; $('ppHint').disabled = true;
+    animateDrive(g, a, function () {
+      flagIcon(a[0], a[1]);
+      $('ppDist').textContent = mi < 1 ? 'Right on it!' : (Math.round(mi).toLocaleString() + ' mi away');
+      $('ppPts').textContent = '+' + pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
+      $('ppWhere').textContent = p.name + ' · ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ' · hint used' : '');
+      $('ppFact').textContent = p.fact;
+      $('ppReveal').classList.add('show');
+      var nb = $('ppNextBtn');
+      nb.textContent = last ? 'See my score' : 'Next place →';
+      nb.style.display = '';
+      setDots();
+    });
+  }
+
+  function recordFinish() {
+    var t = total();
+    store.stats = store.stats || { played: 0, best: 0, sum: 0, streak: 0, maxStreak: 0, last: null };
+    var s = store.stats;
+    if (s.last === puzzleNo) return;
+    s.played++; s.sum += t; s.best = Math.max(s.best, t);
+    s.streak = (s.last === puzzleNo - 1) ? s.streak + 1 : 1;
+    s.maxStreak = Math.max(s.maxStreak, s.streak);
+    s.last = puzzleNo;
+    track('parkpin_complete', { puzzle: puzzleNo, score: t, hints: game.rounds.filter(function (r) { return r.hint; }).length });
+  }
+
+  function shareText() {
+    var t = total();
+    return 'Park Pin #' + puzzleNo + ' 🌲 ' + t + '/500\n' +
+      game.rounds.map(function (r) { return square(r.pts); }).join('') + '\n' +
+      rank(t) + '\nhttps://playparkpin.com';
+  }
+
+  function showResults(animated) {
+    $('ppPlay').style.display = 'none';
+    var t = total();
+    $('ppScore').innerHTML = t + '<small>/500</small>';
+    $('ppRank').textContent = rank(t);
+    $('ppEmoji').textContent = game.rounds.map(function (r) { return square(r.pts); }).join('');
+    var list = $('ppRoundList'); list.innerHTML = '';
+    game.rounds.forEach(function (r, i) {
+      var row = document.createElement('div');
+      var a = document.createElement('span'); a.textContent = square(r.pts) + ' ' + picks[i].name;
+      var b = document.createElement('span'); b.textContent = r.mi.toLocaleString() + ' mi · ' + r.pts + (r.hint ? ' (hint)' : '');
+      row.appendChild(a); row.appendChild(b); list.appendChild(row);
+    });
+    var s = store.stats || { played: 1, best: t, sum: t, streak: 1 };
+    $('ppStPlayed').textContent = s.played;
+    $('ppStStreak').textContent = s.streak;
+    $('ppStBest').textContent = s.best;
+    $('ppStAvg').textContent = Math.round(s.sum / Math.max(1, s.played));
+    $('ppStreakChip').textContent = '🔥 ' + s.streak;
+    $('ppResults').classList.add('show');
+    countdown();
+    if (animated !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function countdown() {
+    function tick() {
+      var now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      var s = Math.max(0, Math.floor((next - now) / 1000));
+      var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+      $('ppCountdown').textContent = h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+      if (s === 0) location.reload();
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  function share() {
+    var text = shareText();
+    track('parkpin_share', { puzzle: puzzleNo, score: total(), method: navigator.share ? 'native' : 'copy' });
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      navigator.share({ text: text }).catch(function () {});
+      return;
+    }
+    var done = function () { $('ppCopied').textContent = 'Copied! Paste it anywhere.'; setTimeout(function () { $('ppCopied').textContent = ''; }, 3000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+  }
+
+  // ── Boot ─────────────────────────────────────────────────────
+  function boot() {
+    drawMap();
+    var d = today.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    $('ppSub').textContent = 'Daily #' + puzzleNo + ' · ' + d;
+    var st = store.stats;
+    $('ppStreakChip').textContent = '🔥 ' + (st && st.last >= puzzleNo - 1 ? st.streak : 0);
+    svg.addEventListener('click', onTap);
+    $('ppLock').addEventListener('click', lockIn);
+    $('ppHint').addEventListener('click', useHint);
+    $('ppNextBtn').addEventListener('click', function () {
+      if (game.done) showResults(); else startRound();
+    });
+    $('ppShare').addEventListener('click', share);
+    $('ppHelp').addEventListener('click', function () { $('ppModal').classList.add('show'); });
+    $('ppModalClose').addEventListener('click', function () { $('ppModal').classList.remove('show'); store.seenHelp = true; save(); });
+    $('ppModal').addEventListener('click', function (e) { if (e.target === this) { this.classList.remove('show'); store.seenHelp = true; save(); } });
+    if (game.done) { showResults(false); return; }
+    if (!store.seenHelp) $('ppModal').classList.add('show');
+    startRound();
+  }
+  boot();
+})();
