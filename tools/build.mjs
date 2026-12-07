@@ -62,7 +62,10 @@ for (let d = days.length; d < DAYS; d++) {
   pick.forEach(p => lastUsed[p] = d);
   days.push(pick);
 }
-const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2]), days };
+const slug = x => x.normalize('NFKD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[\s_]+/g, '-');
+const photos = fs.existsSync('photos.json') ? JSON.parse(fs.readFileSync('photos.json')) : {};
+const photo = n => { const c = photos[slug(n)]; return c && fs.existsSync('../photos/' + slug(n) + '.webp') ? [slug(n), c.artist, c.license, c.page] : 0; };
+const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2, photo(n)]), days };
 fs.mkdirSync('out', { recursive: true });
 fs.writeFileSync('out/data.js', 'window.PARKPIN_DATA=' + JSON.stringify(data) + ';');
 fs.writeFileSync('out/map.js', 'window.PARKPIN_MAP=' + JSON.stringify({ states, borders, nation }) + ';');

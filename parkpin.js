@@ -21,7 +21,7 @@
   var puzzleNo = idx + 1;
   var picks = DATA.days[idx % DATA.days.length].map(function (i) {
     var p = DATA.places[i];
-    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5], tier: puzzleNo === 1 ? 1 : (p[6] || 2) };
+    return { name: p[0], type: p[1], states: p[2].split(','), lat: p[3], lon: p[4], fact: p[5], photo: p[7] || null, tier: puzzleNo === 1 ? 1 : (p[6] || 2) };
   });
 
   // ── Storage ──────────────────────────────────────────────────
@@ -192,6 +192,12 @@
       $('ppPts').textContent = '+' + pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
       $('ppWhere').textContent = p.name + ' · ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ' · hint used' : '');
       $('ppFact').textContent = p.fact;
+      var ph = $('ppPhoto');
+      if (p.photo) {
+        $('ppPhotoImg').src = '/photos/' + p.photo[0] + '.webp'; $('ppPhotoImg').alt = p.name;
+        var cr = $('ppCredit'); cr.textContent = 'Photo: ' + p.photo[1] + ' / ' + p.photo[2]; cr.href = p.photo[3];
+        ph.style.display = '';
+      } else { ph.style.display = 'none'; }
       $('ppReveal').classList.add('show');
       var nb = $('ppNextBtn');
       nb.textContent = last ? 'See my score' : 'Next place →';

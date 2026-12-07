@@ -142,3 +142,7 @@ html, body { margin: 0; background: #0e2a22; }
 .pp { min-height: 100vh; }
 .pp-diff { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: #fdf3e1; color: #8a5a12; }
 .pp-diff[data-tier="3"] { background: #2b3a33; color: #ffe3a8; }
+.pp-photo { margin: 12px 0 0; }
+.pp-photo img { width: 100%; height: auto; aspect-ratio: 800 / 520; object-fit: cover; border-radius: 12px; display: block; background: #eee7d8; }
+.pp-photo figcaption { font-size: 11px; margin-top: 4px; text-align: right; }
+.pp-photo figcaption a { color: var(--pp-card-dim); text-decoration: none; }
