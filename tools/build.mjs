@@ -12,7 +12,8 @@ const nation = round(path(topojson.feature(usA, usA.objects.nation)));
 const places = JSON.parse(fs.readFileSync('places.json'));
 
 // Deterministic schedule: 5 places/day, distinct groups, >=150 mi apart, no repeat within 30 days,
-// and a balanced mix: at most 2 easy (tier 1) and at most 2 hard (tier 3) places per day.
+// and a fixed mix of 2 easy (tier 1), 2 tricky (tier 2), 1 hard (tier 3), ordered easiest first.
+const MIX = { 1: 2, 2: 2, 3: 1 };
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const rand = rng(20261207);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -35,19 +36,29 @@ if (fs.existsSync(PUBLISHED)) {
   console.log('kept', days.length, 'published days');
 }
 const used = new Set(days.flat());
-queue = shuffle([...places.keys()].filter(i => !used.has(i))).concat(shuffle([...places.keys()].filter(i => used.has(i))));
+const tierOf = i => places[i][7] || 2;
+// One queue per tier; places not yet used go first.
+const queues = {};
+for (const t of [1, 2, 3]) {
+  const all = [...places.keys()].filter(i => tierOf(i) === t);
+  queues[t] = shuffle(all.filter(i => !used.has(i))).concat(shuffle(all.filter(i => used.has(i))));
+}
+const GAP = { 1: 30, 2: 30, 3: 30 };
 for (let d = days.length; d < DAYS; d++) {
-  if (queue.length < 40) queue = queue.concat(shuffle([...places.keys()]));
   const pick = [];
-  for (let i = 0; i < queue.length && pick.length < 5; i++) {
-    const c = queue[i];
-    if (lastUsed[c] !== undefined && d - lastUsed[c] < 30) continue;
-    if (pick.some(p => places[p][6] === places[c][6] || miles(p, c) < 150)) continue;
-    const tier = places[c][7] || 2;
-    if (tier !== 2 && pick.filter(p => (places[p][7] || 2) === tier).length >= 2) continue;
-    pick.push(c); queue.splice(i, 1); i--;
+  for (const t of [1, 2, 3]) {
+    let need = MIX[t];
+    const q = queues[t];
+    if (q.length < 60) q.push(...shuffle([...places.keys()].filter(i => tierOf(i) === t)));
+    for (let i = 0; i < q.length && need > 0; i++) {
+      const c = q[i];
+      if (pick.includes(c)) continue;
+      if (lastUsed[c] !== undefined && d - lastUsed[c] < GAP[t]) continue;
+      if (pick.some(p => places[p][6] === places[c][6] || miles(p, c) < 150)) continue;
+      pick.push(c); q.splice(i, 1); i--; need--;
+    }
+    if (need > 0) throw new Error('schedule stuck on day ' + (d + 1) + ' tier ' + t);
   }
-  if (pick.length < 5) throw new Error('schedule stuck on day ' + d);
   pick.forEach(p => lastUsed[p] = d);
   days.push(pick);
 }
