@@ -146,3 +146,4 @@ html, body { margin: 0; background: #0e2a22; }
 .pp-photo img { width: 100%; height: auto; aspect-ratio: 800 / 520; object-fit: cover; border-radius: 12px; display: block; background: #eee7d8; }
 .pp-photo figcaption { font-size: 11px; margin-top: 4px; text-align: right; }
 .pp-photo figcaption a { color: var(--pp-card-dim); text-decoration: none; }
+.pp-type[data-t="National Monument"] { background: #efeaf6; color: #5a3f86; }
