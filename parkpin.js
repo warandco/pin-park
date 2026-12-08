@@ -126,7 +126,8 @@
     }).catch(function () {});
   }
   function updateDetail() {
-    if (!terrain || zs() > 0.4) return;
+    // Detail tiles only when zoomed in and the screen shows more pixels than the base image has.
+    if (!terrain || vb.w > home.w * 0.7 || ppu() * (window.devicePixelRatio || 1) < 1.6) return;
     var tw = VBW / terrain.cols, th = VBH / terrain.rows;
     terrain.tiles.forEach(function (t) {
       if (tileEls[t]) return;
@@ -142,27 +143,47 @@
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
   // ── Zoom (pinch/spread, double-tap, wheel, buttons) ─────────
-  var VBW = 975, VBH = 610, MINW = VBW / 6, TERRAIN_V = 1;
-  var vb = { x: 0, y: 0, w: VBW, h: VBH }, markers = [];
-  function zs() { return vb.w / VBW; }
+  var VBW = 975, VBH = 610, MINW = 160, TERRAIN_V = 1;
+  // The map fills whatever box it's given: 'home' is the US (with Alaska/Hawaii) fitted into that box,
+  // padded with water on the long side. Zoom and pan stay inside home.
+  var CX = 0, CY = 0, CW = 975, CH = 610;
+  var home = { x: 0, y: 0, w: VBW, h: VBH }, vb = { x: 0, y: 0, w: VBW, h: VBH }, markers = [], boxW = 0;
+  function computeHome() {
+    var r = svg.getBoundingClientRect(); boxW = r.width || boxW || 360;
+    var A = r.width && r.height ? r.width / r.height : CW / CH, w = CW, h = CH;
+    if (A < CW / CH) h = CW / A; else w = CH * A;
+    home = { x: CX + CW / 2 - w / 2, y: CY + CH / 2 - h / 2, w: w, h: h };
+  }
+  function ppu() { return boxW / vb.w; } // screen pixels per map unit
+  // Markers keep the same on-screen size whatever the zoom or map size (~24px pin).
+  function zs() { return 0.7 / ppu(); }
   function mark(g, x, y) { markers.push({ g: g, x: x, y: y }); g.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + zs() + ')'); return g; }
   function applyVB() {
     svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
     markers.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x + ',' + m.y + ') scale(' + zs() + ')'); });
-    var z = vb.w < VBW - 0.5;
+    var z = vb.w < home.w - 0.5;
     svg.classList.toggle('zoomed', z);
-    svg.classList.toggle('z2', vb.w < VBW / 2.2);
+    svg.classList.toggle('z2', ppu() > 1.7);
     clearTimeout(detailT); detailT = setTimeout(updateDetail, 180); // load tiles once the view settles
     if ($('ppZoomOut')) { $('ppZoomOut').disabled = !z; $('ppZoomReset').style.display = z ? '' : 'none'; $('ppZoomIn').disabled = vb.w <= MINW + 0.5; }
   }
-  function clampVB() {
-    vb.w = Math.max(MINW, Math.min(VBW, vb.w)); vb.h = vb.w * VBH / VBW;
-    vb.x = Math.max(0, Math.min(VBW - vb.w, vb.x)); vb.y = Math.max(0, Math.min(VBH - vb.h, vb.y));
+  function clampTo(o) {
+    o.w = Math.max(Math.min(MINW, home.w), Math.min(home.w, o.w)); o.h = o.w * home.h / home.w;
+    o.x = Math.max(home.x, Math.min(home.x + home.w - o.w, o.x)); o.y = Math.max(home.y, Math.min(home.y + home.h - o.h, o.y));
+    return o;
+  }
+  function clampVB() { clampTo(vb); }
+  // When the map box changes size (rotation, layout), keep the same center and zoom.
+  function onResize() {
+    var zoomed = vb.w < home.w - 0.5, f = vb.w / home.w, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+    computeHome();
+    if (!zoomed) { vb = { x: home.x, y: home.y, w: home.w, h: home.h }; }
+    else { vb.w = home.w * f; vb.h = vb.w * home.h / home.w; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; clampVB(); }
+    applyVB();
   }
   function zoomAt(px, py, f, anim) {
-    var nw = Math.max(MINW, Math.min(VBW, vb.w / f)), k = nw / vb.w;
-    var t = { x: px - (px - vb.x) * k, y: py - (py - vb.y) * k, w: nw, h: nw * VBH / VBW };
-    t.x = Math.max(0, Math.min(VBW - t.w, t.x)); t.y = Math.max(0, Math.min(VBH - t.h, t.y));
+    var nw = Math.max(MINW, Math.min(home.w, vb.w / f)), k = nw / vb.w;
+    var t = clampTo({ x: px - (px - vb.x) * k, y: py - (py - vb.y) * k, w: nw });
     if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); }
   }
   // Smooth zoom: glide the view to a target over ~280ms.
@@ -174,13 +195,13 @@
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) D = 1;
     (function step(now) {
       var u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3);
-      vb.w = f.w * Math.pow(t.w / f.w, e); vb.h = vb.w * VBH / VBW;
+      vb.w = f.w * Math.pow(t.w / f.w, e); vb.h = vb.w * home.h / home.w;
       vb.x = f.x + (t.x - f.x) * e; vb.y = f.y + (t.y - f.y) * e;
       applyVB();
       animId = u < 1 ? requestAnimationFrame(step) : 0;
     })(t0);
   }
-  function resetZoom(anim) { var t = { x: 0, y: 0, w: VBW, h: VBH }; if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); } }
+  function resetZoom(anim) { var t = { x: home.x, y: home.y, w: home.w, h: home.h }; if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); } }
   function clientToSvg(cx, cy) {
     var pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
     return pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -206,11 +227,11 @@
       if (pinch && nPtr >= 2) {
         var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; });
         var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
-        var nw = Math.max(MINW, Math.min(VBW, pinch.w * pinch.d / d));
-        vb.w = nw; vb.h = nw * VBH / VBW;
+        var nw = Math.max(MINW, Math.min(home.w, pinch.w * pinch.d / d));
+        vb.w = nw; vb.h = nw * home.h / home.w;
         vb.x = pinch.cx - pinch.fx * vb.w; vb.y = pinch.cy - pinch.fy * vb.h;
         clampVB(); applyVB(); e.preventDefault();
-      } else if (drag && nPtr === 1 && vb.w < VBW - 0.5) {
+      } else if (drag && nPtr === 1 && vb.w < home.w - 0.5) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
         if (moved) {
@@ -252,7 +273,11 @@
     $('ppZoomIn').addEventListener('click', function () { btnZoom(2); });
     $('ppZoomOut').addEventListener('click', function () { btnZoom(0.5); });
     $('ppZoomReset').addEventListener('click', function () { resetZoom(true); });
-    applyVB();
+    computeHome(); vb = { x: home.x, y: home.y, w: home.w, h: home.h }; applyVB();
+    if (window.ResizeObserver) new ResizeObserver(function () { onResize(); }).observe(svg);
+    else window.addEventListener('resize', onResize);
+    window.addEventListener('resize', fitMap);
+    fitMap();
   }
 
   function pinIcon(x, y, color, cls, drop) {
@@ -310,12 +335,26 @@
     return out;
   }
 
+  // While answering, the map takes all the height left on screen above the Submit bar.
+  function fitMap() {
+    var card = document.querySelector('.pp-mapcard'); if (!card) return;
+    var play = $('ppPlay'), answering = play.classList.contains('answering');
+    var w = card.getBoundingClientRect().width, natural = Math.round(w * CH / CW);
+    var h = natural;
+    if (answering) {
+      var top = card.getBoundingClientRect().top + window.scrollY, act = document.querySelector('.pp-actions');
+      var avail = window.innerHeight - top - (act ? act.offsetHeight : 76);
+      h = Math.max(240, Math.min(avail, w * 2.2, natural * 1.9));
+    }
+    card.style.height = h + 'px';
+  }
   function startRound() {
     var r = game.rounds.length;
     if (r >= ROUNDS) return showResults(false);
     var p = picks[r];
     current = null; hinted = false; locked = false;
     layer.innerHTML = ''; markers = [];
+    $('ppPlay').classList.add('answering'); fitMap(); onResize();
     resetZoom();
     clearHighlight();
     $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
@@ -407,6 +446,7 @@
     var answer = [p.lon, p.lat];
     var mi = miles(current, answer);
     var pts = points(mi, hinted, p.tier);
+    $('ppPlay').classList.remove('answering'); fitMap(); onResize();
     resetZoom();
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });

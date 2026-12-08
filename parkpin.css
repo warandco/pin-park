@@ -62,7 +62,7 @@
 
 /* Map */
 .pp-mapcard { position: relative; margin-top: 12px; background: var(--pp-water); border-radius: var(--pp-radius); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-.pp-map { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
+.pp-map { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
 .pp-map .land { fill: var(--pp-land); }
 .pp-map .borders { fill: none; stroke: var(--pp-land-stroke); stroke-width: 1.1; stroke-linejoin: round; }
 .pp-map .nation { fill: none; stroke: #b9ad8f; stroke-width: 1.2; }
@@ -183,3 +183,11 @@ html, body { margin: 0; background: #0e2a22; }
 @keyframes pp-drop { 0% { transform: translateY(-22px) scale(.7); opacity: 0; } 55% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 @keyframes pp-ripple { 0% { transform: scale(.2); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pp-map .drop, .pp-map .ripple { animation: none; } .pp-map .ripple { display: none; } }
+
+/* Big map: while answering, the map fills the screen above the Submit bar */
+.pp-mapcard { transition: height .3s ease, width .3s ease, margin .3s ease; }
+@media (max-width: 560px) { .pp-mapcard { margin-left: -10px; margin-right: -10px; border-radius: 0; } }
+@media (min-width: 900px) {
+  #ppPlay.answering .pp-mapcard { width: min(calc(100vw - 48px), 1280px); margin-left: calc((820px - min(calc(100vw - 48px), 1280px)) / 2); }
+}
+@media (prefers-reduced-motion: reduce) { .pp-mapcard { transition: none; } }
