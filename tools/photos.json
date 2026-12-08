@@ -1734,5 +1734,40 @@
   "page": "https://commons.wikimedia.org/wiki/File:BroadwayAtTheBeach1.jpg",
   "artist": "w:User:Isipeoria",
   "license": "CC BY-SA 3.0"
+ },
+ "arlington-national-cemetery": {
+  "name": "Arlington National Cemetery",
+  "file": "File:Tomb_of_the_Unknown_Soldier_Centennial_Commemoration_Flower_Ceremony_-_Day_One_at_Arlington_National_Cemetery,_Arlington,_Virginia,_November_9,_2021_-_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_the_Unknown_Soldier_Centennial_Commemoration_Flower_Ceremony_-_Day_One_at_Arlington_National_Cemetery,_Arlington,_Virginia,_November_9,_2021_-_2.jpg",
+  "artist": "Arlington National Cemetery",
+  "license": "Public domain"
+ },
+ "plymouth-rock": {
+  "name": "Plymouth Rock",
+  "file": "File:Plymouth_Rock_Monument.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Plymouth_Rock_Monument.JPG",
+  "artist": "Raime",
+  "license": "CC BY-SA 3.0"
+ },
+ "fort-knox": {
+  "name": "Fort Knox",
+  "file": "File:U.S._Bullion_Depository-adjust2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Bullion_Depository-adjust2.jpg",
+  "artist": "Work permit Original author=Cliff",
+  "license": "CC BY-SA 4.0"
+ },
+ "ok-corral": {
+  "name": "O.K. Corral",
+  "file": "File:Tombstone_Main_street_61.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tombstone_Main_street_61.jpg",
+  "artist": "Gillfoto",
+  "license": "CC BY-SA 4.0"
+ },
+ "london-bridge": {
+  "name": "London Bridge",
+  "file": "File:20251127_LondonBridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20251127_LondonBridge.jpg",
+  "artist": "Guninvalid",
+  "license": "CC0"
  }
 }
