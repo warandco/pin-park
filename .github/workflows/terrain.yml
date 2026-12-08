@@ -24,7 +24,7 @@ jobs:
         run: npm ci || npm install
       - name: Render terrain
         working-directory: tools
-        run: node terrain.mjs
+        run: rm -rf ../terrain/d && node terrain.mjs
       - name: Commit
         run: |
           git config user.name "park-pin-bot"

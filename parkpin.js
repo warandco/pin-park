@@ -95,12 +95,45 @@
     if (parent) parent.appendChild(e);
     return e;
   }
+  var terrainG, waterG, terrain = null, tileEls = {}, detailT = 0;
   function drawMap() {
+    var defs = el('defs', {}, svg);
+    el('path', { d: MAP.nation }, el('clipPath', { id: 'ppClip' }, defs));
+    el('path', { d: MAP.nation, 'class': 'lift', transform: 'translate(0.6,1.8)' }, svg); // land sits slightly raised
     var g = el('g', {}, svg);
     MAP.states.forEach(function (s) { stateEls[s[0]] = el('path', { d: s[1], 'class': 'land' }, g); });
-    el('path', { d: MAP.borders, 'class': 'borders' }, g);
-    el('path', { d: MAP.nation, 'class': 'nation' }, g);
+    terrainG = el('g', { 'class': 'terrain', 'clip-path': 'url(#ppClip)' }, svg);
+    waterG = el('g', { 'class': 'water', 'clip-path': 'url(#ppClip)' }, svg);
+    el('path', { d: MAP.borders, 'class': 'borders' }, svg);
+    el('path', { d: MAP.nation, 'class': 'nation' }, svg);
     layer = el('g', {}, svg);
+    loadTerrain();
+  }
+  // Terrain shading and water load after the game is playable; detail tiles load only where you zoom.
+  function loadTerrain() {
+    if (!window.fetch) return;
+    fetch('/terrain/manifest.json?v=' + TERRAIN_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+      if (!m) return;
+      terrain = m;
+      el('image', { href: '/terrain/base.webp?v=' + m.v, x: 0, y: 0, width: VBW, height: VBH, preserveAspectRatio: 'none' }, terrainG);
+      updateDetail();
+    }).catch(function () {});
+    fetch('/terrain/water.json?v=' + TERRAIN_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (w) {
+      if (!w) return;
+      el('path', { d: w.lakes, 'class': 'lake' }, waterG);
+      el('path', { d: w.minor, 'class': 'river minor' }, waterG);
+      el('path', { d: w.major, 'class': 'river' }, waterG);
+    }).catch(function () {});
+  }
+  function updateDetail() {
+    if (!terrain || zs() > 0.4) return;
+    var tw = VBW / terrain.cols, th = VBH / terrain.rows;
+    terrain.tiles.forEach(function (t) {
+      if (tileEls[t]) return;
+      var cr = t.split('-'), x = cr[0] * tw, y = cr[1] * th;
+      if (x > vb.x + vb.w || x + tw < vb.x || y > vb.y + vb.h || y + th < vb.y) return;
+      tileEls[t] = el('image', { href: '/terrain/d/' + t + '.webp?v=' + terrain.v, x: x, y: y, width: tw + 0.3, height: th + 0.3, preserveAspectRatio: 'none' }, terrainG);
+    });
   }
   function svgPoint(evt) {
     var pt = svg.createSVGPoint();
@@ -109,7 +142,7 @@
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
   // ── Zoom (pinch/spread, double-tap, wheel, buttons) ─────────
-  var VBW = 975, VBH = 610, MINW = VBW / 6;
+  var VBW = 975, VBH = 610, MINW = VBW / 6, TERRAIN_V = 1;
   var vb = { x: 0, y: 0, w: VBW, h: VBH }, markers = [];
   function zs() { return vb.w / VBW; }
   function mark(g, x, y) { markers.push({ g: g, x: x, y: y }); g.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + zs() + ')'); return g; }
@@ -118,25 +151,44 @@
     markers.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x + ',' + m.y + ') scale(' + zs() + ')'); });
     var z = vb.w < VBW - 0.5;
     svg.classList.toggle('zoomed', z);
+    svg.classList.toggle('z2', vb.w < VBW / 2.2);
+    clearTimeout(detailT); detailT = setTimeout(updateDetail, 180); // load tiles once the view settles
     if ($('ppZoomOut')) { $('ppZoomOut').disabled = !z; $('ppZoomReset').style.display = z ? '' : 'none'; $('ppZoomIn').disabled = vb.w <= MINW + 0.5; }
   }
   function clampVB() {
     vb.w = Math.max(MINW, Math.min(VBW, vb.w)); vb.h = vb.w * VBH / VBW;
     vb.x = Math.max(0, Math.min(VBW - vb.w, vb.x)); vb.y = Math.max(0, Math.min(VBH - vb.h, vb.y));
   }
-  function zoomAt(px, py, f) {
+  function zoomAt(px, py, f, anim) {
     var nw = Math.max(MINW, Math.min(VBW, vb.w / f)), k = nw / vb.w;
-    vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = nw; vb.h = nw * VBH / VBW;
-    clampVB(); applyVB();
+    var t = { x: px - (px - vb.x) * k, y: py - (py - vb.y) * k, w: nw, h: nw * VBH / VBW };
+    t.x = Math.max(0, Math.min(VBW - t.w, t.x)); t.y = Math.max(0, Math.min(VBH - t.h, t.y));
+    if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); }
   }
-  function resetZoom() { vb = { x: 0, y: 0, w: VBW, h: VBH }; applyVB(); }
+  // Smooth zoom: glide the view to a target over ~280ms.
+  var animId = 0;
+  function stopAnim() { if (animId) cancelAnimationFrame(animId); animId = 0; }
+  function animateVB(t) {
+    stopAnim();
+    var f = { x: vb.x, y: vb.y, w: vb.w }, t0 = performance.now(), D = 280;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) D = 1;
+    (function step(now) {
+      var u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3);
+      vb.w = f.w * Math.pow(t.w / f.w, e); vb.h = vb.w * VBH / VBW;
+      vb.x = f.x + (t.x - f.x) * e; vb.y = f.y + (t.y - f.y) * e;
+      applyVB();
+      animId = u < 1 ? requestAnimationFrame(step) : 0;
+    })(t0);
+  }
+  function resetZoom(anim) { var t = { x: 0, y: 0, w: VBW, h: VBH }; if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); } }
   function clientToSvg(cx, cy) {
     var pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
-  var ptrs = {}, nPtr = 0, drag = null, pinch = null, moved = false, lastTap = null;
+  var ptrs = {}, nPtr = 0, drag = null, pinch = null, moved = false, lastTap = null, vel = null;
   function setupZoom() {
     svg.addEventListener('pointerdown', function (e) {
+      stopAnim(); vel = null;
       if (!ptrs[e.pointerId]) nPtr++;
       ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (nPtr === 1) { drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; moved = false; }
@@ -161,13 +213,32 @@
       } else if (drag && nPtr === 1 && vb.w < VBW - 0.5) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-        if (moved) { vb.x = drag.vx - dx * vb.w / rect.width; vb.y = drag.vy - dy * vb.h / rect.height; clampVB(); applyVB(); e.preventDefault(); }
+        if (moved) {
+          var nx = drag.vx - dx * vb.w / rect.width, ny = drag.vy - dy * vb.h / rect.height, now = performance.now();
+          if (vel && now > vel.t) { var dt = now - vel.t; vel = { vx: 0.7 * (nx - vel.x) / dt + 0.3 * vel.vx, vy: 0.7 * (ny - vel.y) / dt + 0.3 * vel.vy, x: nx, y: ny, t: now }; }
+          else vel = { vx: 0, vy: 0, x: nx, y: ny, t: now };
+          vb.x = nx; vb.y = ny; clampVB(); applyVB(); e.preventDefault();
+        }
       }
     });
     function up(e) {
       if (ptrs[e.pointerId]) { delete ptrs[e.pointerId]; nPtr--; }
       if (nPtr < 2) pinch = null;
-      if (nPtr === 0) drag = null;
+      if (nPtr === 0) {
+        // Flick to pan: keep gliding briefly after the finger lifts.
+        if (drag && moved && vel && performance.now() - vel.t < 60 && Math.hypot(vel.vx, vel.vy) > 0.02) glide(vel.vx, vel.vy);
+        drag = null; vel = null;
+      }
+    }
+    function glide(vx, vy) {
+      stopAnim();
+      var last = performance.now();
+      (function step(now) {
+        var dt = Math.min(32, now - last); last = now;
+        vb.x += vx * dt; vb.y += vy * dt; clampVB(); applyVB();
+        var k = Math.pow(0.994, dt); vx *= k; vy *= k;
+        animId = Math.hypot(vx, vy) > 0.004 ? requestAnimationFrame(step) : 0;
+      })(last);
     }
     svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('pointerleave', up);
     svg.addEventListener('wheel', function (e) {
@@ -175,19 +246,22 @@
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       var c = clientToSvg(e.clientX, e.clientY);
-      zoomAt(c.x, c.y, Math.exp(-e.deltaY * 0.0025));
+      zoomAt(c.x, c.y, Math.exp(-e.deltaY * 0.0025), false);
     }, { passive: false });
-    function btnZoom(f) { zoomAt(vb.x + vb.w / 2, vb.y + vb.h / 2, f); }
+    function btnZoom(f) { zoomAt(vb.x + vb.w / 2, vb.y + vb.h / 2, f, true); }
     $('ppZoomIn').addEventListener('click', function () { btnZoom(2); });
     $('ppZoomOut').addEventListener('click', function () { btnZoom(0.5); });
-    $('ppZoomReset').addEventListener('click', resetZoom);
+    $('ppZoomReset').addEventListener('click', function () { resetZoom(true); });
     applyVB();
   }
 
-  function pinIcon(x, y, color, cls) {
+  function pinIcon(x, y, color, cls, drop) {
     var g = mark(el('g', { 'class': cls || '' }, layer), x, y);
-    el('path', { d: 'M0 0 C-9 -12 -12 -17 -12 -23 A12 12 0 1 1 12 -23 C12 -17 9 -12 0 0Z', fill: color, stroke: '#fff', 'stroke-width': 2.5 }, g);
-    el('circle', { cx: 0, cy: -23, r: 4.5, fill: '#fff' }, g);
+    if (drop) el('circle', { cx: 0, cy: 0, r: 10, 'class': 'ripple' }, g);
+    var b = el('g', { 'class': drop ? 'drop' : '' }, g);
+    el('ellipse', { cx: 0, cy: 0, rx: 5, ry: 2, fill: 'rgba(0,0,0,.25)' }, b);
+    el('path', { d: 'M0 0 C-9 -12 -12 -17 -12 -23 A12 12 0 1 1 12 -23 C12 -17 9 -12 0 0Z', fill: color, stroke: '#fff', 'stroke-width': 2.5 }, b);
+    el('circle', { cx: 0, cy: -23, r: 4.5, fill: '#fff' }, b);
     return g;
   }
   function flagIcon(x, y) {
@@ -270,13 +344,14 @@
     var p = svgPoint(evt);
     var now = Date.now();
     if (lastTap && now - lastTap.t < 320 && Math.hypot(evt.clientX - lastTap.x, evt.clientY - lastTap.y) < 30) {
-      zoomAt(p.x, p.y, 2.5); lastTap = null;
+      zoomAt(p.x, p.y, 2.5, true); lastTap = null;
     } else lastTap = { t: now, x: evt.clientX, y: evt.clientY };
     var ll = proj.invert([p.x, p.y]);
     if (!ll) return;
     current = ll;
     if (guessPin) guessPin.remove();
-    guessPin = pinIcon(p.x, p.y, '#e7a83c');
+    guessPin = pinIcon(p.x, p.y, '#e7a83c', '', true);
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
     $('ppLock').disabled = false; $('ppLock').textContent = 'Submit answer';
     $('ppTip').classList.add('hide');
   }
