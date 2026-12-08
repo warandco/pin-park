@@ -1769,5 +1769,124 @@
   "page": "https://commons.wikimedia.org/wiki/File:20251127_LondonBridge.jpg",
   "artist": "Guninvalid",
   "license": "CC0"
+ },
+ "lincoln-memorial": {
+  "name": "Lincoln Memorial",
+  "file": "File:Lincoln_Memorial_east_side.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Lincoln_Memorial_east_side.JPG",
+  "artist": "Martin Falbisoner",
+  "license": "CC BY-SA 3.0"
+ },
+ "brooklyn-bridge": {
+  "name": "Brooklyn Bridge",
+  "file": "File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg",
+  "artist": "Christian David",
+  "license": "CC BY-SA 4.0"
+ },
+ "vicksburg-national-military-park": {
+  "name": "Vicksburg National Military Park",
+  "file": "File:Illinois_Monument.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Illinois_Monument.jpg",
+  "artist": "KaitlinRatliff",
+  "license": "CC BY-SA 4.0"
+ },
+ "savannah-historic-district": {
+  "name": "Savannah Historic District",
+  "file": "File:200_Savannah_river_front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:200_Savannah_river_front.jpg",
+  "artist": "Lvklock",
+  "license": "CC BY-SA 3.0"
+ },
+ "hearst-castle": {
+  "name": "Hearst Castle",
+  "file": "File:Hearst_Castle_Casa_Grande_September_2012_panorama_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hearst_Castle_Casa_Grande_September_2012_panorama_2.jpg",
+  "artist": "King of Hearts",
+  "license": "CC BY-SA 3.0"
+ },
+ "cadillac-ranch": {
+  "name": "Cadillac Ranch",
+  "file": "File:Cadillac_Ranch.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cadillac_Ranch.jpg",
+  "artist": "Richie Diesterheft from Chicago, IL, USA",
+  "license": "CC BY 2.0"
+ },
+ "blue-whale-of-catoosa": {
+  "name": "Blue Whale of Catoosa",
+  "file": "File:Catoosa_OK_Blue_Whale_2026-05-25_08-17-59.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Catoosa_OK_Blue_Whale_2026-05-25_08-17-59.jpg",
+  "artist": "G. Edward Johnson",
+  "license": "CC BY 4.0"
+ },
+ "quechee-gorge": {
+  "name": "Quechee Gorge",
+  "file": "File:Quechee_Gorge,_Vermont.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quechee_Gorge,_Vermont.jpg",
+  "artist": "EdwardEMeyer",
+  "license": "CC BY-SA 3.0"
+ },
+ "newport-cliff-walk": {
+  "name": "Newport Cliff Walk",
+  "file": "File:Cliff_Walk_-_Newport,_Rhode_Island,_USA_-_August_15,_2015_03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cliff_Walk_-_Newport,_Rhode_Island,_USA_-_August_15,_2015_03.jpg",
+  "artist": "Giorgio Galeotti",
+  "license": "CC BY 4.0"
+ },
+ "gillette-castle-state-park": {
+  "name": "Gillette Castle State Park",
+  "file": "File:GilletteCastleCT(4)_AM_1504_Vibrant.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:GilletteCastleCT(4)_AM_1504_Vibrant.jpg",
+  "artist": "Philip McQuade",
+  "license": "CC BY-SA 4.0"
+ },
+ "cape-henlopen-state-park": {
+  "name": "Cape Henlopen State Park",
+  "file": "File:Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg",
+  "artist": "Dough4872",
+  "license": "CC BY-SA 4.0"
+ },
+ "monument-rocks": {
+  "name": "Monument Rocks",
+  "file": "File:Map_of_Greenwood_Co,_Ks,_USA.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Greenwood_Co,_Ks,_USA.png",
+  "artist": "Designed and published by the Kansas Department of Transportation.",
+  "license": "Public domain"
+ },
+ "wichita-mountains-wildlife-refuge": {
+  "name": "Wichita Mountains Wildlife Refuge",
+  "file": "File:Coreopsis,_Wichita_Mountains_Wildlife_Refuge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coreopsis,_Wichita_Mountains_Wildlife_Refuge.jpg",
+  "artist": "U.S. Fish and Wildlife Service Headquarters",
+  "license": "Public domain"
+ },
+ "ha-ha-tonka-state-park": {
+  "name": "Ha Ha Tonka State Park",
+  "file": "File:Ha_Ha_Tonka_State_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ha_Ha_Tonka_State_Park.jpg",
+  "artist": "Paul Knittel from St. Louis, United States",
+  "license": "CC BY 2.0"
+ },
+ "seneca-rocks": {
+  "name": "Seneca Rocks",
+  "file": "File:Seneca_Rocks_-_front_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Seneca_Rocks_-_front_1.jpg",
+  "artist": "Jarek Tuszyński",
+  "license": "CC BY 3.0"
+ },
+ "avery-island": {
+  "name": "Avery Island",
+  "file": "File:Averyislanddistance_(8)SMALL.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Averyislanddistance_(8)SMALL.JPG",
+  "artist": "en:User:Skb8721",
+  "license": "CC BY-SA 2.5"
+ },
+ "international-peace-garden": {
+  "name": "International Peace Garden",
+  "file": "File:International_Peace_Garden.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:International_Peace_Garden.jpg",
+  "artist": "Dig deeper",
+  "license": "CC BY-SA 4.0"
  }
 }
