@@ -2,13 +2,13 @@
 // Runs on GitHub Actions (needs internet): .github/workflows/terrain.yml
 // Elevation: AWS Terrain Tiles (terrarium PNGs; open data, built from SRTM, USGS 3DEP/NED, ETOPO1 and others).
 // Output: ../terrain/base.webp (whole map, 1.25 px per map unit) and ../terrain/d/C-R.webp
-// (8x5 detail tiles, 5 px per unit, loaded only when zoomed in), plus ../terrain/manifest.json.
+// (16x10 detail tiles, 5 px per unit, loaded only when zoomed in), plus ../terrain/manifest.json.
 // FAKE_DEM=1 uses a synthetic surface so the pipeline can be tested offline.
 import fs from 'fs';
 import sharp from 'sharp';
 import { geoAlbersUsa } from 'd3-geo';
 
-const VBW = 975, VBH = 610, COLS = 8, ROWS = 5;
+const VBW = 975, VBH = 610, COLS = 16, ROWS = 10;
 const proj = geoAlbersUsa().scale(1300).translate([487.5, 305]);
 global.window = {}; await import('../map.js'); const NATION = window.PARKPIN_MAP.nation;
 const FAKE = !!process.env.FAKE_DEM;
