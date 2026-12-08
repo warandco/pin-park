@@ -1,8 +1,8 @@
 // Builds label-free terrain shading for the map, in the map's own projection.
 // Runs on GitHub Actions (needs internet): .github/workflows/terrain.yml
 // Elevation: AWS Terrain Tiles (terrarium PNGs; open data, built from SRTM, USGS 3DEP/NED, ETOPO1 and others).
-// Output: ../terrain/base.webp (whole map, 2 px per map unit) and ../terrain/d/C-R.webp
-// (8x5 detail tiles, 6 px per unit, loaded only when zoomed in), plus ../terrain/manifest.json.
+// Output: ../terrain/base.webp (whole map, 1.25 px per map unit) and ../terrain/d/C-R.webp
+// (8x5 detail tiles, 5 px per unit, loaded only when zoomed in), plus ../terrain/manifest.json.
 // FAKE_DEM=1 uses a synthetic surface so the pipeline can be tested offline.
 import fs from 'fs';
 import sharp from 'sharp';
@@ -38,7 +38,7 @@ function gxy(lon, lat, z) {
 }
 function zoomFor(lon, lat, res) { // match tile pixel size to output pixel size
   const ak = lon < -129 && lat > 50;
-  return (res >= 6 ? 8 : 7) - (ak ? 2 : 0);
+  return (res >= 4 ? 8 : 6) - (ak ? 2 : 0);
 }
 function key(z, tx, ty) { return z + '/' + tx + '/' + ty; }
 function px(z, X, Y) {
@@ -114,15 +114,15 @@ async function render(file, W, H, ux, uy, uw, uh, res, zf) {
   let any = 0;
   for (let k = 0; k < W * H; k++) { rgba[k * 4 + 3] = Math.round(rgba[k * 4 + 3] * m[k] / 255); any |= rgba[k * 4 + 3]; }
   if (!any) return false;
-  await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 62, alphaQuality: 70, effort: 6 }).toFile(file);
+  await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 52, alphaQuality: 60, effort: 6 }).toFile(file);
   return true;
 }
 
 fs.mkdirSync('../terrain/d', { recursive: true });
-const ZF_BASE = +process.env.ZF_BASE || 9, ZF_DETAIL = +process.env.ZF_DETAIL || 4;
+const ZF_BASE = +process.env.ZF_BASE || 10, ZF_DETAIL = +process.env.ZF_DETAIL || 4;
 console.log('base');
-await render('../terrain/base.webp', VBW * 2, VBH * 2, 0, 0, VBW, VBH, 2, ZF_BASE);
-const tiles = [], RES = 6, tw = VBW / COLS, th = VBH / ROWS;
+await render('../terrain/base.webp', Math.round(VBW * 1.25), Math.round(VBH * 1.25), 0, 0, VBW, VBH, 1.25, ZF_BASE);
+const tiles = [], RES = 5, tw = VBW / COLS, th = VBH / ROWS;
 for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
   console.log('tile', c, r);
   if (await render(`../terrain/d/${c}-${r}.webp`, Math.round(tw * RES), Math.round(th * RES), c * tw, r * th, tw, th, RES, ZF_DETAIL)) tiles.push(c + '-' + r);
@@ -131,5 +131,5 @@ for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
 fs.writeFileSync('../terrain/manifest.json', JSON.stringify({ v: Date.now(), cols: COLS, rows: ROWS, tiles, src: 'Elevation: AWS Terrain Tiles (SRTM, USGS 3DEP, ETOPO1 and others)' }));
 // Preview for review: base shading over the map's land color.
 const base = await sharp('../terrain/base.webp').toBuffer();
-await sharp({ create: { width: VBW * 2, height: VBH * 2, channels: 4, background: '#f1e9d6' } }).composite([{ input: base }]).jpeg({ quality: 70 }).toFile('terrain-preview.jpg');
+await sharp({ create: { width: Math.round(VBW * 1.25), height: Math.round(VBH * 1.25), channels: 4, background: '#f1e9d6' } }).composite([{ input: base }]).jpeg({ quality: 70 }).toFile('terrain-preview.jpg');
 console.log('done', tiles.length, 'detail tiles');
