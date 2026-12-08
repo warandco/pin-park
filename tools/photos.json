@@ -1839,5 +1839,19 @@
   "page": "https://commons.wikimedia.org/wiki/File:International_Peace_Garden.jpg",
   "artist": "Dig deeper",
   "license": "CC BY-SA 4.0"
+ },
+ "harpers-ferry": {
+  "name": "Harpers Ferry",
+  "file": "File:2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop.jpg",
+  "artist": "Mark Fickett",
+  "license": "CC BY 3.0"
+ },
+ "monument-rocks": {
+  "name": "Monument Rocks",
+  "file": "File:Monument_Rocks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Monument_Rocks.jpg",
+  "artist": "Wistar92",
+  "license": "CC0"
  }
 }
