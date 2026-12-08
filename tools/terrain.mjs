@@ -1,7 +1,7 @@
 // Builds label-free terrain shading for the map, in the map's own projection.
 // Runs on GitHub Actions (needs internet): .github/workflows/terrain.yml
 // Elevation: AWS Terrain Tiles (terrarium PNGs; open data, built from SRTM, USGS 3DEP/NED, ETOPO1 and others).
-// Output: ../terrain/base.webp (whole map, 1.25 px per map unit) and ../terrain/d/C-R.webp
+// Output: ../terrain/base.webp (whole map, 1.6 px per map unit) and ../terrain/d/C-R.webp
 // (16x10 detail tiles, 5 px per unit, loaded only when zoomed in), plus ../terrain/manifest.json.
 // FAKE_DEM=1 uses a synthetic surface so the pipeline can be tested offline.
 import fs from 'fs';
@@ -79,11 +79,21 @@ async function geo(W, H, ux, uy, uw, uh, res) {
   return { elev, lon, lat };
 }
 
-// Hillshade as an RGBA overlay: dark on slopes facing away from the light, a soft glow on slopes facing it,
-// a faint warm tint up high. Flat ground stays transparent, so the map's own colors show through.
+// Colored relief: an elevation color ramp (green lowlands → tan plains → brown mountains → pale peaks),
+// lit from the northwest so slopes read as 3D. Opaque inside the U.S.; the mask cuts the coastline.
+const RAMP = [[0, [150, 196, 128]], [120, [172, 207, 140]], [350, [204, 218, 160]], [700, [226, 219, 166]],
+  [1200, [222, 200, 150]], [1800, [204, 173, 126]], [2500, [184, 150, 115]], [3200, [176, 150, 132]], [4000, [236, 233, 228]]];
+function ramp(e) {
+  if (e <= RAMP[0][0]) return RAMP[0][1];
+  for (let i = 1; i < RAMP.length; i++) if (e < RAMP[i][0]) {
+    const [e0, c0] = RAMP[i - 1], [e1, c1] = RAMP[i], t = (e - e0) / (e1 - e0);
+    return [0, 1, 2].map(k => c0[k] + (c1[k] - c0[k]) * t);
+  }
+  return RAMP[RAMP.length - 1][1];
+}
 function shade(W, H, g, res, zf) {
   const { elev, lon, lat } = g, out = Buffer.alloc(W * H * 4);
-  const az = 315 * Math.PI / 180, alt = 45 * Math.PI / 180, zen = Math.PI / 2 - alt, flat = Math.cos(zen);
+  const az = 315 * Math.PI / 180, alt = 45 * Math.PI / 180, flat = Math.sin(alt);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i; if (isNaN(lon[k])) continue;
     const ak = lon[k] < -129 && lat[k] > 50;
@@ -94,12 +104,10 @@ function shade(W, H, g, res, zf) {
     // Surface normal (x east, y north; dzdy above is southward) dotted with the light from the northwest.
     const nx = -dzdx, ny = dzdy, nn = Math.hypot(nx, ny, 1);
     const s = (nx * Math.sin(az) * Math.cos(alt) + ny * Math.cos(az) * Math.cos(alt) + Math.sin(alt)) / nn;
-    const d = s - flat, o = k * 4;
-    const hi = Math.min(1, Math.max(0, (elev[k] - 900) / 2600)); // warm tint above ~900 m
-    if (d < 0) { const a = Math.min(0.62, -d * 1.5); out[o] = 28; out[o + 1] = 44; out[o + 2] = 36; out[o + 3] = Math.round(255 * Math.max(a, hi * 0.12)); }
-    else { const a = Math.min(0.4, d * 1.4); const t = hi * 0.12;
-      if (a >= t) { out[o] = 255; out[o + 1] = 251; out[o + 2] = 238; out[o + 3] = Math.round(255 * a); }
-      else { out[o] = 120; out[o + 1] = 84; out[o + 2] = 40; out[o + 3] = Math.round(255 * t); } }
+    const f = Math.max(0.38, Math.min(1.3, 1 + (s - flat) * 1.7));
+    const c = ramp(elev[k]), o = k * 4;
+    for (let q = 0; q < 3; q++) out[o + q] = Math.round(f <= 1 ? c[q] * f : c[q] + (255 - c[q]) * Math.min(1, (f - 1) * 1.6));
+    out[o + 3] = 255;
   }
   return out;
 }
@@ -114,14 +122,14 @@ async function render(file, W, H, ux, uy, uw, uh, res, zf) {
   let any = 0;
   for (let k = 0; k < W * H; k++) { rgba[k * 4 + 3] = Math.round(rgba[k * 4 + 3] * m[k] / 255); any |= rgba[k * 4 + 3]; }
   if (!any) return false;
-  await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 52, alphaQuality: 60, effort: 6 }).toFile(file);
+  await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 60, alphaQuality: 70, effort: 6 }).toFile(file);
   return true;
 }
 
 fs.mkdirSync('../terrain/d', { recursive: true });
 const ZF_BASE = +process.env.ZF_BASE || 10, ZF_DETAIL = +process.env.ZF_DETAIL || 4;
 console.log('base');
-await render('../terrain/base.webp', Math.round(VBW * 1.25), Math.round(VBH * 1.25), 0, 0, VBW, VBH, 1.25, ZF_BASE);
+await render('../terrain/base.webp', Math.round(VBW * 1.6), Math.round(VBH * 1.6), 0, 0, VBW, VBH, 1.6, ZF_BASE);
 const tiles = [], RES = 5, tw = VBW / COLS, th = VBH / ROWS;
 for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
   console.log('tile', c, r);
@@ -131,5 +139,5 @@ for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
 fs.writeFileSync('../terrain/manifest.json', JSON.stringify({ v: Date.now(), cols: COLS, rows: ROWS, tiles, src: 'Elevation: AWS Terrain Tiles (SRTM, USGS 3DEP, ETOPO1 and others)' }));
 // Preview for review: base shading over the map's land color.
 const base = await sharp('../terrain/base.webp').toBuffer();
-await sharp({ create: { width: Math.round(VBW * 1.25), height: Math.round(VBH * 1.25), channels: 4, background: '#f1e9d6' } }).composite([{ input: base }]).jpeg({ quality: 70 }).toFile('terrain-preview.jpg');
+await sharp({ create: { width: Math.round(VBW * 1.6), height: Math.round(VBH * 1.6), channels: 4, background: '#bcd9e2' } }).composite([{ input: base }]).jpeg({ quality: 70 }).toFile('terrain-preview.jpg');
 console.log('done', tiles.length, 'detail tiles');

@@ -8,9 +8,9 @@
   --pp-card: #fffdf8;
   --pp-card-ink: #1b2620;
   --pp-card-dim: #6b7268;
-  --pp-land: #ebe1c9;
+  --pp-land: #cfd9a8;
   --pp-land-stroke: #fffaf0;
-  --pp-water: #cfe0dc;
+  --pp-water: #b7d6e2;
   --pp-gold: #e7a83c;
   --pp-gold-dark: #b97a12;
   --pp-green: #2f9e73;
@@ -191,3 +191,13 @@ html, body { margin: 0; background: #0e2a22; }
   #ppPlay.answering .pp-mapcard { width: min(calc(100vw - 48px), 1280px); margin-left: calc((820px - min(calc(100vw - 48px), 1280px)) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { .pp-mapcard { transition: none; } }
+
+/* Colored relief */
+.pp-map .hls { pointer-events: none; }
+.pp-map .hl { fill: rgba(247, 186, 64, .42); stroke: #e8930c; stroke-width: 2.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; animation: pp-hl .35s ease-out; }
+@keyframes pp-hl { from { fill-opacity: 0; stroke-opacity: 0; } }
+.pp-map .borders { stroke: rgba(255, 255, 255, .75); }
+.pp-map .nation { stroke: #6f8f86; }
+.pp-map .lift { fill: rgba(20, 60, 75, .28); }
+.pp-map .lake { fill: #8cc4da; stroke: #6fb0c9; }
+.pp-map .river { stroke: #4f9cbf; opacity: .85; }

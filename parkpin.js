@@ -95,7 +95,7 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  var terrainG, waterG, terrain = null, tileEls = {}, detailT = 0;
+  var terrainG, waterG, hlG, terrain = null, tileEls = {}, detailT = 0;
   function drawMap() {
     var defs = el('defs', {}, svg);
     el('path', { d: MAP.nation }, el('clipPath', { id: 'ppClip' }, defs));
@@ -105,6 +105,7 @@
     terrainG = el('g', { 'class': 'terrain', 'clip-path': 'url(#ppClip)' }, svg);
     waterG = el('g', { 'class': 'water', 'clip-path': 'url(#ppClip)' }, svg);
     el('path', { d: MAP.borders, 'class': 'borders' }, svg);
+    hlG = el('g', { 'class': 'hls' }, svg);
     el('path', { d: MAP.nation, 'class': 'nation' }, svg);
     layer = el('g', {}, svg);
     loadTerrain();
@@ -320,7 +321,9 @@
       dots.appendChild(d);
     }
   }
-  function clearHighlight() { Object.keys(stateEls).forEach(function (k) { stateEls[k].setAttribute('class', 'land'); }); }
+  // The colored terrain covers the state fills, so a highlighted state is drawn as a tinted outline above it.
+  function clearHighlight() { if (hlG) hlG.innerHTML = ''; }
+  function hlState(s) { if (stateEls[s]) el('path', { d: stateEls[s].getAttribute('d'), 'class': 'hl' }, hlG); }
 
   // Clue mode: blank out words from the place's own name and its state names so the fact doesn't give it away.
   var GENERIC = /^(national|park|parks|state|trail|monument|lake|mount|falls|canyon|river|island|islands|rock|point|the|area|recreation|seashore|lakeshore|memorial|preserve|natural|valley|bridge|creek|glen|hills|dunes|wilderness|springs|military)$/;
@@ -364,7 +367,7 @@
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
     if (p.tier === 3) {
-      p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
+      p.states.forEach(hlState);
       $('ppHintLine').innerHTML = 'It’s in <b>' + stateList(p) + '</b>.';
     }
     $('ppHint').title = p.tier === 3 ? 'Tells you which part of the state. That place then scores 20 points at most.' : 'Highlights the state. That place then scores 20 points at most.';
@@ -412,7 +415,7 @@
     var p = picks[game.rounds.length];
     hinted = true;
     $('ppHint').disabled = true;
-    p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
+    if (p.tier !== 3) p.states.forEach(hlState); // Hard places already show their state
     var where = p.tier === 3 ? regionOf(p) + ' <b>' + stateList(p) + '</b>' : '<b>' + stateList(p) + '</b>';
     $('ppHintLine').innerHTML = 'Hint: it’s in ' + where + '. ' + (oldHint ? 'This place now scores half.' : 'This place now scores 20 points at most.');
     track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
