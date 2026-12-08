@@ -1580,5 +1580,187 @@
   "page": "https://commons.wikimedia.org/wiki/File:Utah_Rainbow_Arch.jpg",
   "artist": "Unknown",
   "license": "CC BY-SA 3.0"
+ },
+ "arlington-national-cemetery": {
+  "name": "Arlington National Cemetery",
+  "file": "File:Arlington_National_Cemetery_Seal.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Arlington_National_Cemetery_Seal.png",
+  "artist": "The Institute of Heraldry",
+  "license": "Public domain"
+ },
+ "mount-vernon": {
+  "name": "Mount Vernon",
+  "file": "File:West_Face_of_Mansion,_Mount_Vernon,_Near_Alexandria,_Virginia_(2731038734).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:West_Face_of_Mansion,_Mount_Vernon,_Near_Alexandria,_Virginia_(2731038734).jpg",
+  "artist": "Ken Lund from Reno, Nevada, USA",
+  "license": "CC BY-SA 2.0"
+ },
+ "colonial-williamsburg": {
+  "name": "Colonial Williamsburg",
+  "file": "File:Colonial_Williamsburg_(3205781804).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_(3205781804).jpg",
+  "artist": "Humberto Moreno",
+  "license": "CC BY 2.0"
+ },
+ "salem-witch-museum": {
+  "name": "Salem Witch Museum",
+  "file": "File:Salem_Witch_Museum,_January_2021.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salem_Witch_Museum,_January_2021.jpg",
+  "artist": "Fletcher",
+  "license": "CC BY 4.0"
+ },
+ "portland-head-light": {
+  "name": "Portland Head Light",
+  "file": "File:Portland_Head_Light_-_Cape_Elizabeth_-_Maine_-_USA.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Portland_Head_Light_-_Cape_Elizabeth_-_Maine_-_USA.jpg",
+  "artist": "Chuck Homler d/b/a Focus On Wildlife",
+  "license": "CC BY-SA 4.0"
+ },
+ "atlantic-city-boardwalk": {
+  "name": "Atlantic City Boardwalk",
+  "file": "File:Atlantic_City_Boardwalk_view_south_from_Caesars_Atlantic_City_by_Silveira_Neto_June_24_2012.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Atlantic_City_Boardwalk_view_south_from_Caesars_Atlantic_City_by_Silveira_Neto_June_24_2012.jpg",
+  "artist": "Silveira Neto",
+  "license": "CC BY-SA 2.0"
+ },
+ "national-baseball-hall-of-fame": {
+  "name": "National Baseball Hall of Fame",
+  "file": "File:National_Baseball_Hall_of_Fame_and_Museum,_Cooperstown,_NY.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Baseball_Hall_of_Fame_and_Museum,_Cooperstown,_NY.jpg",
+  "artist": "Kenneth C. Zirkel",
+  "license": "CC BY-SA 4.0"
+ },
+ "fort-mchenry": {
+  "name": "Fort McHenry",
+  "file": "File:FortMcHenryAerialView.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:FortMcHenryAerialView.jpg",
+  "artist": "Fort McHenry Social Media Team",
+  "license": "Public domain"
+ },
+ "stone-mountain": {
+  "name": "Stone Mountain",
+  "file": "File:Stone_Mountain_Aerial_(43835979545).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stone_Mountain_Aerial_(43835979545).jpg",
+  "artist": "formulanone",
+  "license": "CC BY-SA 2.0"
+ },
+ "french-quarter": {
+  "name": "French Quarter",
+  "file": "File:French_Quarter,_looking_north_with_Mississippi_River_to_the_right_2011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:French_Quarter,_looking_north_with_Mississippi_River_to_the_right_2011.jpg",
+  "artist": "Chris Litherland",
+  "license": "CC BY-SA 3.0"
+ },
+ "churchill-downs": {
+  "name": "Churchill Downs",
+  "file": "File:Churchill_Downs_-_Louisville_Kentucky.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Churchill_Downs_-_Louisville_Kentucky.jpg",
+  "artist": "TEDD LiGGETT",
+  "license": "CC BY-SA 4.0"
+ },
+ "willis-tower": {
+  "name": "Willis Tower",
+  "file": "File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg",
+  "artist": "w_lemay",
+  "license": "CC BY-SA 2.0"
+ },
+ "indianapolis-motor-speedway": {
+  "name": "Indianapolis Motor Speedway",
+  "file": "File:Indianapolis-motor-speedway-1848561.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg",
+  "artist": "tpsdave",
+  "license": "CC0"
+ },
+ "rock-and-roll-hall-of-fame": {
+  "name": "Rock and Roll Hall of Fame",
+  "file": "File:Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg",
+  "artist": "GordonMakryllos",
+  "license": "CC BY-SA 4.0"
+ },
+ "wisconsin-dells": {
+  "name": "Wisconsin Dells",
+  "file": "File:Wisconsin_Dells,_Wisconsin.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wisconsin_Dells,_Wisconsin.jpg",
+  "artist": "Wikideas1",
+  "license": "CC0"
+ },
+ "field-of-dreams": {
+  "name": "Field of Dreams",
+  "file": "File:Field_of_Dreams_(7017559801).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Field_of_Dreams_(7017559801).jpg",
+  "artist": "IowaPolitics.com",
+  "license": "CC BY-SA 2.0"
+ },
+ "space-center-houston": {
+  "name": "Space Center Houston",
+  "file": "File:Space_Center_Houston_2025.08.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Space_Center_Houston_2025.08.jpg",
+  "artist": "Shujianyang",
+  "license": "CC BY 4.0"
+ },
+ "international-ufo-museum": {
+  "name": "International UFO Museum",
+  "file": "File:International_UFO_Museum_and_Research_Center_Roswell_New_Mexico.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:International_UFO_Museum_and_Research_Center_Roswell_New_Mexico.jpg",
+  "artist": "AllenS",
+  "license": "Public domain"
+ },
+ "red-rocks-amphitheatre": {
+  "name": "Red Rocks Amphitheatre",
+  "file": "File:Red_Rocks_Amphitheatre_in_February.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Rocks_Amphitheatre_in_February.JPG",
+  "artist": "Liveit or livewithit",
+  "license": "CC BY-SA 3.0"
+ },
+ "santa-monica-pier": {
+  "name": "Santa Monica Pier",
+  "file": "File:Santa_monica_pier_entrance_evening.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_monica_pier_entrance_evening.jpg",
+  "artist": "web4camguy",
+  "license": "CC BY-SA 2.0"
+ },
+ "pike-place-market": {
+  "name": "Pike Place Market",
+  "file": "File:Pike_Place_Market_Seattle.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pike_Place_Market_Seattle.jpg",
+  "artist": "Daniel Schwen",
+  "license": "CC BY-SA 4.0"
+ },
+ "waikiki-beach": {
+  "name": "Waikīkī Beach",
+  "file": "File:City_of_Waikiki_view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:City_of_Waikiki_view.jpg",
+  "artist": "Pickle the cool",
+  "license": "CC BY-SA 4.0"
+ },
+ "myrtle-beach": {
+  "name": "Myrtle Beach",
+  "file": "File:BroadwayAtTheBeach1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BroadwayAtTheBeach1.jpg",
+  "artist": "w:User:Isipeoria",
+  "license": "CC BY-SA 3.0"
+ },
+ "ok-corral": {
+  "name": "O.K. Corral",
+  "file": "File:Tombstone_(probably_in_1881)_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tombstone_(probably_in_1881)_(cropped).jpg",
+  "artist": "C. S. Fly",
+  "license": "Public domain"
+ },
+ "london-bridge": {
+  "name": "London Bridge",
+  "file": "File:London_Bridge_from_St_Olaf_Stairs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:London_Bridge_from_St_Olaf_Stairs.jpg",
+  "artist": "Jordiferrer",
+  "license": "CC BY-SA 4.0"
+ },
+ "us-space-rocket-center": {
+  "name": "U.S. Space & Rocket Center",
+  "file": "File:U.S._Space_&_Rocket_Center_logo.png",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Space_%26_Rocket_Center_logo.png",
+  "artist": "NASA",
+  "license": "Public domain"
  }
 }
