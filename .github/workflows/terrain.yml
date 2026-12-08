@@ -1,0 +1,37 @@
+name: Build terrain shading
+# Runs on GitHub's servers (full internet): samples open elevation tiles and renders
+# label-free hillshade overlays in the map's projection. Rerun after changing tools/terrain.mjs.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/terrain.mjs', '.github/workflows/terrain.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: terrain
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: tools
+        run: npm ci || npm install
+      - name: Render terrain
+        working-directory: tools
+        run: node terrain.mjs
+      - name: Commit
+        run: |
+          git config user.name "park-pin-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add terrain tools/terrain-preview.jpg
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update terrain shading"
+          git pull --rebase origin main
+          git push
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
