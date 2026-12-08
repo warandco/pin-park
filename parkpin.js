@@ -31,7 +31,8 @@
   }
   function practicePicks() {
     var byTier = { 1: [], 2: [], 3: [] };
-    DATA.places.forEach(function (p, i) { (byTier[p[6] || 2] || byTier[2]).push(i); });
+    var retired = DATA.retired || [];
+    DATA.places.forEach(function (p, i) { if (retired.indexOf(i) < 0) (byTier[p[6] || 2] || byTier[2]).push(i); });
     for (var tries = 0; tries < 200; tries++) {
       var out = [], ok = true;
       [[1, 2], [2, 2], [3, 1]].forEach(function (tn) {

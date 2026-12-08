@@ -36,20 +36,22 @@ if (fs.existsSync(PUBLISHED)) {
   console.log('kept', days.length, 'published days');
 }
 const used = new Set(days.flat());
+// Retired places stay in the data (published puzzles and replays use them) but are never scheduled again.
+const retired = new Set((fs.existsSync('retired.json') ? JSON.parse(fs.readFileSync('retired.json')) : []).map(n => places.findIndex(p => p[0] === n)).filter(i => i >= 0));
 const tierOf = i => places[i][7] || 2;
 // One queue per tier; places not yet used go first.
 const queues = {};
 for (const t of [1, 2, 3]) {
-  const all = [...places.keys()].filter(i => tierOf(i) === t);
+  const all = [...places.keys()].filter(i => tierOf(i) === t && !retired.has(i));
   queues[t] = shuffle(all.filter(i => !used.has(i))).concat(shuffle(all.filter(i => used.has(i))));
 }
-const GAP = { 1: 30, 2: 30, 3: 30 };
+const GAP = { 1: 25, 2: 30, 3: 30 }; // easy places repeat a little sooner: there are ~90 of them and 3 are used every day
 for (let d = days.length; d < DAYS; d++) {
   const pick = [];
   for (const t of [1, 2, 3]) {
     let need = MIX[t];
     const q = queues[t];
-    if (q.length < 60) q.push(...shuffle([...places.keys()].filter(i => tierOf(i) === t)));
+    if (q.length < 60) q.push(...shuffle([...places.keys()].filter(i => tierOf(i) === t && !retired.has(i))));
     for (let i = 0; i < q.length && need > 0; i++) {
       const c = q[i];
       if (pick.includes(c)) continue;
@@ -79,7 +81,7 @@ function cleanArtist(a) {
 }
 const photo = n => { const c = photos[slug(n)]; return c && fs.existsSync('../photos/' + slug(n) + '.webp') ? [slug(n), cleanArtist(c.artist), c.license, c.page] : 0; };
 const clues = JSON.parse(fs.readFileSync("clues.json"));
-const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2, photo(n), clues[n] || ""]), days };
+const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2, photo(n), clues[n] || ""]), days, retired: [...retired] };
 fs.mkdirSync('out', { recursive: true });
 fs.writeFileSync('out/data.js', 'window.PARKPIN_DATA=' + JSON.stringify(data) + ';');
 fs.writeFileSync('out/map.js', 'window.PARKPIN_MAP=' + JSON.stringify({ states, borders, nation }) + ';');

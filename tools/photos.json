@@ -1616,13 +1616,6 @@
   "artist": "Silveira Neto",
   "license": "CC BY-SA 2.0"
  },
- "national-baseball-hall-of-fame": {
-  "name": "National Baseball Hall of Fame",
-  "file": "File:National_Baseball_Hall_of_Fame_and_Museum,_Cooperstown,_NY.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:National_Baseball_Hall_of_Fame_and_Museum,_Cooperstown,_NY.jpg",
-  "artist": "Kenneth C. Zirkel",
-  "license": "CC BY-SA 4.0"
- },
  "fort-mchenry": {
   "name": "Fort McHenry",
   "file": "File:FortMcHenryAerialView.jpg",
@@ -1644,13 +1637,6 @@
   "artist": "Chris Litherland",
   "license": "CC BY-SA 3.0"
  },
- "churchill-downs": {
-  "name": "Churchill Downs",
-  "file": "File:Churchill_Downs_-_Louisville_Kentucky.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Churchill_Downs_-_Louisville_Kentucky.jpg",
-  "artist": "TEDD LiGGETT",
-  "license": "CC BY-SA 4.0"
- },
  "willis-tower": {
   "name": "Willis Tower",
   "file": "File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg",
@@ -1658,40 +1644,12 @@
   "artist": "w_lemay",
   "license": "CC BY-SA 2.0"
  },
- "indianapolis-motor-speedway": {
-  "name": "Indianapolis Motor Speedway",
-  "file": "File:Indianapolis-motor-speedway-1848561.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg",
-  "artist": "tpsdave",
-  "license": "CC0"
- },
- "rock-and-roll-hall-of-fame": {
-  "name": "Rock and Roll Hall of Fame",
-  "file": "File:Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg",
-  "artist": "GordonMakryllos",
-  "license": "CC BY-SA 4.0"
- },
- "wisconsin-dells": {
-  "name": "Wisconsin Dells",
-  "file": "File:Wisconsin_Dells,_Wisconsin.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Wisconsin_Dells,_Wisconsin.jpg",
-  "artist": "Wikideas1",
-  "license": "CC0"
- },
  "field-of-dreams": {
   "name": "Field of Dreams",
   "file": "File:Field_of_Dreams_(7017559801).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Field_of_Dreams_(7017559801).jpg",
   "artist": "IowaPolitics.com",
   "license": "CC BY-SA 2.0"
- },
- "space-center-houston": {
-  "name": "Space Center Houston",
-  "file": "File:Space_Center_Houston_2025.08.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Space_Center_Houston_2025.08.jpg",
-  "artist": "Shujianyang",
-  "license": "CC BY 4.0"
  },
  "international-ufo-museum": {
   "name": "International UFO Museum",
@@ -1846,13 +1804,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg",
   "artist": "Dough4872",
   "license": "CC BY-SA 4.0"
- },
- "monument-rocks": {
-  "name": "Monument Rocks",
-  "file": "File:Map_of_Greenwood_Co,_Ks,_USA.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Greenwood_Co,_Ks,_USA.png",
-  "artist": "Designed and published by the Kansas Department of Transportation.",
-  "license": "Public domain"
  },
  "wichita-mountains-wildlife-refuge": {
   "name": "Wichita Mountains Wildlife Refuge",
