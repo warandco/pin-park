@@ -248,7 +248,7 @@
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
-    $('ppLock').disabled = true; $('ppLock').textContent = 'Tap the map to guess';
+    $('ppLock').disabled = true; $('ppLock').textContent = 'Tap the map to answer';
     $('ppLock').style.display = ''; $('ppNextBtn').style.display = 'none';
     $('ppReveal').classList.remove('show');
     $('ppTip').classList.remove('hide');
@@ -269,7 +269,7 @@
     current = ll;
     if (guessPin) guessPin.remove();
     guessPin = pinIcon(p.x, p.y, '#e7a83c');
-    $('ppLock').disabled = false; $('ppLock').textContent = 'Submit guess';
+    $('ppLock').disabled = false; $('ppLock').textContent = 'Submit answer';
     $('ppTip').classList.add('hide');
   }
 
