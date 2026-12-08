@@ -365,8 +365,17 @@
     var p = picks[r];
     current = null; hinted = false; locked = false;
     layer.innerHTML = ''; markers = [];
-    $('ppPlay').classList.add('answering'); fitMap(); onResize();
-    resetZoom();
+    // Grow the map back to full size in one step, then glide out to the whole country (no snap).
+    var card = document.querySelector('.pp-mapcard'), wasZoomed = vb.w < home.w - 0.5;
+    if (card) card.style.transition = 'none';
+    $('ppPlay').classList.add('answering'); fitMap();
+    var cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+    computeHome();
+    if (card) { void card.offsetHeight; card.style.transition = ''; }
+    if (wasZoomed && r > 0) {
+      vb.h = vb.w * home.h / home.w; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; clampVB(); applyVB();
+      animateVB({ x: home.x, y: home.y, w: home.w, h: home.h }, 650);
+    } else resetZoom();
     clearHighlight();
     $('ppStep').textContent = 'Place ' + (r + 1) + ' of ' + ROUNDS;
     $('ppType').textContent = p.type; $('ppType').setAttribute('data-t', p.type);
