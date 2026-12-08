@@ -67,7 +67,7 @@
 .pp-map .borders { fill: none; stroke: var(--pp-land-stroke); stroke-width: 1.1; stroke-linejoin: round; }
 .pp-map .nation { fill: none; stroke: #b9ad8f; stroke-width: 1.2; }
 .pp-map .inset { fill: none; stroke: rgba(27,38,32,.18); stroke-dasharray: 4 4; }
-.pp-map .state-hl { fill: #f7d58f; transition: fill .3s; }
+.pp-map .state-hl { fill: #efb64a; transition: fill .3s; }
 .pp-maptip { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-size: 13px; font-weight: 600; color: var(--pp-card-ink); background: rgba(255,253,248,.92); padding: 6px 12px; border-radius: 20px; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
 .pp-maptip.hide { opacity: 0; }
 

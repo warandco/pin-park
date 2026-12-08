@@ -12,8 +12,8 @@ const nation = round(path(topojson.feature(usA, usA.objects.nation)));
 const places = JSON.parse(fs.readFileSync('places.json'));
 
 // Deterministic schedule: 5 places/day, distinct groups, >=150 mi apart, no repeat within 30 days,
-// and a fixed mix of 2 easy (tier 1), 2 tricky (tier 2), 1 hard (tier 3), ordered easiest first.
-const MIX = { 1: 2, 2: 2, 3: 1 };
+// and a fixed mix of 3 easy (tier 1), 1 tricky (tier 2), 1 hard (tier 3), ordered easiest first.
+const MIX = { 1: 3, 2: 1, 3: 1 };
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const rand = rng(20261207);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -55,6 +55,8 @@ for (let d = days.length; d < DAYS; d++) {
       if (pick.includes(c)) continue;
       if (lastUsed[c] !== undefined && d - lastUsed[c] < GAP[t]) continue;
       if (pick.some(p => places[p][6] === places[c][6] || miles(p, c) < 150)) continue;
+      // Pin Park: at least one of the easy places each day is a park, trail or monument, not just a landmark.
+      if (t === 1 && need === 1 && places[c][1] === 'Landmark' && pick.every(p => places[p][1] === 'Landmark')) continue;
       pick.push(c); q.splice(i, 1); i--; need--;
     }
     if (need > 0) throw new Error('schedule stuck on day ' + (d + 1) + ' tier ' + t);

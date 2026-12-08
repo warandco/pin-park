@@ -67,14 +67,17 @@
   function miles(a, b) { return d3.geoDistance(a, b) * 3958.8; }
   // Harder places are more forgiving: wider full-points radius, slower falloff. Max stays 100.
   // Puzzle #1 was played before tiers existed, so it scores every place as easy.
-  var TIERS = { 1: { full: 20, decay: 350, label: '' }, 2: { full: 40, decay: 500, label: '🥾 Tricky' }, 3: { full: 75, decay: 700, label: '⛰️ Hard' } };
+  var TIERS = { 1: { full: 20, decay: 350, label: '' }, 2: { full: 40, decay: 500, label: '🥾 Tricky' }, 3: { full: 15, decay: 175, label: '⛰️ Hard' } };
+  // Hard places show their state for free, so their curve is tight: you're finding it within one state.
   // Hint: a hinted place scores on the strict Easy curve (no tier forgiveness, since you now know
   // the state) and keeps 20%, so it maxes at 20. Already-played rounds keep their stored points.
   var HINT_KEEP = 0.2;
   var oldHint = false;
   function points(mi, hinted, tier) {
     var T = TIERS[hinted && !oldHint ? 1 : tier] || TIERS[1];
-    var p = mi <= T.full ? 100 : Math.round(100 * Math.exp(-(mi - T.full) / T.decay));
+    var p = mi <= T.full ? 100 : 100 * Math.exp(-(mi - T.full) / T.decay);
+    // Taper: near misses barely change, but a far miss falls to 0 by 1,500 miles, so blind taps don't pay.
+    p = Math.round(p * Math.max(0, 1 - Math.pow(mi / 1500, 2)));
     if (!hinted) return p;
     return oldHint ? Math.floor(p / 2) : Math.round(p * HINT_KEEP);
   }
@@ -247,12 +250,17 @@
     $('ppName').textContent = clue ? maskClue(p) : p.name;
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
+    if (p.tier === 3) {
+      p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
+      $('ppHintLine').innerHTML = 'It’s in <b>' + stateList(p) + '</b>.';
+    }
+    $('ppHint').title = p.tier === 3 ? 'Tells you which part of the state. That place then scores 20 points at most.' : 'Highlights the state. That place then scores 20 points at most.';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
     $('ppLock').disabled = true; $('ppLock').textContent = 'Tap the map to answer';
     $('ppLock').style.display = ''; $('ppNextBtn').style.display = 'none';
     $('ppReveal').classList.remove('show');
     $('ppTip').classList.remove('hide');
-    $('ppTip').textContent = 'Tap the map where you think it is';
+    $('ppTip').textContent = p.tier === 3 ? 'Tap where in ' + stateList(p) + ' you think it is' : 'Tap the map where you think it is';
     setDots();
   }
 
@@ -273,13 +281,26 @@
     $('ppTip').classList.add('hide');
   }
 
+  function stateList(p) { return p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / '); }
+  // Which part of the state(s) a place is in, from the highlighted shapes' bounding box.
+  function regionOf(p) {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    p.states.forEach(function (s) { if (!stateEls[s]) return; var b = stateEls[s].getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+    var xy = proj([p.lon, p.lat]); if (!xy || !isFinite(x0)) return '';
+    var fx = (xy[0] - x0) / (x1 - x0), fy = (xy[1] - y0) / (y1 - y0);
+    var ns = fy < 1 / 3 ? 'north' : fy > 2 / 3 ? 'south' : '', ew = fx < 1 / 3 ? 'west' : fx > 2 / 3 ? 'east' : '';
+    if (!ns && !ew) return 'the middle of';
+    if (ns && ew) return 'the ' + ns + ew + ' part of';
+    return 'the ' + (ns || ew) + 'ern part of';
+  }
   function useHint() {
     if (locked) return;
     var p = picks[game.rounds.length];
     hinted = true;
     $('ppHint').disabled = true;
     p.states.forEach(function (s) { if (stateEls[s]) stateEls[s].setAttribute('class', 'land state-hl'); });
-    $('ppHintLine').innerHTML = 'Hint: it’s in <b>' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + '</b>. ' + (oldHint ? 'This place now scores half.' : 'This place now scores 20 points at most.');
+    var where = p.tier === 3 ? regionOf(p) + ' <b>' + stateList(p) + '</b>' : '<b>' + stateList(p) + '</b>';
+    $('ppHintLine').innerHTML = 'Hint: it’s in ' + where + '. ' + (oldHint ? 'This place now scores half.' : 'This place now scores 20 points at most.');
     track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
   }
 
