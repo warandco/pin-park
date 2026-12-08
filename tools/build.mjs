@@ -78,7 +78,8 @@ function cleanArtist(a) {
   return s;
 }
 const photo = n => { const c = photos[slug(n)]; return c && fs.existsSync('../photos/' + slug(n) + '.webp') ? [slug(n), cleanArtist(c.artist), c.license, c.page] : 0; };
-const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2, photo(n)]), days };
+const clues = JSON.parse(fs.readFileSync("clues.json"));
+const data = { places: places.map(([n, t, s, lat, lon, fact, , tier]) => [n, t, s, lat, lon, fact, tier || 2, photo(n), clues[n] || ""]), days };
 fs.mkdirSync('out', { recursive: true });
 fs.writeFileSync('out/data.js', 'window.PARKPIN_DATA=' + JSON.stringify(data) + ';');
 fs.writeFileSync('out/map.js', 'window.PARKPIN_MAP=' + JSON.stringify({ states, borders, nation }) + ';');
