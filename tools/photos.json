@@ -1581,13 +1581,6 @@
   "artist": "Unknown",
   "license": "CC BY-SA 3.0"
  },
- "arlington-national-cemetery": {
-  "name": "Arlington National Cemetery",
-  "file": "File:Arlington_National_Cemetery_Seal.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Arlington_National_Cemetery_Seal.png",
-  "artist": "The Institute of Heraldry",
-  "license": "Public domain"
- },
  "mount-vernon": {
   "name": "Mount Vernon",
   "file": "File:West_Face_of_Mansion,_Mount_Vernon,_Near_Alexandria,_Virginia_(2731038734).jpg",
@@ -1741,26 +1734,5 @@
   "page": "https://commons.wikimedia.org/wiki/File:BroadwayAtTheBeach1.jpg",
   "artist": "w:User:Isipeoria",
   "license": "CC BY-SA 3.0"
- },
- "ok-corral": {
-  "name": "O.K. Corral",
-  "file": "File:Tombstone_(probably_in_1881)_(cropped).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Tombstone_(probably_in_1881)_(cropped).jpg",
-  "artist": "C. S. Fly",
-  "license": "Public domain"
- },
- "london-bridge": {
-  "name": "London Bridge",
-  "file": "File:London_Bridge_from_St_Olaf_Stairs.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:London_Bridge_from_St_Olaf_Stairs.jpg",
-  "artist": "Jordiferrer",
-  "license": "CC BY-SA 4.0"
- },
- "us-space-rocket-center": {
-  "name": "U.S. Space & Rocket Center",
-  "file": "File:U.S._Space_&_Rocket_Center_logo.png",
-  "page": "https://commons.wikimedia.org/wiki/File:U.S._Space_%26_Rocket_Center_logo.png",
-  "artist": "NASA",
-  "license": "Public domain"
  }
 }
