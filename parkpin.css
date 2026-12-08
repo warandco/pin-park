@@ -55,7 +55,9 @@
 .pp-type[data-t="Landmark"] { background: #f6ecec; color: #8a3a2c; }
 .pp-name { font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: clamp(19px, 4.4vw, 26px); letter-spacing: -.02em; line-height: 1.15; }
 .pp-hintline { font-size: 13px; color: var(--pp-card-dim); margin-top: 3px; min-height: 0; }
-.pp-hintline b { color: var(--pp-card-ink); }
+.pp-hintline { font-style: italic; line-height: 1.4; }
+.pp-hintline:not(:empty)::before { content: '💡'; font-style: normal; margin-right: 5px; }
+.pp-hint.used[disabled] { opacity: 1; background: transparent; border-style: dashed; }
 .pp-hint { flex-shrink: 0; font: 700 13px 'DM Sans', sans-serif; color: var(--pp-gold-dark); background: #fff6e6; border: 1px solid #f3dcb4; border-radius: 10px; padding: 8px 11px; cursor: pointer; white-space: nowrap; }
 .pp-hint:hover { background: #ffefd2; }
 .pp-hint[disabled] { opacity: .45; cursor: default; }

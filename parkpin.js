@@ -405,6 +405,7 @@
     $('ppName').textContent = clue ? maskClue(p) : p.name;
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
+    $('ppHint').textContent = '💡 Hint'; $('ppHint').classList.remove('used');
     $('ppHint').title = 'Gives a clue about the area. That place then scores half.';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
     $('ppLock').disabled = true; $('ppLock').textContent = 'Tap the map to answer';
@@ -440,8 +441,9 @@
     hinted = true;
     $('ppHint').disabled = true;
     var c = document.createElement('span'); c.textContent = p.clue || ('It’s in ' + stateList(p) + '.');
-    $('ppHintLine').innerHTML = '<b>Clue:</b> '; $('ppHintLine').appendChild(c);
-    $('ppHintLine').appendChild(document.createTextNode(' This place now scores half.'));
+    $('ppHintLine').textContent = ''; $('ppHintLine').appendChild(c);
+    $('ppHint').textContent = '½ points'; $('ppHint').classList.add('used');
+    $('ppHint').title = 'Hint used. This place scores half.';
     track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
   }
 
