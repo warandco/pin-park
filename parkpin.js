@@ -492,7 +492,7 @@
       zoomToResult(g, a);
       $('ppDist').textContent = mi < 1 ? 'Right on it!' : (Math.round(mi).toLocaleString() + ' mi away');
       $('ppPts').textContent = '+' + pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
-      $('ppWhere').textContent = p.name + ' · ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ' · hint used' : '');
+      $('ppWhere').textContent = p.name + ', ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ', hint used' : '');
       $('ppFact').textContent = p.fact;
       var ph = $('ppPhoto');
       if (p.photo) {
@@ -586,10 +586,10 @@
     drawMap();
     setupZoom();
     var d = today.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-    if (mode === 'daily') $('ppSub').textContent = 'Daily #' + puzzleNo + ' · ' + d;
+    if (mode === 'daily') $('ppSub').textContent = 'Daily #' + puzzleNo + ', ' + d;
     else {
       var pd = new Date(LAUNCH); pd.setDate(pd.getDate() + puzzleNo - 1);
-      $('ppSub').textContent = mode === 'archive' ? 'Past puzzle #' + puzzleNo + ' · ' + pd.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : (clue ? 'Clue mode · practice' : 'Practice round');
+      $('ppSub').textContent = mode === 'archive' ? 'Past puzzle #' + puzzleNo + ', ' + pd.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : (clue ? 'Clue mode practice' : 'Practice round');
       $('ppModeBar').style.display = '';
       $('ppModeText').textContent = mode === 'archive' ? 'Replaying a past puzzle. It doesn’t affect your streak.' : (clue ? 'Clue mode: you get the fact, not the name. Just for fun, not counted.' : 'Practice: five random places, just for fun. Not counted.');
     }
