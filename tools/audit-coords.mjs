@@ -23,3 +23,4 @@ for (const p of places) {
 }
 fs.writeFileSync('coord-audit.json', JSON.stringify(out, null, 1));
 console.log(out.length, 'flagged of', places.length);
+// re-run 2026-12-08
