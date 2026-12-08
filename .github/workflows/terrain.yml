@@ -13,7 +13,7 @@ concurrency: terrain
 jobs:
   terrain:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,7 @@ jobs:
         run: npm ci || npm install
       - name: Render terrain
         working-directory: tools
-        run: rm -rf ../terrain/d && node terrain.mjs
+        run: rm -rf ../terrain/d ../terrain/d2 && node terrain.mjs
       - name: Commit
         run: |
           git config user.name "park-pin-bot"

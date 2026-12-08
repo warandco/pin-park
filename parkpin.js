@@ -126,15 +126,26 @@
       el('path', { d: w.major, 'class': 'river' }, waterG);
     }).catch(function () {});
   }
+  // Detail tiles load only where you look, and only once the screen shows more pixels than the layer below.
+  // Level 'd' (medium zoom) and, if built, 'd2' (deep zoom, 3x sharper) each draw in their own group so deeper detail stays on top.
+  var levelGs = [];
   function updateDetail() {
-    // Detail tiles only when zoomed in and the screen shows more pixels than the base image has.
-    if (!terrain || vb.w > home.w * 0.7 || ppu() * (window.devicePixelRatio || 1) < 1.6) return;
-    var tw = VBW / terrain.cols, th = VBH / terrain.rows;
-    terrain.tiles.forEach(function (t) {
-      if (tileEls[t]) return;
-      var cr = t.split('-'), x = cr[0] * tw, y = cr[1] * th;
-      if (x > vb.x + vb.w || x + tw < vb.x || y > vb.y + vb.h || y + th < vb.y) return;
-      tileEls[t] = el('image', { href: '/terrain/d/' + t + '.webp?v=' + terrain.v, x: x, y: y, width: tw + 0.3, height: th + 0.3, preserveAspectRatio: 'none' }, terrainG);
+    if (!terrain || vb.w > home.w * 0.7) return;
+    var dens = ppu() * (window.devicePixelRatio || 1);
+    var levels = terrain.levels || [{ dir: 'd', cols: terrain.cols, rows: terrain.rows, res: 5, tiles: terrain.tiles }];
+    var below = 1.6 / 1.3;
+    levels.forEach(function (L, li) {
+      var show = dens >= below * 1.3; below = L.res;
+      if (!show) return;
+      if (!levelGs[li]) levelGs[li] = el('g', {}, terrainG);
+      var tw = VBW / L.cols, th = VBH / L.rows;
+      L.tiles.forEach(function (t) {
+        var k = L.dir + '/' + t;
+        if (tileEls[k]) return;
+        var cr = t.split('-'), x = cr[0] * tw, y = cr[1] * th;
+        if (x > vb.x + vb.w || x + tw < vb.x || y > vb.y + vb.h || y + th < vb.y) return;
+        tileEls[k] = el('image', { href: '/terrain/' + L.dir + '/' + t + '.webp?v=' + terrain.v, x: x, y: y, width: tw + 0.3, height: th + 0.3, preserveAspectRatio: 'none' }, levelGs[li]);
+      });
     });
   }
   function svgPoint(evt) {
@@ -144,7 +155,7 @@
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
   // ── Zoom (pinch/spread, double-tap, wheel, buttons) ─────────
-  var VBW = 975, VBH = 610, MINW = 160, TERRAIN_V = 1;
+  var VBW = 975, VBH = 610, MINW = 50, TERRAIN_V = 2; // MINW: deepest zoom shows ~50 map units (~150 miles) across
   // The map fills whatever box it's given: 'home' is the US (with Alaska/Hawaii) fitted into that box,
   // padded with water on the long side. Zoom and pan stay inside home.
   var CX = 0, CY = 0, CW = 975, CH = 610;
@@ -205,7 +216,7 @@
   // After an answer: glide in so both the pin and the real spot fill the view (close misses get a close look).
   function zoomToResult(g, a) {
     var x0 = Math.min(g[0], a[0]), x1 = Math.max(g[0], a[0]), y0 = Math.min(g[1], a[1]), y1 = Math.max(g[1], a[1]);
-    var w = Math.max((x1 - x0) * 1.6, (y1 - y0) * 1.6 * home.w / home.h, MINW * 1.15);
+    var w = Math.max((x1 - x0) * 1.6, (y1 - y0) * 1.6 * home.w / home.h, 180);
     if (w >= home.w * 0.85) return; // a far miss: the whole map already shows it best
     var t = clampTo({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * home.h / home.w / 2 - w * home.h / home.w * 0.04, w: w });
     animateVB(t, 750);

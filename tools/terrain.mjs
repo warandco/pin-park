@@ -38,7 +38,7 @@ function gxy(lon, lat, z) {
 }
 function zoomFor(lon, lat, res) { // match tile pixel size to output pixel size
   const ak = lon < -129 && lat > 50;
-  return (res >= 4 ? 8 : 6) - (ak ? 2 : 0);
+  return (res >= 12 ? 9 : res >= 4 ? 8 : 6) - (ak ? 2 : 0);
 }
 function key(z, tx, ty) { return z + '/' + tx + '/' + ty; }
 function px(z, X, Y) {
@@ -126,18 +126,25 @@ async function render(file, W, H, ux, uy, uw, uh, res, zf) {
   return true;
 }
 
-fs.mkdirSync('../terrain/d', { recursive: true });
-const ZF_BASE = +process.env.ZF_BASE || 10, ZF_DETAIL = +process.env.ZF_DETAIL || 4;
+const ZF_BASE = +process.env.ZF_BASE || 10, ZF_DETAIL = +process.env.ZF_DETAIL || 4, ZF_DEEP = +process.env.ZF_DEEP || 2.5;
+fs.mkdirSync('../terrain', { recursive: true });
 console.log('base');
 await render('../terrain/base.webp', Math.round(VBW * 1.6), Math.round(VBH * 1.6), 0, 0, VBW, VBH, 1.6, ZF_BASE);
-const tiles = [], RES = 5, tw = VBW / COLS, th = VBH / ROWS;
-for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-  console.log('tile', c, r);
-  if (await render(`../terrain/d/${c}-${r}.webp`, Math.round(tw * RES), Math.round(th * RES), c * tw, r * th, tw, th, RES, ZF_DETAIL)) tiles.push(c + '-' + r);
-  if (cache.size > 2500) cache.clear();
+// Two detail levels: 'd' for medium zoom, 'd2' (3x sharper, smaller tiles) for deep zoom. Each loads only where you look.
+const LEVELS = [{ dir: 'd', cols: COLS, rows: ROWS, res: 5, zf: ZF_DETAIL }, { dir: 'd2', cols: COLS * 2, rows: ROWS * 2, res: 15, zf: ZF_DEEP }];
+for (const L of LEVELS) {
+  fs.mkdirSync('../terrain/' + L.dir, { recursive: true });
+  L.tiles = [];
+  const tw = VBW / L.cols, th = VBH / L.rows;
+  for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+    if (await render(`../terrain/${L.dir}/${c}-${r}.webp`, Math.round(tw * L.res), Math.round(th * L.res), c * tw, r * th, tw, th, L.res, L.zf)) L.tiles.push(c + '-' + r);
+    if (cache.size > 2500) cache.clear();
+  }
+  console.log(L.dir, L.tiles.length, 'tiles');
 }
-fs.writeFileSync('../terrain/manifest.json', JSON.stringify({ v: Date.now(), cols: COLS, rows: ROWS, tiles, src: 'Elevation: AWS Terrain Tiles (SRTM, USGS 3DEP, ETOPO1 and others)' }));
+const levels = LEVELS.map(({ dir, cols, rows, res, tiles }) => ({ dir, cols, rows, res, tiles }));
+fs.writeFileSync('../terrain/manifest.json', JSON.stringify({ v: Date.now(), cols: COLS, rows: ROWS, tiles: levels[0].tiles, levels, src: 'Elevation: AWS Terrain Tiles (SRTM, USGS 3DEP, ETOPO1 and others)' }));
 // Preview for review: base shading over the map's land color.
 const base = await sharp('../terrain/base.webp').toBuffer();
 await sharp({ create: { width: Math.round(VBW * 1.6), height: Math.round(VBH * 1.6), channels: 4, background: '#bcd9e2' } }).composite([{ input: base }]).jpeg({ quality: 70 }).toFile('terrain-preview.jpg');
-console.log('done', tiles.length, 'detail tiles');
+console.log('done');
