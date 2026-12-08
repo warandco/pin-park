@@ -20,6 +20,9 @@ jobs:
       - run: |
           git config user.name "park-pin-bot"
           git config user.email "actions@users.noreply.github.com"
-          git pull --rebase origin main || true
           git add tools/coord-audit.json
-          git diff --cached --quiet || (git commit -m "Coordinate audit results" && git push)
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Coordinate audit results"
+          # Other bots (photos, terrain) may push while this runs: rebase and retry.
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep $((i * 5)); done
+          exit 1
