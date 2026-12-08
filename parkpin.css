@@ -164,3 +164,6 @@ html, body { margin: 0; background: #0e2a22; }
 .pp-zoom { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
 .pp-zoom button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(27,38,32,.15); background: rgba(255,253,248,.95); color: var(--pp-card-ink); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
 .pp-zoom button:disabled { opacity: .35; cursor: default; }
+
+/* Keep Lock it in / Next always on screen, even when the reveal and photo run below the fold */
+.pp-actions { position: sticky; bottom: 0; z-index: 5; margin-top: 0; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(to top, #0e2a22 72%, rgba(14,42,34,0)); }
