@@ -1,4 +1,4 @@
-// Builds /terrain/water.json: major rivers, minor rivers and lakes in the map's projection.
+// Builds /terrain/water.json (major rivers, lakes) and /terrain/water-minor.json (minor rivers) in the map's projection.
 // Source: Natural Earth 10m (public domain). Usage: node water.mjs <dir with the four NE geojson files>
 import fs from 'fs';
 import { geoAlbersUsa, geoContains, geoPath } from 'd3-geo';
@@ -37,5 +37,8 @@ const out = {
   minor: lines(rivers.filter(f => sr(f) > 6 && sr(f) <= 10 && !/Lake Centerline/i.test(f.properties.featurecla)), 0.35),
   lakes: lines(lakes.filter(f => sr(f) <= 10), 0.35)
 };
-fs.writeFileSync('../terrain/water.json', JSON.stringify(out));
+// Minor rivers only show when zoomed in, so they ship in their own file and load on first zoom.
+const { minor, ...main } = out;
+fs.writeFileSync('../terrain/water.json', JSON.stringify(main));
+fs.writeFileSync('../terrain/water-minor.json', JSON.stringify({ src: out.src, minor }));
 console.log('rivers', rivers.length, 'lakes', lakes.length, Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])));

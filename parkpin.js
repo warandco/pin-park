@@ -122,13 +122,23 @@
     fetch('/terrain/water.json?v=' + TERRAIN_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (w) {
       if (!w) return;
       el('path', { d: w.lakes, 'class': 'lake' }, waterG);
-      el('path', { d: w.minor, 'class': 'river minor' }, waterG);
+      minorEl = el('path', { 'class': 'river minor' }, waterG);
       el('path', { d: w.major, 'class': 'river' }, waterG);
+      if (w.minor) minorEl.setAttribute('d', w.minor); // older single-file format
+      else if (ppu() > 1.7) loadMinorRivers();
     }).catch(function () {});
   }
   // Detail tiles load only where you look, and only once the screen shows more pixels than the layer below.
   // Level 'd' (medium zoom) and, if built, 'd2' (deep zoom, 3x sharper) each draw in their own group so deeper detail stays on top.
   var levelGs = [];
+  var minorEl = null, minorLoading = false;
+  function loadMinorRivers() {
+    if (minorLoading || !minorEl || !window.fetch) return;
+    minorLoading = true;
+    fetch('/terrain/water-minor.json?v=' + TERRAIN_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (w) {
+      if (w && w.minor) minorEl.setAttribute('d', w.minor);
+    }).catch(function () { minorLoading = false; });
+  }
   function updateDetail() {
     if (!terrain || vb.w > home.w * 0.7) return;
     var dens = ppu() * (window.devicePixelRatio || 1);
@@ -155,7 +165,7 @@
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
   // ── Zoom (pinch/spread, double-tap, wheel, buttons) ─────────
-  var VBW = 975, VBH = 610, MINW = 50, TERRAIN_V = 2; // MINW: deepest zoom shows ~50 map units (~150 miles) across
+  var VBW = 975, VBH = 610, MINW = 50, TERRAIN_V = 3; // MINW: deepest zoom shows ~50 map units (~150 miles) across
   // The map fills whatever box it's given: 'home' is the US (with Alaska/Hawaii) fitted into that box,
   // padded with water on the long side. Zoom and pan stay inside home.
   var CX = 0, CY = 0, CW = 975, CH = 610;
@@ -176,6 +186,7 @@
     var z = vb.w < home.w - 0.5;
     svg.classList.toggle('zoomed', z);
     svg.classList.toggle('z2', ppu() > 1.7);
+    if (ppu() > 1.7) loadMinorRivers();
     clearTimeout(detailT); detailT = setTimeout(updateDetail, 180); // load tiles once the view settles
     if ($('ppZoomOut')) { $('ppZoomOut').disabled = !z; $('ppZoomReset').style.display = z ? '' : 'none'; $('ppZoomIn').disabled = vb.w <= MINW + 0.5; }
   }
