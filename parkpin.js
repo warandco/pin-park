@@ -190,9 +190,9 @@
   // Smooth zoom: glide the view to a target over ~280ms.
   var animId = 0;
   function stopAnim() { if (animId) cancelAnimationFrame(animId); animId = 0; }
-  function animateVB(t) {
+  function animateVB(t, dur) {
     stopAnim();
-    var f = { x: vb.x, y: vb.y, w: vb.w }, t0 = performance.now(), D = 280;
+    var f = { x: vb.x, y: vb.y, w: vb.w }, t0 = performance.now(), D = dur || 280;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) D = 1;
     (function step(now) {
       var u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3);
@@ -201,6 +201,14 @@
       applyVB();
       animId = u < 1 ? requestAnimationFrame(step) : 0;
     })(t0);
+  }
+  // After an answer: glide in so both the pin and the real spot fill the view (close misses get a close look).
+  function zoomToResult(g, a) {
+    var x0 = Math.min(g[0], a[0]), x1 = Math.max(g[0], a[0]), y0 = Math.min(g[1], a[1]), y1 = Math.max(g[1], a[1]);
+    var w = Math.max((x1 - x0) * 1.6, (y1 - y0) * 1.6 * home.w / home.h, MINW * 1.15);
+    if (w >= home.w * 0.85) return; // a far miss: the whole map already shows it best
+    var t = clampTo({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * home.h / home.w / 2 - w * home.h / home.w * 0.04, w: w });
+    animateVB(t, 750);
   }
   function resetZoom(anim) { var t = { x: home.x, y: home.y, w: home.w, h: home.h }; if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); } }
   function clientToSvg(cx, cy) {
@@ -448,6 +456,7 @@
     $('ppLock').style.display = 'none'; $('ppHint').disabled = true;
     animateDrive(g, a, function () {
       flagIcon(a[0], a[1]);
+      zoomToResult(g, a);
       $('ppDist').textContent = mi < 1 ? 'Right on it!' : (Math.round(mi).toLocaleString() + ' mi away');
       $('ppPts').textContent = '+' + pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
       $('ppWhere').textContent = p.name + ' · ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ' · hint used' : '');
