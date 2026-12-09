@@ -1846,5 +1846,12 @@
   "page": "https://commons.wikimedia.org/wiki/File:Independence_Monument_in_CO.jpg",
   "artist": "daveynin",
   "license": "CC BY 2.0"
+ },
+ "white-sands-national-park": {
+  "name": "White Sands National Park",
+  "file": "File:White Sands and two people.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Sands_and_two_people.jpg",
+  "artist": "National Park Service",
+  "license": "Public domain"
  }
 }
