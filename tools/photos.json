@@ -1818,5 +1818,40 @@
   "page": "https://commons.wikimedia.org/wiki/File:Monument_Rocks.jpg",
   "artist": "Wistar92",
   "license": "CC0"
+ },
+ "arches-national-park": {
+  "name": "Arches National Park",
+  "file": "File:Landscape_Arch_Utah.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Landscape_Arch_Utah.jpg",
+  "artist": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0"
+ },
+ "white-sands-national-park": {
+  "name": "White Sands National Park",
+  "file": "File:White Sands National Monument WHSA3779.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Sands_National_Monument_WHSA3779.jpg",
+  "artist": "National Park Service Digital Image Archives",
+  "license": "Public domain"
+ },
+ "franconia-notch-state-park": {
+  "name": "Franconia Notch State Park",
+  "file": "File:Flume_Gorge_July_2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flume_Gorge_July_2023.jpg",
+  "artist": "MyCatIsAChonk",
+  "license": "CC BY-SA 4.0"
+ },
+ "lower-calf-creek-falls": {
+  "name": "Lower Calf Creek Falls",
+  "file": "File:Calf Creek Canyon (15310834533).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Calf_Creek_Canyon_(15310834533).jpg",
+  "artist": "U.S. Geological Survey from Reston, VA, USA",
+  "license": "CC BY 2.0"
+ },
+ "colorado-national-monument": {
+  "name": "Colorado National Monument",
+  "file": "File:Independence_Monument_in_CO.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Independence_Monument_in_CO.jpg",
+  "artist": "daveynin",
+  "license": "CC BY 2.0"
  }
 }
