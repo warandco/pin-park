@@ -380,9 +380,29 @@
     if (!thumbPlace) return;
     var p = thumbPlace, lb = $('ppLightbox');
     $('ppLightboxImg').src = '/photos/' + p.photo[0] + '.webp'; $('ppLightboxImg').alt = 'Photo of ' + p.name;
-    $('ppLightboxCredit').textContent = 'Photo: ' + p.photo[1] + ' / ' + p.photo[2];
+    credit($('ppLightboxCredit'), p);
     lb.hidden = false; lb.focus && lb.focus();
     track('parkpin_photo', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
+  }
+  // Credit line: "Photo: <author>, <license>". The author links to the photo's Commons page,
+  // the license to its Creative Commons deed (public domain photos have no deed link).
+  function licenseUrl(l) {
+    var m = /^CC (BY(?:-SA)?) (\d\.\d)(?: (igo|[a-z]{2}))?$/i.exec(l);
+    if (m) return 'https://creativecommons.org/licenses/' + m[1].toLowerCase() + '/' + m[2] + '/' + (m[3] ? m[3].toLowerCase() + '/' : '');
+    if (/^CC0/i.test(l)) return 'https://creativecommons.org/publicdomain/zero/1.0/';
+    return '';
+  }
+  function link(text, href) {
+    var a = document.createElement('a'); a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    return a;
+  }
+  function credit(box, p) {
+    var lic = p.photo[2], url = licenseUrl(lic);
+    box.textContent = 'Photo: ';
+    box.appendChild(link(p.photo[1], p.photo[3]));
+    box.appendChild(document.createTextNode(', '));
+    if (url) box.appendChild(link(lic, url)); else box.appendChild(document.createTextNode(lic.toLowerCase()));
   }
   function closePhoto() { $('ppLightbox').hidden = true; }
   function maskClue(p) {
@@ -540,7 +560,7 @@
       var ph = $('ppPhoto');
       if (p.photo) {
         $('ppPhotoImg').src = '/photos/' + p.photo[0] + '.webp'; $('ppPhotoImg').alt = p.name;
-        var cr = $('ppCredit'); cr.textContent = 'Photo: ' + p.photo[1] + ' / ' + p.photo[2]; cr.href = p.photo[3];
+        credit($('ppCredit'), p);
         ph.style.display = '';
       } else { ph.style.display = 'none'; }
       $('ppReport').href = 'mailto:rivianresource@gmail.com?subject=' + encodeURIComponent('Pin Park mistake: ' + p.name) + '&body=' + encodeURIComponent('Puzzle #' + puzzleNo + ', ' + p.name + '\n\nWhat looks wrong:\n');

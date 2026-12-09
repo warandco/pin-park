@@ -70,15 +70,38 @@ for (let d = days.length; d < DAYS; d++) {
 }
 const slug = x => x.normalize('NFKD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[\s_]+/g, '-');
 const photos = fs.existsSync('photos.json') ? JSON.parse(fs.readFileSync('photos.json')) : {};
-// Tidy Commons author strings for the credit line.
+// Tidy Commons author strings for the credit line: the person or agency, without Flickr hometowns,
+// wiki user prefixes or talk-page links. Exact fixes first for strings no rule reads well.
+const ARTIST_FIX = {
+  'Athleticamps derivative work': 'Athleticamps, edited by Maps and stuff',
+  'Bubba73 (talk), (Jud McCranie)': 'Jud McCranie',
+  'Eric Guinther, User:Marshman': 'Eric Guinther',
+  'Mariordo (Mario Roberto Durán Ortiz)': 'Mario Roberto Durán Ortiz',
+  'Mr. David Sinson, NOAA, Office of Coast Survey': 'David Sinson, NOAA',
+  'National Park Service of the United States of America': 'National Park Service',
+  'Everglades NPS from Homestead, Florida, United States': 'National Park Service',
+  'Shenandoah National Park from Virginia': 'National Park Service',
+  'Kelvin Kay -- Kkmd at English Wikipedia': 'Kelvin Kay',
+  'Chuck Homler d/b/a Focus On Wildlife': 'Chuck Homler',
+  'Work permit Original author=Cliff': 'Cliff',
+  'Lionello DelPiccolo liodp': 'Lionello DelPiccolo',
+};
+const US_PLACE = /,|\b(USA|United States|United Kingdom|UK)\b/;
 function cleanArtist(a) {
-  let s = String(a || '');
+  let s = String(a || '').trim();
+  for (const k in ARTIST_FIX) if (s.startsWith(k)) return ARTIST_FIX[k];
   let m = s.match(/No machine-readable author provided\.\s*(.+?) assumed/i); if (m) s = m[1];
   m = s.match(/The original uploader was (.+?) at /i); if (m) s = m[1];
-  s = s.replace(/\s*derivative work:.*$/i, '').replace(/\s*\((talk|@)[^)]*\)/gi, '').replace(/Flickr user:\s*/i, '').replace(/\b(en:)?User:/gi, '')
-      .replace(/https?:\/\/\S+/g, '').replace(/\s+-\s+.*$/, '').replace(/,\s*\(([^)]*)\)/, ' ($1)').replace(/,\s*$/, '').replace(/\s+/g, ' ').trim();
-  if (/^unknown/i.test(s) || !s) return 'Wikimedia Commons';
-  if (s.length > 40) s = s.slice(0, 40).replace(/[\s,]+\S*$/, '') + '…';
+  s = s.replace(/\s*derivative work:.*$/i, '').replace(/\s*\((talk|@)[^)]*\)/gi, '').replace(/Flickr user:\s*/i, '')
+      .replace(/\b(en:|w:)?User:/gi, '').replace(/^(en|w):/i, '')
+      .replace(/https?:\/\/\S+/g, '').replace(/\s*\([^)]*on Flickr\)/i, '')
+      .replace(/\s+(at English Wikipedia|on en)$/i, '')
+      .replace(/\s+-\s+.*$/, '').replace(/,\s*(www\.\S+|PD Photo\.?)$/i, '');
+  m = s.match(/^(.+?) from (.+)$/); if (m && US_PLACE.test(m[2])) s = m[1];
+  s = s.replace(/^Peter Rivera Stamford.*$/, 'Peter Rivera').replace(/^NPS Photo$/i, 'NPS').replace(/^Mr\.\s+/, '')
+       .replace(/[.,]\s*$/, '').replace(/\s+/g, ' ').trim();
+  if (/^unknown/i.test(s) || !s) return 'Unknown author';
+  if (s.length > 48) s = s.slice(0, 48).replace(/[\s,]+\S*$/, '') + '…';
   return s;
 }
 const photo = n => { const c = photos[slug(n)]; return c && fs.existsSync('../photos/' + slug(n) + '.webp') ? [slug(n), cleanArtist(c.artist), c.license, c.page] : 0; };
