@@ -369,6 +369,14 @@
   }
 
   // While answering, the map takes all the height left on screen above the Submit bar.
+  // Wide screens: after a guess the map keeps its full height and the result sits in a panel beside it,
+  // so the score and the right answer are both visible without scrolling.
+  function wide() { return window.matchMedia('(min-width: 900px)').matches; }
+  function layoutReveal() {
+    var r = $('ppReveal'), card = document.querySelector('.pp-mapcard');
+    if ($('ppPlay').classList.contains('revealed') && card) { r.style.top = card.offsetTop + 'px'; r.style.height = card.offsetHeight + 'px'; }
+    else { r.style.top = ''; r.style.height = ''; }
+  }
   function fitMap() {
     var card = document.querySelector('.pp-mapcard'); if (!card) return;
     var play = $('ppPlay'), answering = play.classList.contains('answering');
@@ -380,6 +388,7 @@
       h = Math.max(240, Math.min(avail, w * 2.2, natural * 1.9));
     }
     card.style.height = h + 'px';
+    layoutReveal();
   }
   function startRound() {
     var r = game.rounds.length;
@@ -390,6 +399,7 @@
     // Grow the map back to full size in one step, then glide out to the whole country (no snap).
     var card = document.querySelector('.pp-mapcard'), wasZoomed = vb.w < home.w - 0.5;
     if (card) card.style.transition = 'none';
+    $('ppPlay').classList.remove('revealed');
     $('ppPlay').classList.add('answering'); fitMap();
     var cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
     computeHome();
@@ -475,7 +485,8 @@
     var answer = [p.lon, p.lat];
     var mi = miles(current, answer);
     var pts = points(mi, hinted, p.tier);
-    $('ppPlay').classList.remove('answering'); fitMap(); onResize();
+    var sideBySide = wide();
+    if (!sideBySide) { $('ppPlay').classList.remove('answering'); fitMap(); onResize(); }
     resetZoom();
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
@@ -489,7 +500,10 @@
     $('ppLock').style.display = 'none'; $('ppHint').disabled = true;
     animateDrive(g, a, function () {
       flagIcon(a[0], a[1]);
-      zoomToResult(g, a);
+      if (sideBySide) {
+        $('ppPlay').classList.add('revealed'); layoutReveal();
+        setTimeout(function () { onResize(); zoomToResult(g, a); }, 330); // after the map narrows
+      } else zoomToResult(g, a);
       $('ppDist').textContent = mi < 1 ? 'Right on it!' : (Math.round(mi).toLocaleString() + ' mi away');
       $('ppPts').textContent = '+' + pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
       $('ppWhere').textContent = p.name + ', ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ', hint used' : '');
@@ -530,7 +544,7 @@
   }
 
   function showResults(animated) {
-    $('ppPlay').style.display = 'none';
+    $('ppPlay').style.display = 'none'; $('ppPlay').classList.remove('revealed'); layoutReveal();
     var t = total();
     $('ppScore').innerHTML = t + '<small>/500</small>';
     $('ppRank').textContent = rank(t);

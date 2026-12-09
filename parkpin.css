@@ -191,6 +191,13 @@ html, body { margin: 0; background: #0e2a22; }
 @media (max-width: 560px) { .pp-mapcard { margin-left: -10px; margin-right: -10px; border-radius: 0; } }
 @media (min-width: 900px) {
   #ppPlay.answering .pp-mapcard { width: min(calc(100vw - 48px), 1280px); margin-left: calc((820px - min(calc(100vw - 48px), 1280px)) / 2); }
+  /* After a guess: map on the left, result panel on the right, both in view. */
+  #ppPlay { position: relative; }
+  #ppPlay.revealed .pp-mapcard { width: calc(min(calc(100vw - 48px), 1280px) - 356px); }
+  #ppPlay.revealed .pp-reveal { position: absolute; margin: 0; width: 340px; box-sizing: border-box; overflow-y: auto;
+    left: calc((820px - min(calc(100vw - 48px), 1280px)) / 2 + min(calc(100vw - 48px), 1280px) - 340px); }
+  #ppPlay.revealed .pp-reveal.show { display: flex; flex-direction: column; }
+  #ppPlay.revealed .pp-fact { order: 1; } #ppPlay.revealed .pp-photo { order: 2; } #ppPlay.revealed .pp-report { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .pp-mapcard { transition: none; } }
 
