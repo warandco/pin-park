@@ -6,7 +6,7 @@ These scripts generate the game's data for playpinpark.com.
 - `clues.json`: the hint for each place, a short description of the area that never names the state.
 - `retired.json`: places kept for old puzzles but never scheduled again.
 - `validate.mjs`: checks coordinates fall inside the listed state, flags duplicates and missing fields.
-- `build.mjs`: writes `out/data.js` (places + a 730-day schedule: 5 per day, no shared group, at least 150 miles apart, no repeats within 30 days (20 for Easy)) and `out/map.js` (simplified state outlines). Days already published, through tomorrow, are kept as they were.
+- `build.mjs`: writes `out/data.js` (places + a 730-day schedule: 5 per day, no shared group, at least 150 miles apart, no repeats within 30 days (20 for Easy), at most one state park a day) and `out/map.js` (simplified state outlines). Days already published, through tomorrow, are kept as they were.
 
 ## What belongs in the game
 

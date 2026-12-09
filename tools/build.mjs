@@ -57,6 +57,8 @@ for (let d = days.length; d < DAYS; d++) {
       if (pick.includes(c)) continue;
       if (lastUsed[c] !== undefined && d - lastUsed[c] < GAP[t]) continue;
       if (pick.some(p => places[p][6] === places[c][6] || miles(p, c) < 150)) continue;
+      // At most one state park a day: most players only know the ones in their own state.
+      if (places[c][1] === 'State Park' && pick.some(p => places[p][1] === 'State Park')) continue;
       // Pin Park: at least one of the easy places each day is a park, trail or monument, not just a landmark.
       if (t === 1 && need === 1 && places[c][1] === 'Landmark' && pick.every(p => places[p][1] === 'Landmark')) continue;
       pick.push(c); q.splice(i, 1); i--; need--;
