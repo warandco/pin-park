@@ -210,3 +210,8 @@ html, body { margin: 0; background: #0e2a22; }
 .pp-map .lift { fill: rgba(20, 60, 75, .28); }
 .pp-map .lake { fill: #8cc4da; stroke: #6fb0c9; }
 .pp-map .river { stroke: #4f9cbf; opacity: .85; }
+
+/* Terrain fades in as it loads (base and zoom tiles). */
+.pp-map image.tex { opacity: 0; transition: opacity .35s ease; }
+.pp-map image.tex.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pp-map image.tex { transition: none; } }

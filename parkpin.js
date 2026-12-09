@@ -111,12 +111,21 @@
     loadTerrain();
   }
   // Terrain shading and water load after the game is playable; detail tiles load only where you zoom.
+  // Terrain images fade in when they arrive instead of popping in.
+  function texImage(attrs, parent) {
+    var im = el('image', attrs, parent);
+    im.setAttribute('class', 'tex');
+    im.addEventListener('load', function () { im.setAttribute('class', 'tex in'); });
+    im.addEventListener('error', function () { im.setAttribute('class', 'tex in'); });
+    return im;
+  }
   function loadTerrain() {
     if (!window.fetch) return;
+    // The base texture is preloaded from the page head, so draw it right away instead of waiting for the manifest.
+    texImage({ href: '/terrain/base.webp?v=' + TERRAIN_V, x: 0, y: 0, width: VBW, height: VBH, preserveAspectRatio: 'none' }, terrainG);
     fetch('/terrain/manifest.json?v=' + TERRAIN_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
       if (!m) return;
       terrain = m;
-      el('image', { href: '/terrain/base.webp?v=' + m.v, x: 0, y: 0, width: VBW, height: VBH, preserveAspectRatio: 'none' }, terrainG);
       updateDetail();
     }).catch(function () {});
     fetch('/terrain/water.json?v=' + TERRAIN_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (w) {
@@ -154,7 +163,7 @@
         if (tileEls[k]) return;
         var cr = t.split('-'), x = cr[0] * tw, y = cr[1] * th;
         if (x > vb.x + vb.w || x + tw < vb.x || y > vb.y + vb.h || y + th < vb.y) return;
-        tileEls[k] = el('image', { href: '/terrain/' + L.dir + '/' + t + '.webp?v=' + terrain.v, x: x, y: y, width: tw + 0.3, height: th + 0.3, preserveAspectRatio: 'none' }, levelGs[li]);
+        tileEls[k] = texImage({ href: '/terrain/' + L.dir + '/' + t + '.webp?v=' + terrain.v, x: x, y: y, width: tw + 0.3, height: th + 0.3, preserveAspectRatio: 'none' }, levelGs[li]);
       });
     });
   }
