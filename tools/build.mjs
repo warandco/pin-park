@@ -45,7 +45,7 @@ for (const t of [1, 2, 3]) {
   const all = [...places.keys()].filter(i => tierOf(i) === t && !retired.has(i));
   queues[t] = shuffle(all.filter(i => !used.has(i))).concat(shuffle(all.filter(i => used.has(i))));
 }
-const GAP = { 1: 25, 2: 30, 3: 30 }; // easy places repeat a little sooner: there are ~90 of them and 3 are used every day
+const GAP = { 1: 20, 2: 30, 3: 30 }; // easy places repeat sooner: there are ~70 of them and 3 are used every day
 for (let d = days.length; d < DAYS; d++) {
   const pick = [];
   for (const t of [1, 2, 3]) {

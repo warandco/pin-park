@@ -6,11 +6,11 @@ These scripts generate the game's data for playpinpark.com.
 - `clues.json`: the hint for each place, a short description of the area that never names the state.
 - `retired.json`: places kept for old puzzles but never scheduled again.
 - `validate.mjs`: checks coordinates fall inside the listed state, flags duplicates and missing fields.
-- `build.mjs`: writes `out/data.js` (places + a 730-day schedule: 5 per day, no shared group, at least 150 miles apart, no repeats within 30 days) and `out/map.js` (simplified state outlines). Days already published, through tomorrow, are kept as they were.
+- `build.mjs`: writes `out/data.js` (places + a 730-day schedule: 5 per day, no shared group, at least 150 miles apart, no repeats within 30 days (20 for Easy)) and `out/map.js` (simplified state outlines). Days already published, through tomorrow, are kept as they were.
 
 ## What belongs in the game
 
-The rule (also on the About page and the Rivian Resource hub): every place is worth a road trip, and you'd go there for the place itself. In: national and state parks, natural wonders, trails, monuments, historic sites, classic roadside icons. Out: brands, theme parks, malls, stadiums and racetracks, company tours, and entertainment museums. Every state plus D.C. should have at least one place.
+The rule (also on the About page and the Rivian Resource hub): every place is worth a road trip, and you'd go there for the place itself. In: national and state parks, natural wonders, trails, and monuments or historic sites run by the National Park Service or a state park. Out: city attractions (towers, piers, markets, districts), roadside art, museums, private estates, brands, theme parks, malls, stadiums and company tours. To remove a place that has already appeared in a puzzle, add it to `retired.json` instead of deleting it. Every state plus D.C. should have at least one place.
 
 To take a place out: if it has never appeared in a published puzzle, delete it from `places.json`, `clues.json`, `photos.json` and `/photos/`. If it has appeared, add its name to `retired.json` instead: it stays in the data for old puzzles and replays but is never scheduled again and never shows up in practice.
 
