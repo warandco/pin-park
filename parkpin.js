@@ -366,6 +366,25 @@
 
   // Clue mode: blank out words from the place's own name and its state names so the fact doesn't give it away.
   var GENERIC = /^(national|park|parks|state|trail|monument|lake|mount|falls|canyon|river|island|islands|rock|point|the|area|recreation|seashore|lakeshore|memorial|preserve|natural|valley|bridge|creek|glen|hills|dunes|wilderness|springs|military)$/;
+  // Photo thumbnail beside the place name: a free look at the landscape before pinning. Tap to enlarge.
+  // Hidden in clue mode, where the photo would give the name away.
+  var thumbPlace = null;
+  function setThumb(p) {
+    var t = $('ppThumb');
+    thumbPlace = (p.photo && !clue) ? p : null;
+    if (!thumbPlace) { t.hidden = true; return; }
+    $('ppThumbImg').src = '/photos/' + p.photo[0] + '.webp';
+    t.hidden = false;
+  }
+  function openPhoto() {
+    if (!thumbPlace) return;
+    var p = thumbPlace, lb = $('ppLightbox');
+    $('ppLightboxImg').src = '/photos/' + p.photo[0] + '.webp'; $('ppLightboxImg').alt = 'Photo of ' + p.name;
+    $('ppLightboxCredit').textContent = 'Photo: ' + p.photo[1] + ' / ' + p.photo[2];
+    lb.hidden = false; lb.focus && lb.focus();
+    track('parkpin_photo', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
+  }
+  function closePhoto() { $('ppLightbox').hidden = true; }
   function maskClue(p) {
     var words = p.name.replace(/[^A-Za-zÀ-ÿʻ'\s-]/g, ' ').split(/[\s-]+/).filter(function (w) { return w.length >= 4 && !GENERIC.test(w.toLowerCase()); });
     p.states.forEach(function (s) { if (STATE_NAMES[s]) words.push(STATE_NAMES[s]); });
@@ -424,6 +443,7 @@
     $('ppName').textContent = clue ? maskClue(p) : p.name;
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
+    setThumb(p);
     $('ppHint').textContent = '💡 Hint'; $('ppHint').classList.remove('used');
     $('ppHint').title = 'Gives a clue about the area. That place then scores half.';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
@@ -622,6 +642,9 @@
     svg.addEventListener('click', onTap);
     $('ppLock').addEventListener('click', lockIn);
     $('ppHint').addEventListener('click', useHint);
+    $('ppThumb').addEventListener('click', openPhoto);
+    $('ppLightbox').addEventListener('click', closePhoto);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ppLightbox').hidden) closePhoto(); });
     $('ppNextBtn').addEventListener('click', function () {
       if (game.done) showResults(); else startRound();
     });

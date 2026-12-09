@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/terrain/base.webp?v=3" fetchpriority="high">
-  <link rel="stylesheet" href="/parkpin.css?v=15">
+  <link rel="stylesheet" href="/parkpin.css?v=16">
 </head>
 <body>
 
@@ -47,6 +47,7 @@
 
     <section id="ppPlay">
       <div class="pp-round">
+        <button class="pp-thumb" id="ppThumb" type="button" aria-label="See a photo of this place" hidden><img id="ppThumbImg" alt="" width="56" height="56"></button>
         <div class="pp-round-left">
           <div class="pp-round-meta">
             <span class="pp-step" id="ppStep">Place 1 of 5</span>
@@ -116,6 +117,9 @@
     </div>
   </div>
 
+  <div class="pp-lightbox" id="ppLightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+    <figure><img id="ppLightboxImg" alt=""><figcaption><span id="ppLightboxCredit"></span> <span class="pp-lightbox-close">Tap anywhere to close</span></figcaption></figure>
+  </div>
   <div class="pp-modal" id="ppModal" role="dialog" aria-modal="true" aria-labelledby="ppHowTitle">
     <div class="pp-modal-card">
       <h2 id="ppHowTitle">How to play Pin Park</h2>
@@ -123,7 +127,8 @@
         <li>Every day you get <b>5 places</b>: national parks, monuments, state parks, trails and landmarks across the U.S.</li>
         <li><b>Tap the map</b> where you think each one is, then hit <b>Submit answer</b>. Pinch, double-tap or use <b>+</b> to zoom in for a closer pin.</li>
         <li>The closer you are, the more points, up to 100 per place. <b>Tricky</b> and <b>Hard</b> places are more forgiving, so a near miss still scores well.</li>
-        <li>Stuck? A <b>hint</b> gives you a clue about the area, but that place then scores <b>half</b> and shows as 💡 when you share.</li>
+        <li>Not sure? <b>Tap the photo</b> next to the name for a free look at the landscape. Red rock, mossy forest or swamp narrows it down.</li>
+        <li>Still stuck? A <b>hint</b> gives you a clue about the area, but that place then scores <b>half</b> and shows as 💡 when you share.</li>
       </ol>
       <div class="pp-legend"><span>🟩</span><span>85+ points</span><span>🟨</span><span>55–84</span><span>🟧</span><span>25–54</span><span>⬜</span><span>under 25</span><span>💡</span><span>hint used</span></div>
       <button class="pp-btn pp-btn-primary" id="ppModalClose" type="button" style="width:100%">Let's go</button>
@@ -135,6 +140,6 @@
 <script src="/vendor/d3-geo.min.js"></script>
 <script src="/map.js?v=1"></script>
 <script src="/data.js?v=13"></script>
-<script src="/parkpin.js?v=28"></script>
+<script src="/parkpin.js?v=29"></script>
 </body>
 </html>
