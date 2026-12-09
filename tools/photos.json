@@ -6,13 +6,6 @@
   "artist": "Plh1234us",
   "license": "CC BY-SA 3.0"
  },
- "arches-national-park": {
-  "name": "Arches National Park",
-  "file": "File:Delicate_arch_sunset.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg",
-  "artist": "Palacemusic",
-  "license": "CC BY-SA 3.0"
- },
  "badlands-national-park": {
   "name": "Badlands National Park",
   "file": "File:MK00609_Badlands.jpg",
@@ -370,13 +363,6 @@
   "artist": "Unknown",
   "license": "Public domain"
  },
- "white-sands-national-park": {
-  "name": "White Sands National Park",
-  "file": "File:White_Sands_National_Park_visitor_center_and_native_plant_garden,_New_Mexico,_United_States.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:White_Sands_National_Park_visitor_center_and_native_plant_garden,_New_Mexico,_United_States.jpg",
-  "artist": "uncredited National Park Service employee",
-  "license": "Public domain"
- },
  "wind-cave-national-park": {
   "name": "Wind Cave National Park",
   "file": "File:Skyway_Lake,_stalactites,_Wind_Cave.jpg",
@@ -650,13 +636,6 @@
   "artist": "Hubert Stoffels from Pittsburgh, USA",
   "license": "CC BY 2.0"
  },
- "franconia-notch-state-park": {
-  "name": "Franconia Notch State Park",
-  "file": "File:Old_Man_of_the_Mountain_overlay_2.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Old_Man_of_the_Mountain_overlay_2.jpg",
-  "artist": "Rob Gallagher",
-  "license": "Public domain"
- },
  "waimea-canyon-state-park": {
   "name": "Waimea Canyon State Park",
   "file": "File:Waimea_Canyon_mar_2010.jpg",
@@ -883,13 +862,6 @@
  },
  "peek-a-boo-and-spooky-gulch": {
   "name": "Peek-a-boo and Spooky Gulch",
-  "file": "File:CalfCreekCanyon-EsclanteNM.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:CalfCreekCanyon-EsclanteNM.jpg",
-  "artist": "Cacophony",
-  "license": "CC BY-SA 3.0"
- },
- "lower-calf-creek-falls": {
-  "name": "Lower Calf Creek Falls",
   "file": "File:CalfCreekCanyon-EsclanteNM.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:CalfCreekCanyon-EsclanteNM.jpg",
   "artist": "Cacophony",
@@ -1496,13 +1468,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Big_bear_mound_at_Effigy_Mounds_State_Park.jpg",
   "artist": "Archbob",
   "license": "CC0"
- },
- "colorado-national-monument": {
-  "name": "Colorado National Monument",
-  "file": "File:Colorado_National_Monument_entrance.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_entrance.jpg",
-  "artist": "Daniel Schwen",
-  "license": "CC BY-SA 4.0"
  },
  "devils-postpile": {
   "name": "Devils Postpile",
