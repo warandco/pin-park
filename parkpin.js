@@ -256,8 +256,8 @@
       if (nPtr === 2) {
         var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; });
         var c = clientToSvg((a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2);
-        pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, w: vb.w, cx: c.x, cy: c.y, fx: (c.x - vb.x) / vb.w, fy: (c.y - vb.y) / vb.h };
-        moved = true;
+        pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, w: vb.w, cx: c.x, cy: c.y };
+        moved = true; vel = null;
       }
     });
     svg.addEventListener('pointermove', function (e) {
@@ -268,8 +268,9 @@
         var a = Object.keys(ptrs).map(function (k) { return ptrs[k]; });
         var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
         var nw = Math.max(MINW, Math.min(home.w, pinch.w * pinch.d / d));
+        var mx = ((a[0].x + a[1].x) / 2 - rect.left) / rect.width, my = ((a[0].y + a[1].y) / 2 - rect.top) / rect.height;
         vb.w = nw; vb.h = nw * home.h / home.w;
-        vb.x = pinch.cx - pinch.fx * vb.w; vb.y = pinch.cy - pinch.fy * vb.h;
+        vb.x = pinch.cx - mx * vb.w; vb.y = pinch.cy - my * vb.h;
         clampVB(); applyVB(); e.preventDefault();
       } else if (drag && nPtr === 1 && vb.w < home.w - 0.5) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -284,7 +285,13 @@
     });
     function up(e) {
       if (ptrs[e.pointerId]) { delete ptrs[e.pointerId]; nPtr--; }
-      if (nPtr < 2) pinch = null;
+      if (pinch && nPtr < 2) {
+        pinch = null; vel = null;
+        // One finger still down after a pinch: restart the drag from where it is now and from the
+        // current view. Without this, the drag reuses its pre-pinch start and the map jumps back.
+        var rest = Object.keys(ptrs).map(function (k) { return ptrs[k]; })[0];
+        drag = rest ? { x: rest.x, y: rest.y, vx: vb.x, vy: vb.y } : null;
+      }
       if (nPtr === 0) {
         // Flick to pan: keep gliding briefly after the finger lifts.
         if (drag && moved && vel && performance.now() - vel.t < 60 && Math.hypot(vel.vx, vel.vy) > 0.02) glide(vel.vx, vel.vy);
