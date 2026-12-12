@@ -1846,5 +1846,12 @@
   "page": "https://commons.wikimedia.org/wiki/File:White_Sands_and_two_people.jpg",
   "artist": "National Park Service",
   "license": "Public domain"
+ },
+ "cathedral-rock": {
+  "name": "Cathedral Rock",
+  "file": "File:Cathedral Rock Water-27527-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Rock_Water-27527-1.jpg",
+  "artist": "Ken Thomas",
+  "license": "Public domain"
  }
 }
