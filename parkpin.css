@@ -106,6 +106,9 @@
 .pp-roundlist div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 2px; border-bottom: 1px solid #f1ebdf; font-size: 14px; }
 .pp-roundlist span:first-child { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pp-roundlist span:last-child { color: var(--pp-card-dim); white-space: nowrap; }
+.pp-wiki { color: inherit; text-decoration: underline; text-decoration-color: rgba(27,38,32,.35); text-underline-offset: 3px; }
+.pp-wiki:hover { text-decoration-color: currentColor; }
+.pp-learn { margin: 6px 0 14px; font-size: 13px; color: var(--pp-card-dim); text-align: left; }
 .pp-share-row { display: flex; gap: 10px; margin-top: 14px; }
 .pp-copied { font-size: 13px; color: var(--pp-green); font-weight: 700; margin-top: 8px; min-height: 18px; }
 .pp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }

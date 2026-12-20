@@ -250,6 +250,10 @@
   function setupZoom() {
     svg.addEventListener('pointerdown', function (e) {
       stopAnim(); vel = null;
+      // A new touch sequence starts with a primary pointer. If an earlier finger's lift was never
+      // delivered (Safari can drop it), its stale entry would turn one finger into a phantom pinch.
+      if (e.isPrimary) { ptrs = {}; nPtr = 0; pinch = null; drag = null; }
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
       if (!ptrs[e.pointerId]) nPtr++;
       ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (nPtr === 1) { drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; moved = false; }
@@ -309,6 +313,10 @@
       })(last);
     }
     svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('pointerleave', up);
+    svg.addEventListener('lostpointercapture', up);
+    function clearPtrs() { ptrs = {}; nPtr = 0; pinch = null; drag = null; vel = null; }
+    window.addEventListener('blur', clearPtrs);
+    document.addEventListener('visibilitychange', clearPtrs);
     svg.addEventListener('wheel', function (e) {
       // Trackpad pinch arrives as ctrl+wheel; plain wheel scrolls the page as usual.
       if (!e.ctrlKey && !e.metaKey) return;
@@ -480,6 +488,8 @@
     $('ppTip').classList.remove('hide');
     $('ppTip').textContent = 'Tap the map where you think it is';
     setDots();
+    // A hint used before a reload still counts for this round.
+    if (game.hintRound === r) { hinted = true; showHint(p); }
   }
 
   function onTap(evt) {
@@ -505,12 +515,16 @@
     if (locked) return;
     var p = picks[game.rounds.length];
     hinted = true;
+    if (mode !== 'practice') { game.hintRound = game.rounds.length; save(); }
+    showHint(p);
+    track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
+  }
+  function showHint(p) {
     $('ppHint').disabled = true;
     var c = document.createElement('span'); c.textContent = p.clue || ('It’s in ' + stateList(p) + '.');
     $('ppHintLine').textContent = ''; $('ppHintLine').appendChild(c);
     $('ppHint').textContent = '½ points'; $('ppHint').classList.add('used');
     $('ppHint').title = 'Hint used. This place scores half.';
-    track('parkpin_hint', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
   }
 
   function animateDrive(from, to, done) {
@@ -546,6 +560,7 @@
     resetZoom();
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
+    delete game.hintRound;
     // Analytics: 'start' = first guess locked in (not page load); 'round' = every lock-in, to see where people quit.
     var md = clue ? 'clue' : mode;
     if (game.rounds.length === 1) track('parkpin_start', { puzzle: puzzleNo, mode: md });
@@ -608,7 +623,12 @@
     var list = $('ppRoundList'); list.innerHTML = '';
     game.rounds.forEach(function (r, i) {
       var row = document.createElement('div');
-      var a = document.createElement('span'); a.textContent = square(r.pts, r.hint) + ' ' + picks[i].name;
+      var a = document.createElement('span'); a.textContent = square(r.pts, r.hint) + ' ';
+      var wl = document.createElement('a'); wl.className = 'pp-wiki'; wl.textContent = picks[i].name;
+      wl.href = 'https://en.wikipedia.org/wiki/Special:Search?go=Go&search=' + encodeURIComponent(picks[i].name);
+      wl.target = '_blank'; wl.rel = 'noopener'; wl.title = 'Learn more about ' + picks[i].name + ' on Wikipedia';
+      wl.addEventListener('click', function () { track('parkpin_learn_more', { place: picks[i].name }); });
+      a.appendChild(wl);
       var b = document.createElement('span'); b.textContent = r.mi.toLocaleString() + ' mi · ' + r.pts + (r.hint ? ' (hint)' : '');
       row.appendChild(a); row.appendChild(b); list.appendChild(row);
     });
