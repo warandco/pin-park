@@ -649,6 +649,11 @@
     if (animated !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // A tab left open (or restored from Safari's back/forward cache) past midnight would still show
+  // yesterday's puzzle. Reload into today's when the page comes back on a new day.
+  function staleDay() { return mode === 'daily' && dayIndex(new Date()) !== dayIndex(today); }
+  window.addEventListener('pageshow', function () { if (staleDay()) location.reload(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && staleDay()) location.reload(); });
   function countdown() {
     function tick() {
       var now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
