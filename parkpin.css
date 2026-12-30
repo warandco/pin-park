@@ -21,7 +21,6 @@
   color: var(--pp-ink);
   background: var(--pp-bg);
   background-image:
-    radial-gradient(1200px 500px at 85% -10%, rgba(127,224,181,.10), transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M0 60 C100 20 200 100 300 60 S500 20 600 60'/%3E%3Cpath d='M0 110 C100 70 200 150 300 110 S500 70 600 110'/%3E%3Cpath d='M0 160 C100 120 200 200 300 160 S500 120 600 160'/%3E%3Cpath d='M0 210 C100 170 200 250 300 210 S500 170 600 210'/%3E%3Cpath d='M0 260 C100 220 200 300 300 260 S500 220 600 260'/%3E%3C/g%3E%3C/svg%3E");
   min-height: calc(100vh - 60px);
   padding: 22px 14px 60px;
