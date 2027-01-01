@@ -55,10 +55,53 @@
 
   // ── Storage ──────────────────────────────────────────────────
   function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) {} }
+  // Another tab may have saved newer games since this one loaded. Start from what is stored now and add only
+  // what this tab changed, so an old tab can never erase newer days.
+  function save() {
+    var s = load();
+    s.games = s.games || {}; s.archive = s.archive || {};
+    if (mode === 'daily') s.games[puzzleNo] = further(s.games[puzzleNo], game);
+    if (mode === 'archive') s.archive[puzzleNo] = further(s.archive[puzzleNo], game);
+    if (store.seenHelp) s.seenHelp = true;
+    s.stats = statsFrom(s.games, s.stats);
+    store = s;
+    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+  }
+  // Two tabs on the same puzzle: the first finished game counts, otherwise the one with more places answered.
+  function further(stored, mine) {
+    if (!stored || stored === mine || !stored.rounds) return mine;
+    if (stored.done) return stored;
+    return mine.done || mine.rounds.length >= stored.rounds.length ? mine : stored;
+  }
+  // Stats come from the finished daily games themselves, so a wrong streak repairs itself.
+  function statsFrom(games, old) {
+    var days = Object.keys(games).filter(function (n) { return games[n] && games[n].done; }).map(Number).sort(function (a, b) { return a - b; });
+    if (!days.length) return old;
+    var last = days[days.length - 1], before = old && old.played > days.length ? old : null; // older games are missing: keep their totals
+    if (before && before.last >= last) return before;
+    var s = { played: days.length, best: 0, sum: 0, streak: 0, maxStreak: old && old.maxStreak || 0, last: null };
+    days.forEach(function (n) {
+      var pts = games[n].rounds.reduce(function (a, x) { return a + x.pts; }, 0);
+      s.sum += pts; s.best = Math.max(s.best, pts);
+      s.streak = s.last === n - 1 ? s.streak + 1 : 1; s.last = n;
+      s.maxStreak = Math.max(s.maxStreak, s.streak);
+    });
+    if (before) {
+      s.played = before.played + 1; s.sum = before.sum + games[last].rounds.reduce(function (a, x) { return a + x.pts; }, 0);
+      s.best = Math.max(s.best, before.best);
+      if (before.last === last - 1) s.streak = Math.max(s.streak, before.streak + 1);
+      s.maxStreak = Math.max(s.maxStreak, s.streak);
+    }
+    return s;
+  }
+  function showStreak() {
+    var s = store.stats, n = s && s.last >= todayNo - 1 ? s.streak : 0;
+    $('ppStreakChip').textContent = '🔥 ' + n; $('ppStreakChip').hidden = !n; // nothing to show until there is a streak
+  }
   var store = load();
   store.games = store.games || {};
   store.archive = store.archive || {};
+  store.stats = statsFrom(store.games, store.stats);
   var game;
   if (mode === 'daily') { game = store.games[puzzleNo] || { rounds: [], done: false }; store.games[puzzleNo] = game; }
   else if (mode === 'archive') { game = store.archive[puzzleNo] || { rounds: [], done: false }; store.archive[puzzleNo] = game; }
@@ -540,9 +583,10 @@
     $('ppName').classList.toggle('clue', clue);
     $('ppHintLine').textContent = '';
     setThumb(p);
-    $('ppHint').textContent = '💡 Hint'; $('ppHint').classList.remove('used');
+    $('ppHint').innerHTML = '💡 Hint<small>half points</small>'; $('ppHint').classList.remove('used');
     $('ppHint').title = 'Gives a clue about the area. That place then scores half.';
     $('ppHint').disabled = false; $('ppHint').style.display = '';
+    if (game.rounds.length) $('ppPlay').classList.remove('first');
     $('ppLock').disabled = true; $('ppLock').textContent = 'Tap the map to answer';
     $('ppLock').style.display = ''; $('ppNextBtn').style.display = 'none';
     $('ppReveal').classList.remove('show');
@@ -628,6 +672,7 @@
     track('parkpin_round', { puzzle: puzzleNo, round: game.rounds.length, points: pts, mode: md });
     var last = game.rounds.length === ROUNDS;
     if (last) { game.done = true; recordFinish(); }
+    store.seenHelp = true; // they have played a place: no more first-visit line
     save();
     $('ppLock').style.display = 'none'; $('ppHint').disabled = true;
     animateDrive(g, a, function () {
@@ -720,13 +765,7 @@
   function recordFinish() {
     var t = total();
     if (mode !== 'daily') { track('parkpin_complete', { puzzle: puzzleNo, score: t, hints: game.rounds.filter(function (r) { return r.hint; }).length, mode: clue ? 'clue' : mode }); return; }
-    store.stats = store.stats || { played: 0, best: 0, sum: 0, streak: 0, maxStreak: 0, last: null };
-    var s = store.stats;
-    if (s.last === puzzleNo) return;
-    s.played++; s.sum += t; s.best = Math.max(s.best, t);
-    s.streak = (s.last === puzzleNo - 1) ? s.streak + 1 : 1;
-    s.maxStreak = Math.max(s.maxStreak, s.streak);
-    s.last = puzzleNo;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); // ask the browser to keep the history
     track('parkpin_complete', { puzzle: puzzleNo, score: t, hints: game.rounds.filter(function (r) { return r.hint; }).length, mode: 'daily' });
   }
 
@@ -766,7 +805,7 @@
     $('ppStStreak').textContent = s.streak;
     $('ppStBest').textContent = s.best;
     $('ppStAvg').textContent = Math.round(s.sum / Math.max(1, s.played));
-    $('ppStreakChip').textContent = '🔥 ' + s.streak;
+    showStreak();
     $('ppResults').classList.add('show');
     if (daily) countdown();
     if (animated !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -812,8 +851,7 @@
       $('ppModeText').textContent = mode === 'archive' ? 'Replaying a past puzzle. It doesn’t affect your streak.' : (clue ? 'Clue mode: you get the fact, not the name. Just for fun, not counted.' : 'Practice: five random places, just for fun. Not counted.');
     }
     $('ppAgain').addEventListener('click', function () { location.reload(); });
-    var st = store.stats;
-    $('ppStreakChip').textContent = '🔥 ' + (st && st.last >= puzzleNo - 1 ? st.streak : 0);
+    showStreak();
     svg.addEventListener('click', onTap);
     $('ppLock').addEventListener('click', lockIn);
     $('ppHint').addEventListener('click', useHint);
@@ -829,7 +867,7 @@
     $('ppModalClose').addEventListener('click', function () { $('ppModal').classList.remove('show'); store.seenHelp = true; save(); });
     $('ppModal').addEventListener('click', function (e) { if (e.target === this) { this.classList.remove('show'); store.seenHelp = true; save(); } });
     if (game.done) { showResults(false); return; }
-    if (!store.seenHelp) $('ppModal').classList.add('show');
+    if (!store.seenHelp && !game.rounds.length) $('ppPlay').classList.add('first'); // first visit: one line in place of the rules
     startRound();
   }
   boot();
