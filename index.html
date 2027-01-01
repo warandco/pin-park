@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/terrain/base.webp?v=3" fetchpriority="high">
-  <link rel="stylesheet" href="/parkpin.css?v=20">
+  <link rel="stylesheet" href="/parkpin.css?v=21">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
         </div>
       </a>
       <div class="pp-head-right">
-        <span class="pp-chip" id="ppStreakChip" title="Current streak">🔥 0</span>
+        <span class="pp-chip" id="ppStreakChip" title="Current streak" hidden>🔥 0</span>
         <button class="pp-iconbtn" id="ppHelp" type="button" aria-label="How to play">?</button>
       </div>
     </header>
@@ -58,7 +58,7 @@
           <div class="pp-name" id="ppName">Loading…</div>
           <div class="pp-hintline" id="ppHintLine"></div>
         </div>
-        <button class="pp-hint" id="ppHint" type="button" title="Gives a clue about the area. That place then scores half.">💡 Hint</button>
+        <button class="pp-hint" id="ppHint" type="button" title="Gives a clue about the area. That place then scores half.">💡 Hint<small>half points</small></button>
       </div>
 
       <div class="pp-mapcard">
@@ -77,6 +77,7 @@
 
       <div class="pp-actions">
         <button class="pp-btn pp-btn-primary" id="ppLock" type="button" disabled>Tap the map to answer</button>
+        <div class="pp-coach" id="ppCoach"><b>Tap where you think it is</b><span>Closer scores more. Five places a day.</span></div>
         <button class="pp-btn pp-btn-primary" id="ppNextBtn" type="button" style="display:none">Next place →</button>
       </div>
     </section>
@@ -140,6 +141,6 @@
 <script src="/vendor/d3-geo.min.js"></script>
 <script src="/map.js?v=1"></script>
 <script src="/data.js?v=16"></script>
-<script src="/parkpin.js?v=34"></script>
+<script src="/parkpin.js?v=35"></script>
 </body>
 </html>
