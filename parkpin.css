@@ -232,3 +232,34 @@ html, body { margin: 0; background: #0e2a22; }
 @media (max-width: 560px) { .pp-thumb { width: 48px; height: 48px; border-radius: 8px; } }
 
 .pp-lightbox figcaption a { color: rgba(255,255,255,.9); }
+
+/* Result: the answer's labels on the map, the headline and score */
+.pp-map .answer, .pp-map .plate { pointer-events: none; }
+.pp-map .plate text { font: 800 16px 'DM Sans', sans-serif; fill: #fff; }
+.pp-map .plate rect { fill: #1b2620; }
+.pp-map .plate.you text { font-size: 13px; fill: #1b2620; }
+.pp-map .plate.you rect { fill: #fffdf8; }
+.pp-reveal-top { align-items: flex-start; }
+.pp-dist { font-size: 24px; line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; }
+.pp-pts { font-size: 32px; line-height: 1; text-align: right; flex-shrink: 0; color: #1f7a57; }
+.pp-pts.low { color: #8a5a12; }
+.pp-pts small { display: block; margin-top: 3px; font: 400 13px/1.2 'Figtree', sans-serif; letter-spacing: 0; color: var(--pp-card-dim); }
+.pp-where { font-size: 15px; font-weight: 600; line-height: 1.4; margin-top: 3px; }
+.pp-photo-btn { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; cursor: zoom-in; }
+.pp-photo-btn:focus-visible { outline: 3px solid var(--pp-gold); outline-offset: 2px; }
+
+/* The rules scroll on short phones, so the button to start can always be reached */
+.pp-modal-card { max-height: 100%; overflow-y: auto; }
+
+/* Phones and small tablets: the result slides up over the bottom of the map, which keeps its size */
+@media (max-width: 899px) {
+  #ppPlay.revealed .pp-reveal.show { position: relative; z-index: 4; display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 13px; align-content: start; padding: 18px 16px 14px; border-radius: 20px 20px 0 0; box-shadow: 0 -8px 28px rgba(14,42,34,.3); }
+  #ppPlay.revealed .pp-reveal-top { grid-column: 1 / -1; }
+  #ppPlay.revealed .pp-photo { grid-column: 1; grid-row: 2 / span 2; }
+  #ppPlay.revealed .pp-photo img { aspect-ratio: 4 / 3; border-radius: 10px; }
+  #ppPlay.revealed .pp-photo figcaption { text-align: left; line-height: 1.35; }
+  #ppPlay.revealed .pp-fact { grid-column: 2; grid-row: 2; margin: 12px 0 0; padding: 0; border: 0; line-height: 1.4; }
+  #ppPlay.revealed .pp-photo[style*="none"] ~ .pp-fact, #ppPlay.revealed .pp-photo[style*="none"] ~ .pp-report { grid-column: 1 / -1; }
+  #ppPlay.revealed .pp-report { grid-column: 2; grid-row: 3; justify-self: start; align-self: start; margin-top: 6px; }
+}
+@media (max-width: 560px) { #ppPlay.revealed .pp-reveal { margin-left: -10px; margin-right: -10px; } }
