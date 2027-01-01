@@ -178,11 +178,19 @@
   // The map fills whatever box it's given: 'home' is the US (with Alaska/Hawaii) fitted into that box,
   // padded with water on the long side. Zoom and pan stay inside home.
   var CX = 0, CY = 0, CW = 975, CH = 610;
-  var home = { x: 0, y: 0, w: VBW, h: VBH }, vb = { x: 0, y: 0, w: VBW, h: VBH }, markers = [], boxW = 0;
+  var home = { x: 0, y: 0, w: VBW, h: VBH }, vb = { x: 0, y: 0, w: VBW, h: VBH }, markers = [], boxW = 0, boxH = 0;
+  var sheet = 0;      // phones: how many pixels of the map the result covers
+  var result = null;  // after a guess: { g, a, labels }, so the view can be redone when the map changes size
   function computeHome() {
     var r = svg.getBoundingClientRect(); boxW = r.width || boxW || 360;
     var A = r.width && r.height ? r.width / r.height : CW / CH, w = CW, h = CH;
     if (A < CW / CH) h = CW / A; else w = CH * A;
+    boxH = r.height || boxH;
+    if (sheet && boxH) { // the result covers the bottom of the map: center the country in what is left
+      w = Math.max(w, CH * boxW / (boxH - sheet)); h = w / A;
+      home = { x: CX + CW / 2 - w / 2, y: CY + CH / 2 - ((boxH - sheet) / 2 + 16) * w / boxW, w: w, h: h };
+      return;
+    }
     home = { x: CX + CW / 2 - w / 2, y: CY + CH / 2 - h / 2, w: w, h: h };
   }
   function ppu() { return boxW / vb.w; } // screen pixels per map unit
@@ -207,8 +215,10 @@
   function clampVB() { clampTo(vb); }
   // When the map box changes size (rotation, layout), keep the same center and zoom.
   function onResize() {
+    if (result) layoutReveal();
     var zoomed = vb.w < home.w - 0.5, f = vb.w / home.w, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
     computeHome();
+    if (result && result.shown && (Math.abs(boxW - result.w) > 1 || Math.abs(boxH - sheet - result.seen) > 1)) { zoomToResult(true); return; }
     if (!zoomed) { vb = { x: home.x, y: home.y, w: home.w, h: home.h }; }
     else { vb.w = home.w * f; vb.h = vb.w * home.h / home.w; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; clampVB(); }
     applyVB();
@@ -233,13 +243,17 @@
       animId = u < 1 ? requestAnimationFrame(step) : 0;
     })(t0);
   }
-  // After an answer: glide in so both the pin and the real spot fill the view (close misses get a close look).
-  function zoomToResult(g, a) {
+  // After an answer: glide in so the pin and the real spot both fill the part of the map you can see,
+  // with room above for the answer's pin and name.
+  function zoomToResult(now) {
+    var g = result.g, a = result.a, top = 108, side = 46, low = 42, seen = boxH - sheet;
     var x0 = Math.min(g[0], a[0]), x1 = Math.max(g[0], a[0]), y0 = Math.min(g[1], a[1]), y1 = Math.max(g[1], a[1]);
-    var w = Math.max((x1 - x0) * 1.6, (y1 - y0) * 1.6 * home.w / home.h, 180);
-    if (w >= home.w * 0.85) return; // a far miss: the whole map already shows it best
-    var t = clampTo({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * home.h / home.w / 2 - w * home.h / home.w * 0.04, w: w });
-    animateVB(t, 750);
+    var w = Math.max((x1 - x0) * boxW / Math.max(60, boxW - side * 2), (y1 - y0) * boxW / Math.max(40, seen - top - low), 60);
+    w = Math.min(w, home.w * 1.35);
+    var t = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - (top + (seen - top - low) / 2) * w / boxW, w: w, h: w * boxH / boxW };
+    result.w = boxW; result.seen = seen;
+    placeLabels(t);
+    if (now) { stopAnim(); vb = t; applyVB(); } else animateVB(t, 750);
   }
   function resetZoom(anim) { var t = { x: home.x, y: home.y, w: home.w, h: home.h }; if (anim) animateVB(t); else { stopAnim(); vb = t; applyVB(); } }
   function clientToSvg(cx, cy) {
@@ -344,13 +358,52 @@
     el('circle', { cx: 0, cy: -23, r: 4.5, fill: '#fff' }, b);
     return g;
   }
-  function flagIcon(x, y) {
-    var g = mark(el('g', {}, layer), x, y);
-    el('circle', { cx: 0, cy: 0, r: 5, fill: '#2f9e73', stroke: '#fff', 'stroke-width': 2.5 }, g);
-    el('path', { d: 'M0 -2 L0 -30', stroke: '#1b2620', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
-    el('path', { d: 'M1 -30 L22 -24 L1 -17 Z', fill: '#2f9e73', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
-    return g;
+  // The real spot: a big pin in a color the map never uses. K undoes the marker scale, so sizes here are screen pixels.
+  var K = 1 / 0.7;
+  function answerIcon(x, y) {
+    var g = mark(el('g', { 'class': 'answer' }, layer), x, y), b = el('g', { transform: 'scale(' + K + ')' }, g);
+    el('ellipse', { cx: 0, cy: 0, rx: 13, ry: 5, fill: 'rgba(27,38,32,.3)' }, b);
+    var d = el('g', { 'class': 'drop' }, b);
+    el('path', { d: 'M0 0 C-15 -20 -20 -28 -20 -38 A20 20 0 1 1 20 -38 C20 -28 15 -20 0 0Z', fill: '#c2185b', stroke: '#fff', 'stroke-width': 3.5 }, d);
+    el('path', { d: 'M-5 -28 V-49 L10 -43.5 L-5 -38', fill: '#fff', stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, d);
   }
+  function plate(x, y, text, cls) {
+    var g = mark(el('g', { 'class': 'plate ' + cls }, layer), x, y), b = el('g', {}, g);
+    var box = el('rect', { rx: 8 }, b), tx = el('text', { 'text-anchor': 'middle', y: 0 }, b);
+    tx.textContent = text;
+    var w = tx.getBBox().width + 20, h = cls === 'you' ? 24 : 30;
+    box.setAttribute('x', -w / 2); box.setAttribute('y', -h / 2); box.setAttribute('width', w); box.setAttribute('height', h);
+    tx.setAttribute('y', cls === 'you' ? 4.5 : 5.5);
+    return { x: x, y: y, w: w, h: h, put: function (dx, dy) { b.setAttribute('transform', 'scale(' + K + ') translate(' + dx.toFixed(1) + ',' + dy.toFixed(1) + ')'); } };
+  }
+  // Put both labels where they fit in view t: try each side of the pin and keep the spot that covers the least.
+  function placeLabels(t) {
+    var s = boxW / t.w, n = result.name, y = result.you, bottom = boxH - sheet;
+    var nx = (n.x - t.x) * s, ny = (n.y - t.y) * s, yx = (y.x - t.x) * s, yy = (y.y - t.y) * s;
+    var zoomBtns = [boxW - 50, 6, boxW, 138], guess = [yx - 11, yy - 27, yx + 11, yy + 2], answer = [nx - 23, ny - 62, nx + 23, ny + 4];
+    function over(b, c) { return Math.max(0, Math.min(b[2], c[2]) - Math.max(b[0], c[0])) * Math.max(0, Math.min(b[3], c[3]) - Math.max(b[1], c[1])); }
+    function best(l, px, py, spots, avoid) {
+      var pick = null, low = Infinity;
+      spots.forEach(function (o) {
+        var cx = Math.max(l.w / 2 + 5, Math.min(boxW - l.w / 2 - 5, px + o[0])), cy = py + o[1];
+        var b = [cx - l.w / 2, cy - l.h / 2, cx + l.w / 2, cy + l.h / 2];
+        var cost = Math.max(0, 4 - b[1]) * l.w + Math.max(0, b[3] - bottom + 4) * l.w;
+        avoid.forEach(function (c) { cost += over(b, c); });
+        if (cost < low - 0.5) { low = cost; pick = b; l.put(cx - px, cy - py); }
+      });
+      return pick;
+    }
+    var nb = best(n, nx, ny, [[0, -81], [28 + n.w / 2, -38], [-28 - n.w / 2, -38], [0, 24], [0, -96]], [zoomBtns, guess, answer]);
+    var d = yx >= nx ? 1 : -1, out = 16 + y.w / 2;
+    best(y, yx, yy, [[d * out, -14], [-d * out, -14], [0, 18], [0, -42], [d * out, 12], [-d * out, 12]], [zoomBtns, answer, nb, guess]);
+  }
+  // Short name for the map. The full name stays in the card above it.
+  function shortName(n) {
+    var s = n.replace(/ (National|State) .*$/, '').replace(/ \(.*\)$/, '');
+    var unclear = s === 'Gulf' || Object.keys(STATE_NAMES).some(function (k) { return STATE_NAMES[k] === s; }); // Colorado National Monument
+    return !s || unclear ? n : s;
+  }
+
   // A small original boxy adventure-SUV icon (no logos), pointing right.
   function suvIcon() {
     var g = el('g', {}, layer);
@@ -369,9 +422,10 @@
 
   function setDots() {
     var dots = $('ppDots'); dots.innerHTML = '';
+    var cur = game.rounds.length - (locked ? 1 : 0); // stays on this place until you move to the next one
     for (var i = 0; i < ROUNDS; i++) {
       var d = document.createElement('i');
-      d.className = i < game.rounds.length ? 'done' : (i === game.rounds.length ? 'on' : '');
+      d.className = i < cur ? 'done' : (i === cur ? 'on' : '');
       dots.appendChild(d);
     }
   }
@@ -397,7 +451,7 @@
     $('ppLightboxImg').src = '/photos/' + p.photo[0] + '.webp'; $('ppLightboxImg').alt = 'Photo of ' + p.name;
     credit($('ppLightboxCredit'), p);
     lb.hidden = false; lb.focus && lb.focus();
-    track('parkpin_photo', { puzzle: puzzleNo, round: game.rounds.length + 1, mode: clue ? 'clue' : mode });
+    track('parkpin_photo', { puzzle: puzzleNo, round: game.rounds.length + (locked ? 0 : 1), mode: clue ? 'clue' : mode });
   }
   // Credit line: "Photo: <author>, <license>". The author links to the photo's Commons page,
   // the license to its Creative Commons deed (public domain photos have no deed link).
@@ -435,10 +489,15 @@
   // Wide screens: after a guess the map keeps its full height and the result sits in a panel beside it,
   // so the score and the right answer are both visible without scrolling.
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
+  // Wide screens: the result sits beside the map. Smaller screens: it slides up over the bottom of the map,
+  // so the map never changes size and the Next button lands where Submit was.
   function layoutReveal() {
     var r = $('ppReveal'), card = document.querySelector('.pp-mapcard');
-    if ($('ppPlay').classList.contains('revealed') && card) { r.style.top = card.offsetTop + 'px'; r.style.height = card.offsetHeight + 'px'; }
-    else { r.style.top = ''; r.style.height = ''; }
+    r.style.top = ''; r.style.height = ''; r.style.marginTop = ''; sheet = 0;
+    if (!$('ppPlay').classList.contains('revealed') || !card) return;
+    if (wide()) { r.style.top = card.offsetTop + 'px'; r.style.height = card.offsetHeight + 'px'; return; }
+    sheet = Math.max(0, Math.min(r.offsetHeight, card.offsetHeight - 170));
+    r.style.marginTop = -sheet + 'px';
   }
   function fitMap() {
     var card = document.querySelector('.pp-mapcard'); if (!card) return;
@@ -460,9 +519,11 @@
     current = null; hinted = false; locked = false;
     layer.innerHTML = ''; markers = [];
     // Grow the map back to full size in one step, then glide out to the whole country (no snap).
-    var card = document.querySelector('.pp-mapcard'), wasZoomed = vb.w < home.w - 0.5;
+    var card = document.querySelector('.pp-mapcard'), wasZoomed = vb.w < home.w - 0.5 || sheet > 0;
+    result = null; document.querySelector('.pp-round').style.minHeight = '';
     if (card) card.style.transition = 'none';
     $('ppPlay').classList.remove('revealed');
+    $('ppReveal').classList.remove('show');
     $('ppPlay').classList.add('answering'); fitMap();
     var cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
     computeHome();
@@ -556,7 +617,7 @@
     var mi = miles(current, answer);
     var pts = points(mi, hinted, p.tier);
     var sideBySide = wide();
-    if (!sideBySide) { $('ppPlay').classList.remove('answering'); fitMap(); onResize(); }
+    var rc = document.querySelector('.pp-round'); if (clue) rc.style.minHeight = rc.offsetHeight + 'px'; // the name replaces the longer clue: keep the map still
     resetZoom();
     var g = proj(current), a = proj(answer);
     game.rounds.push({ g: [+current[0].toFixed(3), +current[1].toFixed(3)], mi: Math.round(mi), pts: pts, hint: hinted });
@@ -570,20 +631,18 @@
     save();
     $('ppLock').style.display = 'none'; $('ppHint').disabled = true;
     animateDrive(g, a, function () {
-      flagIcon(a[0], a[1]);
-      if (sideBySide) {
-        $('ppPlay').classList.add('revealed'); layoutReveal();
-        setTimeout(function () { onResize(); zoomToResult(g, a); }, 330); // after the map narrows
-      } else zoomToResult(g, a);
-      $('ppDist').textContent = mi < 1 ? 'Right on it!' : (Math.round(mi).toLocaleString() + ' mi away');
-      $('ppPts').textContent = '+' + pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
-      $('ppWhere').textContent = p.name + ', ' + p.states.map(function (s) { return STATE_NAMES[s] || s; }).join(' / ') + (hinted ? ', hint used' : '');
+      var v = verdict(mi, p, game.rounds.length);
+      $('ppDist').textContent = v;
+      $('ppPts').textContent = pts; $('ppPts').className = 'pp-pts' + (pts < 55 ? ' low' : '');
+      var unit = document.createElement('small'); unit.textContent = pts === 1 ? 'point' : 'points'; $('ppPts').appendChild(unit);
+      $('ppWhere').textContent = offBy(mi) + ' ' + inStates(p) + (hinted ? ' Hint used, so half points.' : '');
+      $('ppName').textContent = p.name; $('ppName').classList.remove('clue');
       $('ppFact').textContent = p.fact;
       var ph = $('ppPhoto');
       if (p.photo) {
         $('ppPhotoImg').src = '/photos/' + p.photo[0] + '.webp'; $('ppPhotoImg').alt = p.name;
         credit($('ppCredit'), p);
-        ph.style.display = '';
+        ph.style.display = ''; thumbPlace = p;
       } else { ph.style.display = 'none'; }
       $('ppReport').href = 'mailto:rivianresource@gmail.com?subject=' + encodeURIComponent('Pin Park mistake: ' + p.name) + '&body=' + encodeURIComponent('Puzzle #' + puzzleNo + ', ' + p.name + '\n\nWhat looks wrong:\n');
       $('ppReveal').classList.add('show');
@@ -591,7 +650,71 @@
       nb.textContent = last ? 'See my score' : 'Next place →';
       nb.style.display = '';
       setDots();
+      answerIcon(a[0], a[1]);
+      if (guessPin) layer.appendChild(guessPin); // your pin stays on top when the two nearly touch
+      result = { g: g, a: a, name: plate(a[0], a[1], shortName(p.name), 'place'), you: plate(g[0], g[1], 'You', 'you') };
+      $('ppPlay').classList.add('revealed'); layoutReveal();
+      if (sideBySide) setTimeout(function () { if (result) { onResize(); zoomToResult(); result.shown = true; } }, 330); // after the map narrows
+      else { computeHome(); zoomToResult(); result.shown = true; }
     });
+  }
+
+  // ── What the result says ─────────────────────────────────────
+  function offBy(mi) {
+    var n = Math.round(mi);
+    return mi < 1 ? 'Less than a mile off.' : n.toLocaleString() + (n === 1 ? ' mile off.' : ' miles off.');
+  }
+  function inStates(p) {
+    var s = p.states.map(function (x) { return STATE_NAMES[x] || x; });
+    var list = s.length > 1 ? s.slice(0, -1).join(', ') + ' and ' + s[s.length - 1] : s[0];
+    return 'It’s in ' + list + (/\.$/.test(list) ? '' : '.');
+  }
+  // Battlefields, memorials and cemeteries get plain wording, never a joke.
+  var SOLEMN = /Pearl Harbor|Arlington|Gettysburg|Vicksburg|Little Bighorn|Fort Sumter|Alamo|Salem|Harpers Ferry|Lincoln Memorial|Crazy Horse|Mount Rushmore|Canyon de Chelly/;
+  // A line of their own for a few places, when the pin lands within 25 miles.
+  var SPECIAL = [
+    [/Muir Woods|Redwood/, 'So close you can smell the redwoods'],
+    [/Niagara|Multnomah/, 'Close enough to feel the mist'],
+    [/Old Faithful/, 'Right on schedule'],
+    [/Meteor Crater/, 'Direct hit'],
+    [/Kennedy Space/, 'Perfect landing'],
+    [/Las Vegas Sign/, 'Jackpot'],
+    [/Hollywood Sign/, 'Ready for your close-up'],
+    [/UFO Museum/, 'Something guided you here'],
+    [/Field of Dreams/, 'Home run'],
+    [/Liberty Bell/, 'Clear as a bell'],
+    [/Carhenge/, 'Perfectly parked']
+  ];
+  // Distance bands: up to this many miles, one of these lines.
+  var LINES = [
+    [25, ['Pin-perfect', 'You know this one']],
+    [75, ['So close', 'Just down the road']],
+    [150, ['In the neighborhood', 'A short drive away']],
+    [300, ['Right part of the map', 'Close, but not quite']],
+    [600, ['You’ll need a full tank', 'That’s a day’s drive']],
+    [1000, ['Pack snacks for this one', 'That’s a long detour']],
+    [1500, ['That’s a multi-day road trip', 'Wrong part of the map']],
+    [Infinity, ['You’d better fly', 'Clear across the map']]
+  ];
+  function verdict(mi, p, round) {
+    var i;
+    if (SOLEMN.test(p.name)) return mi <= 25 ? 'Very close' : mi <= 150 ? 'Close' : mi <= 600 ? 'Some way off' : 'A long way off';
+    if (mi < 1) return 'Right on it!';
+    if (mi <= 25) for (i = 0; i < SPECIAL.length; i++) if (SPECIAL[i][0].test(p.name)) return SPECIAL[i][1];
+    var gx = current[0], gy = current[1], far = function (lon) { return lon < -128; }; // Alaska and Hawaii
+    if (mi > 300) {
+      if (p.states[0] === 'HI' && !(far(gx) && gy < 30)) return 'You’ll need a boat';
+      if (p.states[0] === 'AK' && !(far(gx) && gy > 50)) return 'Think much farther north';
+      if (far(gx) && !far(p.lon)) return 'Try the lower 48';
+      if (!far(gx)) {
+        var west = Math.min(gx, p.lon), east = Math.max(gx, p.lon);
+        if (west < -116 && east > -82) return 'Wrong coast';
+        if (mi > 500 && gy > 33 && p.lat > 33 && west < -111 && east > -103 && east < -90) return 'Wrong side of the Rockies';
+        if (west < -96 && east > -87) return 'Wrong side of the Mississippi';
+      }
+    }
+    for (i = 0; mi > LINES[i][0]; i++);
+    return LINES[i][1][round % 2];
   }
 
   function recordFinish() {
@@ -695,6 +818,7 @@
     $('ppLock').addEventListener('click', lockIn);
     $('ppHint').addEventListener('click', useHint);
     $('ppThumb').addEventListener('click', openPhoto);
+    $('ppPhotoBtn').addEventListener('click', openPhoto);
     $('ppLightbox').addEventListener('click', closePhoto);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ppLightbox').hidden) closePhoto(); });
     $('ppNextBtn').addEventListener('click', function () {
